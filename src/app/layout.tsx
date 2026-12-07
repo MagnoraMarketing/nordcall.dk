@@ -7,6 +7,7 @@ import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { JsonLd } from "@/components/sections";
 import { organizationSchema, websiteSchema } from "@/lib/seo";
+import { SiteTranslator, languageBootScript } from "@/components/i18n";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -27,12 +28,16 @@ export const viewport: Viewport = { themeColor: "#121D38", width: "device-width"
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="da">
+    <html lang="da" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: languageBootScript }} />
+      </head>
       <body>
         <Header />
         <main id="main">{children}</main>
         <Footer />
         <JsonLd data={[organizationSchema, websiteSchema]} />
+        <SiteTranslator />
       </body>
     </html>
   );

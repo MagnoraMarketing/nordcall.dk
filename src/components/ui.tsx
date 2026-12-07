@@ -49,7 +49,7 @@ export function StatusBadge({ status }: { status: "live" | "soon" | "addon" }) {
 
 export function Logo({ dark = false }: { dark?: boolean }) {
   return (
-    <span className="inline-flex items-center gap-2.5">
+    <span className="inline-flex items-center gap-2.5" translate="no">
       {/* Same mark as the Nordcall app: three bars on the #596ce7 → #3249ce gradient. */}
       <span className="relative inline-flex h-[34px] w-[34px] items-center justify-center gap-[2.5px] rounded-[10px] bg-gradient-to-br from-electric-400 to-electric-600 shadow-[0_4px_10px_rgba(63,83,211,.28)]" aria-hidden>
         <i className="block h-[9px] w-[3.5px] rounded-full bg-white opacity-75" />

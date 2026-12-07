@@ -14,7 +14,7 @@ export default function OutboundCallingPage() {
     <ProductLanding
       path={routes.outboundCalling} name="Outbound Calling" eyebrow="Outbound Calling" shot="call"
       title={<>Ring direkte fra browseren – <span className="text-gradient">uden ekstra software</span></>}
-      text="Nordcall bruger Telnyx-telefoni i browseren. Sælgeren tager headsettet på, logger ind og ringer – med kampagnens eget nummer og fuld historik."
+      text="Nordcall har sin egen indbyggede telefoni i browseren. Sælgeren tager headsettet på, logger ind og ringer – med kampagnens eget nummer og fuld historik."
       points={[
         { icon: "Globe", title: "WebRTC i browseren", text: "Chrome, Edge, Safari eller Firefox – intet at installere." },
         { icon: "Phone", title: "Eget nummer", text: "Hver kampagne kan ringe ud fra sit eget nummer." },
@@ -27,14 +27,14 @@ export default function OutboundCallingPage() {
         { eyebrow: "Numre", title: "Udgående numre pr. kampagne", text: "Administratoren tildeler udgående numre til kampagnerne, så kunden ser et nummer, der passer til henvendelsen.", bullets: ["Overblik over teamets numre", "Tildel nummer pr. kampagne", "Styres af administratoren"], shot: "numbers" },
       ]}
       faqs={[
-        { q: "Hvilken telefoni bruger Nordcall?", a: "Opkaldene går via Telnyx og WebRTC direkte i browseren." },
+        { q: "Hvilken telefoni bruger Nordcall?", a: "Nordcall har sin egen indbyggede telefoni. Opkaldene går direkte i browseren via WebRTC – I skal ikke have en separat telefoniudbyder." },
         { q: "Kan vi optage opkald?", a: "Optagelse er valgfri og kan slås til af teamet. Husk at informere kunderne, hvis I optager." },
         { q: "Virker det på mobilen?", a: "Nordcall kan føjes til hjemmeskærmen som app til overblik. Selve opkaldsarbejdet er tænkt til computer med headset." },
       ]}
       related={[
         { href: routes.powerDialer, title: "Power Dialer", text: "Opkaldskøen, der lægger næste lead klar." },
         { href: "/blog/outbound-sales-guide", title: "Guide til outbound salg", text: "Struktur og ledelse af outbound-teams." },
-        { href: routes.integrations, title: "Integrationer", text: "Telnyx, kalender, e-mail og import." },
+        { href: routes.integrations, title: "Integrationer", text: "Telefoni, kalender, e-mail og import." },
       ]}
     />
   );

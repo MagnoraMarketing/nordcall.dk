@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
 import { appLinks, mainNav, productNav, routes, solutions } from "@/config/site";
 import { ButtonLink, Logo } from "@/components/ui";
+import { LanguageSwitcher } from "@/components/i18n";
 import { Icon } from "@/components/icon";
 
 export function Header() {
@@ -111,6 +112,7 @@ export function Header() {
         </nav>
 
         <div className="hidden items-center gap-2 lg:flex">
+          <LanguageSwitcher />
           <a href={appLinks.login} className="inline-flex h-10 items-center gap-1 rounded-full px-4 text-[0.92rem] font-semibold text-ink-700 transition hover:text-navy-900" target="_blank" rel="noopener">
             Log ind <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
           </a>
@@ -123,6 +125,7 @@ export function Header() {
       </div>
 
       <div id="mobilmenu" className={`fixed inset-x-0 bottom-0 top-[72px] z-40 overflow-y-auto bg-white px-5 pb-10 pt-4 transition lg:hidden ${open ? "visible opacity-100" : "invisible opacity-0"}`}>
+        <div className="mb-5 flex items-center justify-between"><p className="eyebrow">Sprog</p><LanguageSwitcher full /></div>
         <p className="eyebrow mb-3">Vælg din løsning</p>
         <div className="mb-6 grid grid-cols-2 gap-2">
           {solutions.map((item) => (

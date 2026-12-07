@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight, Mail } from "lucide-react";
 import { appLinks, footerNav, routes, site, solutions } from "@/config/site";
+import { LanguageSwitcher } from "@/components/i18n";
 import { Icon } from "@/components/icon";
 import { ButtonLink, Logo } from "@/components/ui";
 
@@ -53,7 +54,7 @@ export function Footer() {
         </div>
         <div className="flex flex-col gap-3 py-8 text-sm sm:flex-row sm:items-center sm:justify-between">
           <p>© {year} Nordcall. Alle rettigheder forbeholdes.</p>
-          <p className="text-ink-400">Udviklet af <a href={site.developer.url} target="_blank" rel="noopener" className="font-semibold text-ink-300 transition hover:text-white">{site.developer.domain}</a></p>
+          <div className="flex flex-wrap items-center gap-4"><LanguageSwitcher dark full /><p className="text-ink-400">Udviklet af <a href={site.developer.url} target="_blank" rel="noopener" className="font-semibold text-ink-300 transition hover:text-white">{site.developer.domain}</a></p></div>
         </div>
       </div>
     </footer>

@@ -4,7 +4,8 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { Building2, CheckCircle2, Loader2, Minus, Plus, Rocket, Send } from "lucide-react";
 import { routes, site } from "@/config/site";
-import { aiVoice, bureauPricePerUser, bureauTiers, enterprise, freelancePlans, kr, monthlyPrice, type FreelancePlan } from "@/content/pricing";
+import { aiVoice, bureauPricePerUser, bureauTiers, enterprise, eurPrice, freelancePlans, kr, monthlyPrice, type FreelancePlan } from "@/content/pricing";
+import { detectLanguage } from "@/components/i18n";
 
 type Kind = "solo" | "bureau";
 type Usage = "pakke" | "fri";
@@ -40,6 +41,13 @@ export function PriceCalculator({ initialKind = "solo" }: { initialKind?: Kind }
   const startedAt = useRef(0);
   useEffect(() => { startedAt.current = Date.now(); }, []);
 
+  // Outside Danish the calculator works in euro: unit prices are rounded first, so lines and totals add up.
+  const [eurLang, setEurLang] = useState<string | null>(null);
+  useEffect(() => { const lang = detectLanguage(); if (lang !== "da") setEurLang(lang); }, []);
+  const conv = useMemo(() => (eurLang ? eurPrice : (n: number) => n), [eurLang]);
+  const money = (n: number) => (eurLang ? `${n.toLocaleString(eurLang)} kr.` : kr(n));
+  const plain = (n: number) => (eurLang ? `${n.toLocaleString("da-DK")} EUR` : kr(n));
+
   const chooseKind = (next: Kind) => {
     setKind(next);
     setHours(next === "solo" ? 40 : 240);
@@ -48,18 +56,18 @@ export function PriceCalculator({ initialKind = "solo" }: { initialKind?: Kind }
   const { rows, total, open } = useMemo(() => {
     const rows: Row[] = [];
     if (kind === "solo") {
-      if (usage === "pakke") rows.push(...monthlyPrice({ kind: "freelance", planId, aiVoice: false }).lines);
+      if (usage === "pakke") rows.push(...monthlyPrice({ kind: "freelance", planId, aiVoice: false }, conv).lines);
       else rows.push({ label: "Solo · friforbrug", detail: "1 bruger · sælger og admin i samme login", amount: null });
-      if (soloVoice) rows.push({ label: aiVoice.name, detail: `1 bruger × ${aiVoice.price} kr.`, amount: aiVoice.price });
+      if (soloVoice) rows.push({ label: aiVoice.name, detail: `1 bruger × ${conv(aiVoice.price)} kr.`, amount: conv(aiVoice.price) });
     } else {
-      rows.push(...monthlyPrice({ kind: "bureau", users, aiVoiceUsers: Math.min(voiceUsers, users), enterprise: withEnterprise }).lines);
+      rows.push(...monthlyPrice({ kind: "bureau", users, aiVoiceUsers: Math.min(voiceUsers, users), enterprise: withEnterprise }, conv).lines);
       if (usage === "fri") rows.push({ label: "Friforbrug", detail: "Ubegrænset taletid for bureauet", amount: null });
     }
     if (booking === "hjaelp") rows.push({ label: "Hjælp til mødebooking", detail: "Mødebookere booker for jer", amount: null });
     if (linkedin) rows.push({ label: "LinkedIn Outreach", detail: "Tilkøbsmodul · lanceres snart", amount: null });
     const total = rows.reduce((sum, r) => sum + (r.amount ?? 0), 0);
     return { rows, total, open: rows.some((r) => r.amount === null) };
-  }, [kind, usage, planId, users, soloVoice, voiceUsers, withEnterprise, booking, linkedin]);
+  }, [kind, usage, planId, users, soloVoice, voiceUsers, withEnterprise, booking, linkedin, conv]);
 
   const configuration = [
     `Løsning: ${kind === "solo" ? "SOLO / freelancer" : `Bureau (${users} brugere)`}`,
@@ -70,8 +78,8 @@ export function PriceCalculator({ initialKind = "solo" }: { initialKind?: Kind }
     `AI Voice: ${kind === "solo" ? (soloVoice ? "Ja" : "Nej") : `${Math.min(voiceUsers, users)} brugere`}`,
     ...(kind === "bureau" ? [`Enterprise: ${withEnterprise ? "Ja" : "Nej"}`] : []),
     "",
-    ...rows.map((r) => `${r.label} (${r.detail}): ${r.amount === null ? "efter tilbud" : kr(r.amount)}`),
-    `Estimeret pris pr. måned: ${open ? "fra " : ""}${kr(total)}`,
+    ...rows.map((r) => `${r.label} (${r.detail}): ${r.amount === null ? "efter tilbud" : plain(r.amount)}`),
+    `Estimeret pris pr. måned: ${open ? "fra " : ""}${plain(total)}`,
   ].join("\n");
 
   const valid = company.trim().length >= 2 && phoneOk(phone) && emailOk(email) && description.trim().length >= 5;
@@ -137,7 +145,7 @@ export function PriceCalculator({ initialKind = "solo" }: { initialKind?: Kind }
   }
 
   return (
-    <form onSubmit={submit} className="grid gap-8 rounded-[2rem] bg-white p-6 shadow-lift ring-1 ring-ink-100 sm:p-10 lg:grid-cols-[1.35fr_1fr]">
+    <form onSubmit={submit} data-eur-ready={eurLang ? "" : undefined} className="grid gap-8 rounded-[2rem] bg-white p-6 shadow-lift ring-1 ring-ink-100 sm:p-10 lg:grid-cols-[1.35fr_1fr]">
       <div className="min-w-0 space-y-8">
         <fieldset>
           <legend>{step(1, "Hvem skal bruge Nordcall?")}</legend>
@@ -155,13 +163,13 @@ export function PriceCalculator({ initialKind = "solo" }: { initialKind?: Kind }
         {kind === "bureau" && (
           <div className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-4">
-              <div><p className="font-semibold text-ink-700">Antal brugere</p><p className="text-sm text-ink-500">{kr(bureauPricePerUser(users))} pr. bruger pr. måned</p></div>
+              <div><p className="font-semibold text-ink-700">Antal brugere</p><p className="text-sm text-ink-500">{money(conv(bureauPricePerUser(users)))} pr. bruger pr. måned</p></div>
               {stepper(users, setUsers, 1, 200, "brugere")}
             </div>
             <div className="grid grid-cols-3 gap-2 text-center text-xs">
               {bureauTiers.map((t) => {
                 const active = users >= t.from && users <= t.to;
-                return <div key={t.label} className={`rounded-xl px-2 py-2.5 ring-1 ${active ? "bg-navy-900 text-white ring-navy-900" : "text-ink-500 ring-ink-100"}`}><span className="block font-bold">{t.label}</span>{kr(t.price)}/bruger</div>;
+                return <div key={t.label} className={`rounded-xl px-2 py-2.5 ring-1 ${active ? "bg-navy-900 text-white ring-navy-900" : "text-ink-500 ring-ink-100"}`}><span className="block font-bold">{t.label}</span>{money(conv(t.price))}/bruger</div>;
               })}
             </div>
           </div>
@@ -175,7 +183,7 @@ export function PriceCalculator({ initialKind = "solo" }: { initialKind?: Kind }
                 <label key={p.id} className={option(usage === "pakke" && planId === p.id)}>
                   <input type="radio" name="usage" className="sr-only" checked={usage === "pakke" && planId === p.id} onChange={() => { setUsage("pakke"); setPlanId(p.id); }} />
                   <span className="block font-bold text-navy-900">{p.name}</span>
-                  <span className="text-sm text-ink-500">{kr(p.price)}/md. · {p.minutes.toLocaleString("da-DK")} min.</span>
+                  <span className="text-sm text-ink-500">{money(conv(p.price))}/md. · {p.minutes.toLocaleString("da-DK")} min.</span>
                 </label>
               ))
               : (
@@ -220,14 +228,14 @@ export function PriceCalculator({ initialKind = "solo" }: { initialKind?: Kind }
           <div className="mt-4 grid gap-3">
             {check(linkedin, setLinkedin, "LinkedIn Outreach", "Tilkøbsmodul (lanceres snart): LinkedIn-kontakter og bookinger bliver til en kampagne, der kan ringes op.")}
             {kind === "solo"
-              ? check(soloVoice, setSoloVoice, `${aiVoice.name} · +${kr(aiVoice.price)}/md.`, "Aktiveres for din bruger.")
+              ? check(soloVoice, setSoloVoice, `${aiVoice.name} · +${money(conv(aiVoice.price))}/md.`, "Aktiveres for din bruger.")
               : (
                 <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl p-4 ring-1 ring-ink-100">
-                  <div><p className="font-bold text-navy-900">{aiVoice.name} – antal brugere</p><p className="text-sm text-ink-500">+{kr(aiVoice.price)} pr. bruger pr. måned</p></div>
+                  <div><p className="font-bold text-navy-900">{aiVoice.name} – antal brugere</p><p className="text-sm text-ink-500">+{money(conv(aiVoice.price))} pr. bruger pr. måned</p></div>
                   {stepper(Math.min(voiceUsers, users), setVoiceUsers, 0, users, "AI Voice-brugere")}
                 </div>
               )}
-            {kind === "bureau" && check(withEnterprise, setWithEnterprise, `${enterprise.name} · +${kr(enterprise.price)}/md.`, "Hele bureauets konto · ubegrænset AI Voice-forbrug.")}
+            {kind === "bureau" && check(withEnterprise, setWithEnterprise, `${enterprise.name} · +${money(conv(enterprise.price))}/md.`, "Hele bureauets konto · ubegrænset AI Voice-forbrug.")}
           </div>
         </div>
       </div>
@@ -239,14 +247,14 @@ export function PriceCalculator({ initialKind = "solo" }: { initialKind?: Kind }
             {rows.map((r) => (
               <li key={r.label} className="flex items-start justify-between gap-4 py-3">
                 <span><span className="block font-semibold">{r.label}</span><span className="text-sm text-ink-300">{r.detail}</span></span>
-                <span className="whitespace-nowrap font-semibold">{r.amount === null ? "Tilbud" : kr(r.amount)}</span>
+                <span className="whitespace-nowrap font-semibold">{r.amount === null ? "Tilbud" : money(r.amount)}</span>
               </li>
             ))}
           </ul>
           <div className="mt-3 border-t border-white/20 pt-5">
             <div className="flex items-end justify-between gap-4">
               <span className="text-ink-300">{open ? "Fra pr. måned" : "I alt pr. måned"}</span>
-              <span className="font-display text-4xl font-extrabold">{kr(total)}</span>
+              <span className="font-display text-4xl font-extrabold">{money(total)}</span>
             </div>
             <p className="mt-2 text-xs text-ink-400">{open ? "Punkter markeret “Tilbud” prissættes i dit personlige tilbud. " : ""}7 dages gratis prøve med 10 minutter.</p>
           </div>

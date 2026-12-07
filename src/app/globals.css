@@ -45,3 +45,7 @@
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* Hide the page briefly while a non-Danish language is applied (see components/i18n.tsx). */
+html.i18n-pending body { opacity: 0; }
+body { transition: opacity .15s ease; }

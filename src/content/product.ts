@@ -110,7 +110,7 @@ export const tour: { shot: ShotKey; title: string; text: string }[] = [
 ];
 
 export const integrations: { name: string; text: string; icon: string; status: "live" | "soon" | "addon"; category: string }[] = [
-  { name: "Telefoni via Telnyx", text: "Opkald direkte i browseren (WebRTC), udgående numre pr. kampagne og opkaldsstatus i realtid.", icon: "PhoneCall", status: "live", category: "Telefoni" },
+  { name: "Indbygget telefoni", text: "Opkald direkte i browseren (WebRTC), udgående numre pr. kampagne og opkaldsstatus i realtid.", icon: "PhoneCall", status: "live", category: "Telefoni" },
   { name: "Kalenderfeed (ICS)", text: "Abonnér på en kampagnes møder i Google Kalender, Outlook eller Apple Kalender.", icon: "CalendarDays", status: "live", category: "Kalender" },
   { name: "Bookinglink pr. kampagne", text: "Tilknyt jeres eget bookinglink, så sælgeren kan åbne kalenderen, mens kunden er i røret.", icon: "CalendarClock", status: "live", category: "Kalender" },
   { name: "E-mail via Resend", text: "Opfølgningsmails efter samtalen fra kampagnens skabelon og jeres eget domæne.", icon: "Mail", status: "live", category: "E-mail" },
@@ -125,7 +125,7 @@ export const integrations: { name: string; text: string; icon: string; status: "
 
 export const faqs = [
   { q: "Hvad er Nordcall?", a: "Nordcall er en dansk salgsplatform til outbound salg. Den samler power dialer, opkald i browseren, lead management, callbacks, mødebooking, partnerfeedback og teamets mål i ét system." },
-  { q: "Skal vi installere noget for at ringe?", a: "Nej. Sælgerne ringer direkte fra browseren med et headset. Telefonien kører via Telnyx, og hver kampagne kan have sit eget udgående nummer." },
+  { q: "Skal vi installere noget for at ringe?", a: "Nej. Sælgerne ringer direkte fra browseren med et headset. Telefonien er indbygget i Nordcall, og hver kampagne kan have sit eget udgående nummer." },
   { q: "Kan vi importere vores eksisterende leads?", a: "Ja. Upload en CSV-, TSV-, TXT- eller Excel-fil, match kolonnerne, og vælg kampagne. Dubletter i filen springes over, og ugyldige numre holdes ude af opkaldskøen." },
   { q: "Kan vores kunder se de møder, vi booker for dem?", a: "Ja. Samarbejdspartnere får deres eget login til partner-appen, hvor de ser alle møder i en kalender, kan abonnere på et kalenderfeed og giver feedback på hvert møde." },
   { q: "Understøtter Nordcall LinkedIn?", a: "LinkedIn Outreach er et tilkøbsmodul, der lanceres snart. Det kontakter jeres målgruppe på LinkedIn og opretter svar og bookinger som en kampagne, I kan ringe op. Skriv dig på ventelisten for at høre mere." },

@@ -10,7 +10,7 @@ const crumbs = [{ name: "Forside", path: "/" }, { name: "Integrationer", path: r
 
 export const metadata = pageMetadata({
   title: "Integrationer – telefoni, kalender, e-mail og import",
-  description: "Nordcall arbejder sammen med Telnyx-telefoni, kalenderfeeds (ICS), bookinglinks, e-mail via Resend og import fra CSV og Excel. Se hvad der virker i dag, og hvad der kommer.",
+  description: "Nordcall har sin egen indbyggede telefoni og arbejder sammen med kalenderfeeds (ICS), bookinglinks, e-mail via Resend og import fra CSV og Excel. Se hvad der virker i dag, og hvad der kommer.",
   path: routes.integrations,
 });
 

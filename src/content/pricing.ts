@@ -61,21 +61,25 @@ export type Selection =
 export type Line = { label: string; detail: string; amount: number };
 
 /** Monthly price lines and total (DKK, excl. any taxes) for a selection. */
-export function monthlyPrice(selection: Selection): { lines: Line[]; total: number } {
+export function monthlyPrice(selection: Selection, conv: (dkk: number) => number = (n) => n): { lines: Line[]; total: number } {
   const lines: Line[] = [];
   if (selection.kind === "freelance") {
     const plan = freelancePlans.find((p) => p.id === selection.planId) ?? freelancePlans[0];
-    lines.push({ label: plan.name, detail: `1 bruger · ${plan.minutes.toLocaleString("da-DK")} minutter`, amount: plan.price });
-    if (selection.aiVoice) lines.push({ label: aiVoice.name, detail: `1 bruger × ${aiVoice.price} kr.`, amount: aiVoice.price });
+    lines.push({ label: plan.name, detail: `1 bruger · ${plan.minutes.toLocaleString("da-DK")} minutter`, amount: conv(plan.price) });
+    if (selection.aiVoice) lines.push({ label: aiVoice.name, detail: `1 bruger × ${conv(aiVoice.price)} kr.`, amount: conv(aiVoice.price) });
   } else {
     const users = Math.max(1, Math.round(selection.users));
-    const perUser = bureauPricePerUser(users);
+    const perUser = conv(bureauPricePerUser(users));
     lines.push({ label: "Bureau", detail: `${users} ${users === 1 ? "bruger" : "brugere"} × ${perUser.toLocaleString("da-DK")} kr.`, amount: users * perUser });
     const voiceUsers = Math.min(users, Math.max(0, Math.round(selection.aiVoiceUsers)));
-    if (voiceUsers > 0) lines.push({ label: aiVoice.name, detail: `${voiceUsers} ${voiceUsers === 1 ? "bruger" : "brugere"} × ${aiVoice.price} kr.`, amount: voiceUsers * aiVoice.price });
-    if (selection.enterprise) lines.push({ label: enterprise.name, detail: "Hele kontoen · ubegrænset AI Voice", amount: enterprise.price });
+    if (voiceUsers > 0) lines.push({ label: aiVoice.name, detail: `${voiceUsers} ${voiceUsers === 1 ? "bruger" : "brugere"} × ${conv(aiVoice.price)} kr.`, amount: voiceUsers * conv(aiVoice.price) });
+    if (selection.enterprise) lines.push({ label: enterprise.name, detail: "Hele kontoen · ubegrænset AI Voice", amount: conv(enterprise.price) });
   }
   return { lines, total: lines.reduce((sum, line) => sum + line.amount, 0) };
 }
+
+/** Danish kroner are pegged to the euro. Outside Danish every price is shown in euro, rounded to whole euros per unit price. */
+export const DKK_PER_EUR = 7.46;
+export const eurPrice = (dkk: number) => Math.round(dkk / DKK_PER_EUR);
 
 export const kr = (amount: number) => `${amount.toLocaleString("da-DK")} kr.`;
