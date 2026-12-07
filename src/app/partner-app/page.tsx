@@ -25,7 +25,7 @@ export default function PartnerAppPage() {
       <JsonLd data={[breadcrumbSchema(crumbs), faqSchema(faqs)]} />
       <PageHero eyebrow="Partner-app" crumbs={crumbs} shot="partnerPortal" actions={false}
         title={<>Kunden giver feedback – <span className="text-gradient">sælgeren lærer</span></>}
-        text="Partner-appen er jeres kunders eget login til Nordcall. De ser alle bookede møder, og efter mødet giver de status og feedback. Det er tilgængeligt i dag for både bureauer og freelancere.">
+        text="Sælger-/partner-appen er jeres kunders og partneres eget login til Nordcall. De ser alle bookede møder, og efter mødet giver de status og feedback, som sælgeren ser med det samme. Tilgængelig i dag for både bureauer og freelancere.">
         <div className="mt-9 flex flex-wrap gap-3">
           <ButtonLink href={routes.bookDemo} size="lg" arrow>Book en demo</ButtonLink>
           <ButtonLink href={appLinks.partnerPortal} size="lg" variant="secondary" external>Log ind som partner</ButtonLink>

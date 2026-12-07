@@ -16,6 +16,7 @@ export const metadata = pageMetadata({
 });
 
 const pillars = [
+  { icon: "KeyRound", title: "Admin-login", text: "Log ind som admin, og opret brugere, kampagner og partnere. Sælgerne får deres eget login." },
   { icon: "Users", title: "Kampagnetildeling", text: "Bestem, hvilke sælgere der arbejder på hvilke kampagner. Sælgeren ser kun det, der er tildelt." },
   { icon: "Building2", title: "Lead management", text: "Leadlister pr. kunde, faste statusser og filtre på by, branche, størrelse og sælger." },
   { icon: "Handshake", title: "Partner-app til kunderne", text: "Hver kunde ser sine møder og giver feedback, når mødet er holdt." },
@@ -26,7 +27,8 @@ const faqs = [
   { q: "Kan vi køre kampagner for flere kunder samtidig?", a: "Ja. Hver kunde kan have sine egne kampagner, leadlister, udgående nummer, bookinglink og partnerlogin." },
   { q: "Kan sælgerne se hinandens leads?", a: "Sælgere ser de kampagner, de er tildelt. Administratorer ser hele teamet og kan filtrere leads pr. sælger." },
   { q: "Hvordan ved kunden, hvad der er booket?", a: "Kunden logger ind i partner-appen og ser alle møder i en kalender. Efter mødet giver kunden status og feedback." },
-  { q: "Kan vi fakturere kunderne ud fra Nordcall?", a: "I dag har I overblik over godkendte møder og salg pr. kampagne. Et tilkøbsmodul til timer og fakturering er under udvikling." },
+  { q: "Kan vi fakturere kunderne ud fra Nordcall?", a: "I dag har I overblik over godkendte møder og salg pr. kampagne. Et tilkøbsmodul, der sender fakturaen via jeres eksisterende fakturasystem gennem en API-integration, er under udvikling." },
+  { q: "Hvem opretter brugere og kampagner?", a: "Administratoren logger ind i admin og opretter brugere, kampagner, samarbejdspartnere og numre. Bureaupakken afregnes pr. bruger, så I kan tilføje og fjerne brugere efter behov." },
 ];
 
 export default function BureauPage() {
@@ -35,10 +37,10 @@ export default function BureauPage() {
       <JsonLd data={[breadcrumbSchema(crumbs), faqSchema(faqs)]} />
       <PageHero eyebrow="Løsning · Telemarketing-bureau" crumbs={crumbs} shot="statistics"
         title={<>Styr alle kampagner og sælgere <span className="text-gradient">ét sted</span></>}
-        text="Til bureauer og callcentre, der ringer for flere kunder. Tildel kampagner, hold styr på leads, se resultater pr. kampagne – og lad kunderne give feedback i deres egen partner-app." />
+        text="Til bureauer og callcentre, der ringer for flere kunder. Log ind som admin, opret brugere og kampagner, tildel leads, se resultater pr. kampagne – og lad kunderne give status og feedback i partner-appen." />
 
       <section className="py-20 sm:py-24">
-        <div className="container grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="container grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
           {pillars.map((p, i) => (
             <Reveal key={p.title} delay={i * 70} className="h-full">
               <div className="card h-full p-6">
@@ -53,10 +55,11 @@ export default function BureauPage() {
 
       <section className="bg-ink-50 py-20 sm:py-28">
         <div className="container space-y-24 sm:space-y-32">
-          <FeatureSpotlight eyebrow="Kampagnehåndtering" title="En kampagne pr. kunde – med sit eget setup" text="Hver kampagne samler leadlister, udgående nummer, bookinglink og opfølgningsmail. Tildel sælgerne, og de kan ringe med det samme." bullets={["Eget udgående nummer pr. kampagne", "Bookinglink og kalenderfeed pr. kampagne", "Tildel kampagner til de rigtige sælgere"]} shot="campaigns" />
-          <FeatureSpotlight reverse eyebrow="Lead management" title="Overblik over tusindvis af leads" text="Importér lister fra kunderne, læg dem i kampagner og følg status på hver virksomhed. Filtrér på sælger, by, branche og størrelse." bullets={["Import fra CSV og Excel med kolonnematch", "11 faste leadstatusser", "Tildel leads til en bestemt sælger"]} shot="leads" link={{ href: routes.leadManagement, label: "Mere om lead management" }} />
-          <FeatureSpotlight eyebrow="Team og resultater" title="Se hvem der leverer – og belønn det" text="Følg opkald, samtaler og møder pr. sælger og kampagne. Sæt budgetter og provision, og godkend møder og salg, før de tæller." bullets={["Teamoverblik pr. kampagne", "Budget og provision pr. sælger", "Godkendelse af møder, salg og mersalg"]} shot="earnings" />
-          <FeatureSpotlight reverse eyebrow="Samarbejdspartnere" title="Kunderne som partnere – med eget login" text="Opret kunden som samarbejdspartner, tilknyt kampagnerne, og send et login til partner-appen." bullets={["Partnere tilknyttes kampagner", "Kunden ser kun sine egne møder", "Feedback lander hos sælgeren"]} shot="partners" />
+          <FeatureSpotlight eyebrow="Admin" title="Log ind som admin – opret brugere og kampagner" text="Administratoren styrer det hele fra ét sted: invitér sælgere, opret kampagner og partnere, tildel numre og se, om alt er klar til at ringe." bullets={["Invitér og fjern brugere efter behov", "Opret kampagner og samarbejdspartnere", "Systemtjek: er kampagner, leads og numre klar?"]} shot="team" />
+          <FeatureSpotlight reverse eyebrow="Kampagnehåndtering" title="En kampagne pr. kunde – med sit eget setup" text="Hver kampagne samler leadlister, udgående nummer, bookinglink og opfølgningsmail. Tildel sælgerne, og de kan ringe med det samme." bullets={["Eget udgående nummer pr. kampagne", "Bookinglink og kalenderfeed pr. kampagne", "Tildel kampagner til de rigtige sælgere"]} shot="campaigns" />
+          <FeatureSpotlight eyebrow="Lead management" title="Overblik over tusindvis af leads" text="Importér lister fra kunderne, læg dem i kampagner og følg status på hver virksomhed. Filtrér på sælger, by, branche og størrelse." bullets={["Import fra CSV og Excel med kolonnematch", "11 faste leadstatusser", "Tildel leads til en bestemt sælger"]} shot="leads" link={{ href: routes.leadManagement, label: "Mere om lead management" }} />
+          <FeatureSpotlight reverse eyebrow="Team og resultater" title="Se hvem der leverer – og belønn det" text="Følg opkald, samtaler og møder pr. sælger og kampagne. Sæt budgetter og provision, og godkend møder og salg, før de tæller." bullets={["Teamoverblik pr. kampagne", "Budget og provision pr. sælger", "Godkendelse af møder, salg og mersalg"]} shot="earnings" />
+          <FeatureSpotlight eyebrow="Samarbejdspartnere" title="Kunderne som partnere – med eget login" text="Opret kunden som samarbejdspartner, tilknyt kampagnerne, og send et login til partner-appen." bullets={["Partnere tilknyttes kampagner", "Kunden ser kun sine egne møder", "Feedback lander hos sælgeren"]} shot="partners" />
         </div>
       </section>
 
@@ -67,7 +70,7 @@ export default function BureauPage() {
         <div className="container">
           <SectionHeading eyebrow="Tilkøbsmoduler" title="Udvid med flere leads og nem fakturering" text="Begge moduler er under udvikling og kan tilkøbes ved lancering." />
           <div className="mt-12"><AddonModules /></div>
-          <div className="mt-12 text-center"><ButtonLink href={routes.pricing} variant="secondary" arrow>Se priser</ButtonLink></div>
+          <div className="mt-12 text-center"><ButtonLink href={`${routes.pricing}#bureau`} variant="secondary" arrow>Se bureaupriser – fra 500 kr. pr. bruger</ButtonLink></div>
         </div>
       </section>
       <Faq items={faqs} title="Spørgsmål fra bureauer" />

@@ -8,12 +8,12 @@ import { Reveal } from "@/components/reveal";
 import { ButtonLink, SectionHeading, StatusBadge } from "@/components/ui";
 
 const solutionPoints: Record<string, string[]> = {
-  [routes.bureau]: ["Tildel kampagner og leads til hver sælger", "Overskuelig lead management på tværs af kunder", "Partner-app: kunden giver feedback på hvert møde", "Godkend møder, salg og mersalg før provision"],
-  [routes.freelancer]: ["Opret konto, importér en liste og ring samme dag", "Ingen installation – kun browser og headset", "Book møder direkte i kundens kalender", "Kunden giver feedback i partner-appen"],
+  [routes.bureau]: ["Log ind som admin, og opret brugere, kampagner og partnere", "Tildel kampagner og leads til hver sælger", "Overskuelig lead management på tværs af kunder", "Partner-app: status og feedback efter hvert møde", "Godkend møder, salg og mersalg før provision"],
+  [routes.freelancer]: ["Altid admin-adgang – sælger og admin i samme login", "Opret konto, importér en liste og ring samme dag", "Sælger-/partner-app med status og feedback efter mødet", "Send fakturaen via dit eget fakturasystem (API) – tilkøb, lanceres snart"],
 };
 
 /** Big two-way choice: bureau or solo/freelancer. */
-export function SolutionChooser({ title = "Vælg den løsning, der passer til jer", text = "Samme platform og samme pris – men tilpasset, om I er et bureau med ansatte eller arbejder alene som freelancer." }: { title?: string; text?: string }) {
+export function SolutionChooser({ title = "Vælg den løsning, der passer til jer", text = "Samme platform – tilpasset, om I er et bureau med ansatte eller arbejder alene som freelancer. Freelancere har faste abonnementer, bureauer betaler pr. bruger." }: { title?: string; text?: string }) {
   return (
     <section className="py-20 sm:py-24">
       <div className="container">
@@ -104,8 +104,8 @@ export function PartnerAppSection() {
       <div className="container grid items-center gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
         <Reveal>
           <span className="eyebrow">Partner-app</span>
-          <h2 className="h-section mt-4">Feedback efter hvert møde – direkte fra partneren</h2>
-          <p className="lead mt-5 !text-lg">Jeres kunder og samarbejdspartnere får deres eget login. Her ser de alle bookede møder i en kalender og giver status og feedback, når mødet er holdt – så sælgeren ved, hvad der virker.</p>
+          <h2 className="h-section mt-4">Status og feedback efter hvert møde</h2>
+          <p className="lead mt-5 !text-lg">Sælger-/partner-appen giver jeres kunder og samarbejdspartnere deres eget login. Her ser de alle bookede møder i en kalender og giver status og feedback, når mødet er holdt – og feedbacken lander direkte hos sælgeren i Nordcall.</p>
           <ul className="mt-7 space-y-3">
             {["Alle møder i en kalender – også som kalenderfeed", "Status og feedback efter mødet med én knap", "Tydelig markering, når et møde mangler status efter 12 timer", "Sælgeren ser feedbacken direkte i Nordcall"].map((b) => (
               <li key={b} className="flex gap-3 text-ink-700"><Check className="mt-0.5 h-5 w-5 shrink-0 text-electric-500" aria-hidden />{b}</li>
@@ -134,7 +134,7 @@ export function PartnerAppSection() {
 export function AddonModules() {
   const modules = [
     { icon: "Send", title: "LinkedIn Outreach", text: "Automatisk outreach på LinkedIn. Svar og bookinger bliver til en kampagne i Nordcall, klar til opkald.", href: routes.linkedin, cta: "Læs om modulet" },
-    { icon: "Timer", title: "Timer og fakturering", text: "Registrér arbejdstimer pr. kunde og kampagne, og få et overblik, der nemt kan faktureres.", href: "/kontakt?emne=timer", cta: "Skriv dig på ventelisten" },
+    { icon: "Timer", title: "Timer og fakturering via API", text: "Registrér timer, møder og salg pr. kunde, og send fakturaen direkte via jeres eksisterende fakturasystem gennem en API-integration.", href: "/kontakt?emne=timer", cta: "Skriv dig på ventelisten" },
   ];
   return (
     <div className="grid gap-6 md:grid-cols-2">

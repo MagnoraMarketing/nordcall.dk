@@ -3,7 +3,7 @@ import { CtaBand, Faq, FeatureSpotlight, JsonLd, PageHero } from "@/components/s
 import { AddonModules, LinkedInModuleBand, PartnerAppSection } from "@/components/solutions";
 import { Icon } from "@/components/icon";
 import { Reveal } from "@/components/reveal";
-import { ButtonLink, SectionHeading } from "@/components/ui";
+import { ButtonLink, SectionHeading, StatusBadge } from "@/components/ui";
 import { breadcrumbSchema, faqSchema, pageMetadata } from "@/lib/seo";
 
 const crumbs = [{ name: "Forside", path: "/" }, { name: "Solo / freelancer", path: routes.freelancer }];
@@ -23,10 +23,11 @@ const steps = [
 ];
 
 const faqs = [
-  { q: "Kan jeg bruge Nordcall alene?", a: "Ja. Du opretter dit eget team og er selv administrator. Prisen er den samme som for et bureau." },
+  { q: "Kan jeg bruge Nordcall alene?", a: "Ja. Du opretter dit eget team og er selv administrator. Vælg Freelance Starter (500 kr./md., 1.000 min.) eller Freelance Professional (2.800 kr./md., 2.000 min.)." },
   { q: "Skal jeg installere noget?", a: "Nej. Du ringer direkte fra browseren med et headset." },
   { q: "Kan jeg arbejde for flere kunder?", a: "Ja. Opret en kampagne pr. kunde med eget nummer, bookinglink og partnerlogin." },
-  { q: "Kan jeg registrere mine timer til fakturering?", a: "Et tilkøbsmodul til timer og fakturering er under udvikling. I dag kan du se dine møder, salg og forbrugte minutter i Nordcall." },
+  { q: "Kan jeg fakturere mine kunder fra Nordcall?", a: "Et tilkøbsmodul, der sender fakturaen direkte via dit eksisterende fakturasystem gennem en API-integration, er under udvikling. I dag kan du se dine møder, salg og forbrugte minutter i Nordcall." },
+  { q: "Skal jeg have et særskilt admin-login?", a: "Nej. Som freelancer er du både sælger og administrator i samme login – du skifter bare visning." },
 ];
 
 export default function FreelancerPage() {
@@ -35,7 +36,7 @@ export default function FreelancerPage() {
       <JsonLd data={[breadcrumbSchema(crumbs), faqSchema(faqs)]} />
       <PageHero eyebrow="Løsning · Solo / freelancer" crumbs={crumbs} shot="dialer" actions={false}
         title={<>Plug and play outbound – <span className="text-gradient">for dig, der arbejder alene</span></>}
-        text="Ingen opsætning, ingen IT-afdeling. Opret en konto, importér kundens liste, og ring fra browseren samme dag. Nordcall holder styr på leads, callbacks og møder for dig.">
+        text="Ingen opsætning, ingen IT-afdeling. Du er både sælger og admin i samme login: opret en konto, importér kundens liste, og ring fra browseren samme dag. Kunden giver status og feedback i sælger-/partner-appen.">
         <div className="mt-9 flex flex-wrap gap-3">
           <ButtonLink href={appLinks.tryIt} size="lg" external>Prøv gratis i 7 dage</ButtonLink>
           <ButtonLink href={routes.bookDemo} size="lg" variant="secondary" arrow>Book en demo</ButtonLink>
@@ -64,20 +65,48 @@ export default function FreelancerPage() {
 
       <section className="bg-ink-50 py-20 sm:py-28">
         <div className="container space-y-24 sm:space-y-32">
-          <FeatureSpotlight eyebrow="Din dag" title="Ét overblik – opkald, møder og mål" text="Dashboardet viser dagens opkald, samtaler, bookede møder og dit budget. Du ser med det samme, hvor du står." bullets={["Dagens tal og aktivitet", "Callbacks, der venter", "Mål og provision"]} shot="dashboard" />
-          <FeatureSpotlight reverse eyebrow="Power dialer" title="Ring mere, skriv mindre" text="Vælg kampagne og ring op med ét klik. Resultat, noter og callback gemmes, og næste lead står klar." bullets={["Opkald direkte i browseren", "Resultat med ét klik", "Callbacks på det rigtige tidspunkt"]} shot="call" link={{ href: routes.powerDialer, label: "Mere om power dialeren" }} />
-          <FeatureSpotlight eyebrow="Salg" title="Registrér møder og salg" text="Når du booker et møde eller lukker et salg, registrerer du det i Nordcall – så har du og kunden samme tal." bullets={["Møder, salg og mersalg", "Kalenderfeed til kunden", "Overblik over forbrugte minutter"]} shot="budget" />
+          <FeatureSpotlight eyebrow="Ét login" title="Sælger og admin i samme login" text="Som freelancer har du altid admin-adgang. Opret kampagner, importér leads, tilknyt dine kunder som partnere og hold øje med abonnementet – og skift tilbage til sælgervisningen og ring." bullets={["Altid admin-adgang – intet ekstra login", "Opret kampagner og partnere selv", "Skift mellem admin- og sælgervisning"]} shot="adminHome" />
+          <FeatureSpotlight reverse eyebrow="Din dag" title="Ét overblik – opkald, møder og mål" text="Dashboardet viser dagens opkald, samtaler, bookede møder og dit budget. Du ser med det samme, hvor du står." bullets={["Dagens tal og aktivitet", "Callbacks, der venter", "Mål og provision"]} shot="dashboard" />
+          <FeatureSpotlight eyebrow="Power dialer" title="Ring mere, skriv mindre" text="Vælg kampagne og ring op med ét klik. Resultat, noter og callback gemmes, og næste lead står klar." bullets={["Opkald direkte i browseren", "Resultat med ét klik", "Callbacks på det rigtige tidspunkt"]} shot="call" link={{ href: routes.powerDialer, label: "Mere om power dialeren" }} />
+          <FeatureSpotlight reverse eyebrow="Salg" title="Registrér møder og salg" text="Når du booker et møde eller lukker et salg, registrerer du det i Nordcall – så har du og kunden samme tal." bullets={["Møder, salg og mersalg", "Kalenderfeed til kunden", "Overblik over forbrugte minutter"]} shot="budget" />
         </div>
       </section>
 
       <PartnerAppSection />
+
+      <section className="py-20 sm:py-24">
+        <div className="container">
+          <div className="relative overflow-hidden rounded-[2.25rem] bg-gradient-to-br from-electric-50 via-white to-electric-100 p-8 ring-1 ring-electric-100 sm:p-14">
+            <div className="grid items-center gap-10 lg:grid-cols-[1.2fr_1fr]">
+              <div>
+                <StatusBadge status="addon" />
+                <h2 className="mt-5 font-display text-3xl font-extrabold sm:text-4xl">Fakturér direkte via dit eget fakturasystem</h2>
+                <p className="lead mt-4 !text-lg">Når mødet er holdt, og partneren har givet status i sælger-/partner-appen, sender du fakturaen via dit eksisterende fakturasystem gennem en API-integration – baseret på dine møder, salg og timer.</p>
+                <div className="mt-8 flex flex-wrap gap-3">
+                  <ButtonLink href="/kontakt?emne=timer" arrow>Skriv dig på ventelisten</ButtonLink>
+                  <ButtonLink href={routes.pricing} variant="secondary">Se priser</ButtonLink>
+                </div>
+              </div>
+              <ol className="space-y-3">
+                {[["Book mødet", "I Nordcall i dag"], ["Partneren giver status og feedback", "I Nordcall i dag"], ["Møder og salg registreres", "I Nordcall i dag"], ["Fakturaen sendes via dit fakturasystem (API)", "Tilkøb · lanceres snart"]].map(([t, n], i) => (
+                  <li key={t} className="flex items-center gap-4 rounded-2xl bg-white p-4 shadow-card ring-1 ring-ink-100">
+                    <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-full text-sm font-bold ${i < 3 ? "bg-electric-500 text-white" : "bg-white text-electric-600 [border:1.5px_dashed_#8F9CFF]"}`}>{i + 1}</span>
+                    <span><span className="block font-bold text-navy-900">{t}</span><span className={`text-xs font-bold uppercase tracking-wider ${i < 3 ? "text-emerald-600" : "text-electric-600"}`}>{n}</span></span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <LinkedInModuleBand />
 
       <section className="py-20 sm:py-24">
         <div className="container">
           <SectionHeading eyebrow="Tilkøbsmoduler" title="Flere leads og nemmere fakturering" text="Begge moduler er under udvikling og kan tilkøbes ved lancering." />
           <div className="mt-12"><AddonModules /></div>
-          <div className="mt-12 text-center"><ButtonLink href={routes.pricing} variant="secondary" arrow>Se priser – samme pris som for bureauer</ButtonLink></div>
+          <div className="mt-12 text-center"><ButtonLink href={`${routes.pricing}#freelance`} variant="secondary" arrow>Se freelance-priserne</ButtonLink></div>
         </div>
       </section>
       <Faq items={faqs} title="Spørgsmål fra freelancere" />

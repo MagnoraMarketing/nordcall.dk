@@ -52,8 +52,8 @@ export const routes = {
 
 /** The two ways to use Nordcall. Chosen from the header and the footer. */
 export const solutions = [
-  { href: routes.bureau, title: "Telemarketing-bureau", short: "Bureau", text: "Team, kampagnetildeling, lead management og partnerfeedback", icon: "Building2" },
-  { href: routes.freelancer, title: "Solo / freelancer", short: "Freelancer", text: "Plug and play: importér, ring og book – alene", icon: "Rocket" },
+  { href: routes.bureau, title: "Telemarketing-bureau", short: "Bureau", text: "Log ind som admin, opret brugere og kampagner, og styr leads på tværs af kunder", icon: "Building2" },
+  { href: routes.freelancer, title: "Solo / freelancer", short: "Freelancer", text: "Plug and play: sælger og admin i samme login – ring, book og fakturér", icon: "Rocket" },
 ] as const;
 
 export const productNav = [
