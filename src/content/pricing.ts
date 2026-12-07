@@ -1,8 +1,8 @@
 // Single source of truth for every price on magnora-outbound.dk.
 // Change prices here only – the pricing page, the calculator and the structured data all read from this file.
 
-/** Free trial: full access to the platform for 7 days. Talk time and phone numbers are not included. */
-export const trial = { days: 7, price: 0 } as const;
+/** Free trial: full access to the platform for 7 days, including 10 test minutes (matches the backend trial plan). Phone numbers are not included. */
+export const trial = { days: 7, price: 0, minutes: 10 } as const;
 
 /** Phone numbers are bought per number. Teams with their own SIP trunk or telephony API can connect it instead. */
 export const phoneNumber = { name: "Telefonnummer", price: 99, unit: "pr. nummer pr. måned" } as const;
@@ -18,7 +18,7 @@ export const freelancePlans: FreelancePlan[] = [
     features: ["1 bruger – sælger og admin i samme login", "1.000 minutter inkluderet pr. måned", "Power dialer og opkald i browseren", "Lead management, kampagner og import", "Sælger-/partner-app med status og feedback", "Mulighed for tilkøbsmoduler"],
   },
   {
-    id: "freelance_professional", name: "Freelance Professional", price: 2800, minutes: 2000, highlight: true,
+    id: "freelance_professional", name: "Freelance Professional", price: 800, minutes: 2000, highlight: true,
     text: "Til freelanceren med flere kunder og et højt opkaldsvolumen.",
     features: ["1 bruger – sælger og admin i samme login", "2.000 minutter inkluderet pr. måned", "Alt i Freelance Starter", "Eget nummer pr. kampagne", "Registrering af møder, salg og mersalg", "Mulighed for tilkøbsmoduler"],
   },

@@ -266,7 +266,7 @@ export function PriceCalculator({ initialKind = "solo" }: { initialKind?: Kind }
               <span className="text-ink-300">{open ? "Fra pr. måned" : "I alt pr. måned"}</span>
               <span className="font-display text-4xl font-extrabold">{money(total)}</span>
             </div>
-            <p className="mt-2 text-xs text-ink-400">{open ? "Punkter markeret “Tilbud” prissættes i dit personlige tilbud. " : ""}{trial.days} dages gratis prøve med fuld adgang. Taletid og telefonnumre tilkøbes.</p>
+            <p className="mt-2 text-xs text-ink-400">{open ? "Punkter markeret “Tilbud” prissættes i dit personlige tilbud. " : ""}{trial.days} dages gratis prøve med fuld adgang og {trial.minutes} testminutter. Telefonnumre tilkøbes.</p>
           </div>
         </div>
 
