@@ -66,7 +66,7 @@ export async function POST(request: Request) {
   const apiKey = process.env.RESEND_API_KEY;
   // Calculator leads go to Magnora Marketing; other forms to the general inbox.
   const to = kind === "beregner" ? (process.env.LEAD_TO_EMAIL || site.leadEmail) : (process.env.CONTACT_TO_EMAIL || site.email);
-  const from = process.env.CONTACT_FROM_EMAIL || "Nordcall <noreply@nordcall.dk>";
+  const from = process.env.CONTACT_FROM_EMAIL || "Magnora Outbound <noreply@magnora-outbound.dk>";
   if (!apiKey) {
     console.warn("Contact form: RESEND_API_KEY is not set; offering mailto fallback.");
     return NextResponse.json({ ok: false, fallback: "mailto", error: "Formularen er ikke koblet til e-mail endnu." }, { status: 503 });
@@ -74,7 +74,7 @@ export async function POST(request: Request) {
 
   const subject = kind === "demo" ? `Demoanmodning: ${data.company} (${data.name})`
     : kind === "beregner" ? `Nyt lead fra prisberegneren: ${data.company}`
-    : `Henvendelse fra nordcall.dk: ${data.name}`;
+    : `Henvendelse fra magnora-outbound.dk: ${data.name}`;
   const rows = Object.entries(data).filter(([, v]) => v).map(([k, v]) => `<tr><td style="padding:4px 12px 4px 0;color:#5d6a84">${k}</td><td style="padding:4px 0">${escapeHtml(v).replace(/\n/g, "<br>")}</td></tr>`).join("");
   const response = await fetch("https://api.resend.com/emails", {
     method: "POST",

@@ -12,7 +12,7 @@ const groupShot: Record<string, keyof typeof shots> = { opkald: "dialer", leads:
 
 export const metadata = pageMetadata({
   title: "Funktioner – power dialer, leads, møder og teamoverblik",
-  description: "Se alle funktioner i Nordcall: power dialer, opkald i browseren, lead management, import, callbacks, mødebooking, partnerportal, budget og teamstatistik.",
+  description: "Se alle funktioner i Magnora Outbound: power dialer, opkald i browseren, lead management, import, callbacks, mødebooking, partnerportal, budget og teamstatistik.",
   path: routes.features,
   keywords: ["power dialer", "lead management", "telemarketing software", "mødebooking system"],
 });
@@ -22,7 +22,7 @@ export default function FeaturesPage() {
     <>
       <JsonLd data={breadcrumbSchema(crumbs)} />
       <PageHero eyebrow="Funktioner" crumbs={crumbs} title={<>Alt, hvad dit outbound-team bruger – <span className="text-gradient">i ét system</span></>}
-        text="Nordcall dækker hele vejen fra importeret leadliste til godkendt møde. Her er de funktioner, der findes i systemet i dag – vist med rigtige skærmbilleder og fiktive data." />
+        text="Magnora Outbound dækker hele vejen fra importeret leadliste til godkendt møde. Her er de funktioner, der findes i systemet i dag – vist med rigtige skærmbilleder og fiktive data." />
 
       <nav aria-label="Funktionsgrupper" className="sticky top-[72px] z-30 border-y border-ink-100 bg-white/90 backdrop-blur">
         <div className="container flex gap-2 overflow-x-auto py-3">

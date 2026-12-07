@@ -27,14 +27,14 @@ export default function LeadManagementPage() {
         { eyebrow: "Kampagner", title: "Hver kampagne med sit eget setup", text: "Kampagner samler leadlister, udgående nummer, bookinglink og opfølgningsmail, så sælgeren har alt klar.", bullets: ["Eget udgående nummer pr. kampagne", "Bookinglink og kalenderfeed", "Skabelon til opfølgningsmail"], shot: "campaigns", link: { href: routes.integrations, label: "Se integrationerne" } },
       ]}
       faqs={[
-        { q: "Hvilke filformater kan vi importere?", a: "CSV, TSV, TXT og Excel (.xlsx). Du matcher selv kolonnerne til felterne i Nordcall." },
-        { q: "Synkroniserer Nordcall med vores CRM?", a: "Ikke i dag. CRM-synkronisering er en kommende mulighed. I dag kan leads og opkald eksporteres til CSV." },
+        { q: "Hvilke filformater kan vi importere?", a: "CSV, TSV, TXT og Excel (.xlsx). Du matcher selv kolonnerne til felterne i Magnora Outbound." },
+        { q: "Synkroniserer Magnora Outbound med vores CRM?", a: "Ikke i dag. CRM-synkronisering er en kommende mulighed. I dag kan leads og opkald eksporteres til CSV." },
         { q: "Kan sælgerne se alle leads?", a: "Sælgere ser de kampagner, de er tildelt. Administratorer ser hele teamet." },
       ]}
       related={[
         { href: routes.powerDialer, title: "Power Dialer", text: "Ring leads igennem i en fast kø." },
         { href: "/blog/lead-management-guide", title: "Guide til lead management", text: "Sådan holder du styr på B2B-leads." },
-        { href: routes.features, title: "Alle funktioner", text: "Det komplette overblik over Nordcall." },
+        { href: routes.features, title: "Alle funktioner", text: "Det komplette overblik over Magnora Outbound." },
       ]}
     />
   );

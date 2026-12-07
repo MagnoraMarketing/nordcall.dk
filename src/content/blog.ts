@@ -1,6 +1,8 @@
 // Blog articles. Body uses a small markdown subset rendered by src/lib/markdown.tsx:
 // ## heading, ### subheading, - list, 1. list, > quote, **bold**, [link](/path).
 
+import { pagePosts } from "@/content/blog-pages";
+
 export type Category = { slug: string; name: string; description: string };
 
 export const categories: Category[] = [
@@ -11,12 +13,26 @@ export const categories: Category[] = [
   { slug: "salgsautomatisering", name: "Salgsautomatisering", description: "Automatisér opfølgning og frigør tid til samtalerne." },
 ];
 
+/** Every article ends with a call to action to the page it belongs to. */
+export type PostCta = { title: string; text: string; href: string; label: string };
+
 export type Post = {
   slug: string; title: string; description: string; category: string; date: string; readingMinutes: number;
-  keywords: string[]; excerpt: string; body: string; related: string[];
+  keywords: string[]; excerpt: string; body: string; related: string[]; cta?: PostCta;
 };
 
-export const posts: Post[] = [
+const guideCtas: Record<string, PostCta> = {
+  "hvad-er-en-power-dialer": { title: "Se power dialeren", text: "Næste lead står klar, og resultatet gemmes med ét klik.", href: "/power-dialer", label: "Læs om power dialeren" },
+  "effektiv-telemarketing": { title: "Prøv den interaktive demo", text: "Ring en kø igennem med fiktive data.", href: "/produktdemo", label: "Åbn produktdemoen" },
+  "b2b-leadgenerering": { title: "Se lead management", text: "Kampagner, leadlister og status på hver virksomhed.", href: "/lead-management", label: "Læs om lead management" },
+  "effektiv-moedebooking": { title: "Se partner-appen", text: "Kunden ser møderne og giver status efter hvert møde.", href: "/partner-app", label: "Læs om partner-appen" },
+  "outbound-sales-guide": { title: "Se outbound calling", text: "Ring fra browseren med kampagnens eget nummer.", href: "/outbound-calling", label: "Læs om outbound calling" },
+  "lead-management-guide": { title: "Se lead management", text: "Kampagner, leadlister og status på hver virksomhed.", href: "/lead-management", label: "Læs om lead management" },
+  "linkedin-outreach": { title: "LinkedIn Outreach-modulet", text: "Tilkøbsmodul, der lanceres snart. Skriv dig på ventelisten.", href: "/linkedin-outreach", label: "Læs om modulet" },
+  "automatiseret-salgsopfoelgning": { title: "Se outreach-flowet", text: "Syv trin fra målgruppe til registreret salg.", href: "/outreach", label: "Se outreach-flowet" },
+};
+
+const guides: Post[] = [
   {
     slug: "hvad-er-en-power-dialer",
     title: "Hvad er en power dialer? Sådan får dit salgsteam flere samtaler",
@@ -55,9 +71,9 @@ Interesseret, møde booket, ring tilbage, intet svar. Jo hurtigere resultatet re
 ### Opkald direkte i browseren
 Moderne power dialers kræver ingen installation. Sælgeren ringer med headset direkte fra browseren.
 
-## Sådan gør Nordcall
+## Sådan gør Magnora Outbound
 
-[Nordcalls power dialer](/power-dialer) samler opkaldskø, browseropkald og resultater i én skærm. Sælgeren vælger kampagne og eventuelt en leadliste, og Nordcall sørger for, at callbacks, afsluttede leads og ugyldige numre holdes uden for køen. Efter samtalen vælges resultatet, noterne gemmes, og næste lead står klar.
+[Magnora Outbounds power dialer](/power-dialer) samler opkaldskø, browseropkald og resultater i én skærm. Sælgeren vælger kampagne og eventuelt en leadliste, og Magnora Outbound sørger for, at callbacks, afsluttede leads og ugyldige numre holdes uden for køen. Efter samtalen vælges resultatet, noterne gemmes, og næste lead står klar.
 
 Vil du se det i praksis? Prøv den [interaktive produktdemo](/produktdemo), eller [book en personlig demo](/book-demo).`,
   },
@@ -98,7 +114,7 @@ Sælgere, der kan se deres egen fremdrift mod dagens og månedens mål, holder m
 
 ## Værktøjet gør forskellen
 
-Alle syv greb bliver lettere med det rigtige [telemarketing-system](/funktioner). I Nordcall importerer I lister fra CSV eller Excel, deler dem i leadlister, ringer fra en [power dialer](/power-dialer) og følger resultaterne live på dashboardet.`,
+Alle syv greb bliver lettere med det rigtige [telemarketing-system](/funktioner). I Magnora Outbound importerer I lister fra CSV eller Excel, deler dem i leadlister, ringer fra en [power dialer](/power-dialer) og følger resultaterne live på dashboardet.`,
   },
   {
     slug: "b2b-leadgenerering",
@@ -135,7 +151,7 @@ Brug de samme statusser for alle leads, så I kan se, hvor i processen hver virk
 > Et lead er først kvalificeret, når I ved, om der er behov, beslutningstager og timing.
 
 ## Saml det i ét system
-Når lister, opkald og statusser ligger samme sted, bliver leadgenereringen målbar. Med [Nordcalls lead management](/lead-management) importerer I lister, segmenterer i kampagner og leadlister og følger hver virksomheds status fra første opkald til møde.`,
+Når lister, opkald og statusser ligger samme sted, bliver leadgenereringen målbar. Med [Magnora Outbounds lead management](/lead-management) importerer I lister, segmenterer i kampagner og leadlister og følger hver virksomheds status fra første opkald til møde.`,
   },
   {
     slug: "effektiv-moedebooking",
@@ -166,8 +182,8 @@ Hvis I booker møder for andre, er feedback fra kunden afgørende. Var det et go
 
 > De bedste mødebookere er dem, der får at vide, hvordan møderne gik.
 
-## Mødebooking i Nordcall
-Nordcall er bygget som et [mødebooking-system](/brancher/moedebooking-bureauer). Sælgeren booker mødet direkte fra opkaldet med kampagnens bookinglink ved hånden. Jeres kunder ser møderne i [partnerportalen](/funktioner#moeder), og efter mødet vurderer de det – så sælgeren kan se resultatet.`,
+## Mødebooking i Magnora Outbound
+Magnora Outbound er bygget som et [mødebooking-system](/brancher/moedebooking-bureauer). Sælgeren booker mødet direkte fra opkaldet med kampagnens bookinglink ved hånden. Jeres kunder ser møderne i [partnerportalen](/funktioner#moeder), og efter mødet vurderer de det – så sælgeren kan se resultatet.`,
   },
   {
     slug: "outbound-sales-guide",
@@ -207,8 +223,8 @@ Gode outbound-teams har klare mål pr. dag, uge og måned, synlig fremdrift og h
 
 > Outbound bliver forudsigeligt, når aktivitet, resultater og opfølgning måles i samme system.
 
-## Outbound calling med Nordcall
-[Nordcall](/outbound-calling) giver jeres team browseropkald, en power dialer, mål og budget pr. sælger og et overblik over resultater pr. kampagne. Se det hele i [produktdemoen](/produktdemo).`,
+## Outbound calling med Magnora Outbound
+[Magnora Outbound](/outbound-calling) giver jeres team browseropkald, en power dialer, mål og budget pr. sælger og et overblik over resultater pr. kampagne. Se det hele i [produktdemoen](/produktdemo).`,
   },
   {
     slug: "lead-management-guide",
@@ -239,13 +255,13 @@ Opkald, noter og møder skal kunne ses samlet, når næste samtale starter.
 
 > Godt lead management betyder, at næste sælger kan tage over uden at starte forfra.
 
-## Lead management i Nordcall
-Med [Nordcalls lead management](/lead-management) får I virksomheder med 11 statusser, filtre, kampagner og leadlister, import fra CSV og Excel, adgangsstyring pr. sælger og historik direkte i dialeren.`,
+## Lead management i Magnora Outbound
+Med [Magnora Outbounds lead management](/lead-management) får I virksomheder med 11 statusser, filtre, kampagner og leadlister, import fra CSV og Excel, adgangsstyring pr. sælger og historik direkte i dialeren.`,
   },
   {
     slug: "linkedin-outreach",
     title: "LinkedIn outreach og telefon: den stærke kombination",
-    description: "Sådan kombinerer du LinkedIn outreach med telefonisk opfølgning i B2B-salg – og hvordan Nordcall arbejder mod samlet outreach.",
+    description: "Sådan kombinerer du LinkedIn outreach med telefonisk opfølgning i B2B-salg – og hvordan Magnora Outbound arbejder mod samlet outreach.",
     category: "outbound-salg",
     date: "2026-10-13",
     readingMinutes: 6,
@@ -274,8 +290,8 @@ En kort, relevant besked på LinkedIn gør navnet kendt. Når du ringer bagefter
 
 > Den bedste outreach føles ikke som outreach for modtageren.
 
-## Nordcall og samlet outreach
-I dag håndterer Nordcall telefondelen: opkald, noter, callbacks, møder og opfølgningsmail. **LinkedIn-outreach er ikke en del af Nordcall i dag** – det er en kommende mulighed i vores vision om at samle flere kanaler i samme flow. Læs mere om [visionen for outreach](/outreach).`,
+## Magnora Outbound og samlet outreach
+I dag håndterer Magnora Outbound telefondelen: opkald, noter, callbacks, møder og opfølgningsmail. **LinkedIn-outreach er ikke en del af Magnora Outbound i dag** – det er en kommende mulighed i vores vision om at samle flere kanaler i samme flow. Læs mere om [visionen for outreach](/outreach).`,
   },
   {
     slug: "automatiseret-salgsopfoelgning",
@@ -303,10 +319,13 @@ Spørg, hvordan mødet gik. Når kunden eller samarbejdspartneren giver feedback
 
 > Automatisering skal fjerne glemsel, ikke nærvær.
 
-## Opfølgning i Nordcall
-I Nordcall planlægges [callbacks](/funktioner#moeder) direkte fra opkaldet, og leadet holdes ude af køen, til tiden kommer. Sælgeren kan sende en opfølgningsmail fra kampagnens skabelon, møderne kan abonneres på via kalenderfeed, og partnere giver feedback på hvert møde.`,
+## Opfølgning i Magnora Outbound
+I Magnora Outbound planlægges [callbacks](/funktioner#moeder) direkte fra opkaldet, og leadet holdes ude af køen, til tiden kommer. Sælgeren kan sende en opfølgningsmail fra kampagnens skabelon, møderne kan abonneres på via kalenderfeed, og partnere giver feedback på hvert møde.`,
   },
 ];
+
+export const posts: Post[] = [...pagePosts, ...guides.map((post) => ({ ...post, cta: guideCtas[post.slug] }))]
+  .sort((a, b) => b.date.localeCompare(a.date));
 
 export const getPost = (slug: string) => posts.find((post) => post.slug === slug);
 export const getCategory = (slug: string) => categories.find((category) => category.slug === slug);

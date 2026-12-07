@@ -49,7 +49,7 @@ export function ProductTour() {
       <figure className="overflow-hidden rounded-[1.35rem] bg-white shadow-frame ring-1 ring-navy-900/10">
         <div className="flex h-10 items-center gap-3 border-b border-ink-100 bg-gradient-to-b from-white to-ink-50 px-4">
           <span className="flex gap-1.5" aria-hidden><i className="h-3 w-3 rounded-full bg-[#FF5F57]" /><i className="h-3 w-3 rounded-full bg-[#FEBC2E]" /><i className="h-3 w-3 rounded-full bg-[#28C840]" /></span>
-          <span className="mx-auto flex h-6 max-w-xs flex-1 items-center justify-center gap-1.5 rounded-md bg-white px-3 text-[0.7rem] font-medium text-ink-400 ring-1 ring-ink-100"><Lock className="h-3 w-3" aria-hidden /> app.nordcall.dk</span>
+          <span className="mx-auto flex h-6 max-w-xs flex-1 items-center justify-center gap-1.5 rounded-md bg-white px-3 text-[0.7rem] font-medium text-ink-400 ring-1 ring-ink-100"><Lock className="h-3 w-3" aria-hidden /> app.magnora-outbound.dk</span>
           <button type="button" onClick={() => setPlaying((value) => !value)} className="grid h-7 w-7 place-items-center rounded-full text-ink-500 hover:bg-ink-100" aria-label={playing ? "Sæt rundvisningen på pause" : "Afspil rundvisningen"}>
             {playing ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
           </button>

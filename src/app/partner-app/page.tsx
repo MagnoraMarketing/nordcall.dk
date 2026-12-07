@@ -7,14 +7,14 @@ const crumbs = [{ name: "Forside", path: "/" }, { name: "Partner-app", path: rou
 
 export const metadata = pageMetadata({
   title: "Partner-app – status og feedback efter hvert møde",
-  description: "Nordcalls partner-app giver jeres kunder og samarbejdspartnere eget login, hvor de ser bookede møder i en kalender og giver status og feedback efter mødet.",
+  description: "Magnora Outbounds partner-app giver jeres kunder og samarbejdspartnere eget login, hvor de ser bookede møder i en kalender og giver status og feedback efter mødet.",
   path: routes.partnerApp,
   keywords: ["mødefeedback", "partnerportal", "kundeportal mødebooking"],
 });
 
 const faqs = [
   { q: "Hvem bruger partner-appen?", a: "Jeres kunder eller samarbejdspartnere – dem, I booker møder for. De får deres eget login og ser kun deres egne møder." },
-  { q: "Hvad sker der med feedbacken?", a: "Den gemmes på mødet i Nordcall, så sælgeren og administratoren kan se den med det samme." },
+  { q: "Hvad sker der med feedbacken?", a: "Den gemmes på mødet i Magnora Outbound, så sælgeren og administratoren kan se den med det samme." },
   { q: "Kan partneren få møderne i sin egen kalender?", a: "Ja. Partneren kan abonnere på et kalenderfeed i Google Kalender, Outlook eller Apple Kalender." },
   { q: "Kan den bruges på mobilen?", a: "Ja. Partner-appen åbnes i browseren og fungerer på både mobil og computer." },
 ];
@@ -25,7 +25,7 @@ export default function PartnerAppPage() {
       <JsonLd data={[breadcrumbSchema(crumbs), faqSchema(faqs)]} />
       <PageHero eyebrow="Partner-app" crumbs={crumbs} shot="partnerPortal" actions={false}
         title={<>Kunden giver feedback – <span className="text-gradient">sælgeren lærer</span></>}
-        text="Sælger-/partner-appen er jeres kunders og partneres eget login til Nordcall. De ser alle bookede møder, og efter mødet giver de status og feedback, som sælgeren ser med det samme. Tilgængelig i dag for både bureauer og freelancere.">
+        text="Sælger-/partner-appen er jeres kunders og partneres eget login til Magnora Outbound. De ser alle bookede møder, og efter mødet giver de status og feedback, som sælgeren ser med det samme. Tilgængelig i dag for både bureauer og freelancere.">
         <div className="mt-9 flex flex-wrap gap-3">
           <ButtonLink href={routes.bookDemo} size="lg" arrow>Book en demo</ButtonLink>
           <ButtonLink href={appLinks.partnerPortal} size="lg" variant="secondary" external>Log ind som partner</ButtonLink>

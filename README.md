@@ -1,8 +1,8 @@
-# nordcall.dk
+# magnora-outbound.dk
 
-Salgs- og præsentationssitet for **Nordcall**. Det er en selvstændig Next.js-frontend med forside, produktsider, interaktiv demo, priser, brancher, blog og kontakt.
+Salgs- og præsentationssitet for **Magnora Outbound** (tidligere Nordcall). Det er en selvstændig Next.js-frontend med forside, produktsider, interaktiv demo, priser, brancher, blog og kontakt.
 
-Selve Nordcall-systemet (dialer, Supabase, API'er og login) ligger i et separat repo og en separat deployment: [`outbound-dialer12`](https://github.com/MagnoraMarketing/outbound-dialer12). Dette site ændrer intet i systemet. Det linker kun til det, via **Log ind**, **Prøv systemet**, **Gå til dialer** og **Partnerportal**.
+Selve Magnora Outbound-systemet (dialer, Supabase, API'er og login) ligger i et separat repo og en separat deployment: [`outbound-dialer12`](https://github.com/MagnoraMarketing/outbound-dialer12). Dette site ændrer intet i systemet. Det linker kun til det, via **Log ind**, **Prøv systemet**, **Gå til dialer** og **Partnerportal**.
 
 ## Kom i gang
 
@@ -19,10 +19,10 @@ npm run lint && npm run typecheck
 | Variabel | Formål | Standard |
 |---|---|---|
 | `NEXT_PUBLIC_SITE_URL` | Sitets egen URL (canonical, sitemap, OG) | `https://nordcall.dk` |
-| `NEXT_PUBLIC_APP_URL` | URL til Nordcall-systemet (alle login-/app-links) | `https://outbound-dialer12.vercel.app` |
+| `NEXT_PUBLIC_APP_URL` | URL til Magnora Outbound-systemet (alle login-/app-links) | `https://outbound-dialer12.vercel.app` |
 | `RESEND_API_KEY` | Sender kontakt- og demoformularer som e-mail | – |
 | `CONTACT_TO_EMAIL` | Modtager af henvendelser | `hej@nordcall.dk` |
-| `CONTACT_FROM_EMAIL` | Afsender (verificeret domæne i Resend) | `Nordcall <noreply@nordcall.dk>` |
+| `CONTACT_FROM_EMAIL` | Afsender (verificeret domæne i Resend) | `Magnora Outbound <noreply@magnora-outbound.dk>` |
 
 Uden `RESEND_API_KEY` virker formularerne stadig: validering og spambeskyttelse kører, og brugeren får et udfyldt `mailto:`-link til `hej@nordcall.dk`.
 

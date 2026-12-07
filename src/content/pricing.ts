@@ -1,7 +1,11 @@
-// Single source of truth for every price on nordcall.dk.
+// Single source of truth for every price on magnora-outbound.dk.
 // Change prices here only – the pricing page, the calculator and the structured data all read from this file.
 
-export const trial = { days: 7, minutes: 10, price: 0 } as const;
+/** Free trial: full access to the platform for 7 days. Talk time and phone numbers are not included. */
+export const trial = { days: 7, price: 0 } as const;
+
+/** Phone numbers are bought per number. Teams with their own SIP trunk or telephony API can connect it instead. */
+export const phoneNumber = { name: "Telefonnummer", price: 99, unit: "pr. nummer pr. måned" } as const;
 
 export type FreelancePlan = {
   id: "freelance_starter" | "freelance_professional"; name: string; price: number; minutes: number; text: string; features: string[]; highlight: boolean;
@@ -46,7 +50,7 @@ export const enterprise = {
 } as const;
 
 /**
- * Whether AI Voice and Enterprise can be bought in the Nordcall system today.
+ * Whether AI Voice and Enterprise can be bought in the Magnora Outbound system today.
  * Set to true when the modules are live in the system and in billing; the site then drops the "lanceres snart" label.
  */
 export const modulesLive = { aiVoice: false, enterprise: false } as const;

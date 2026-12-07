@@ -11,7 +11,7 @@ const dev = site.developer;
 
 export const metadata = pageMetadata({
   title: "Om os – bygget på 20 års salgserfaring",
-  description: `Nordcall er udviklet af ${dev.domain} og bygger på over 20 års egen salgserfaring kombineret med viden om CRM, virksomhedsstruktur og webudvikling.`,
+  description: `Magnora Outbound er udviklet af ${dev.domain} og bygger på over 20 års egen salgserfaring kombineret med viden om CRM, virksomhedsstruktur og webudvikling.`,
   path: routes.about,
 });
 
@@ -49,7 +49,7 @@ const principles = [
   { icon: "Zap", title: "Fart i hverdagen", text: "Hvert klik, der ikke handler om kunden, er et klik for meget. Vi bygger til tempo." },
   { icon: "Users", title: "Til hele teamet", text: "Sælgere, ledere og samarbejdspartnere ser hver især det, der er relevant for dem." },
   { icon: "ShieldCheck", title: "Data i trygge rammer", text: "Hvert teams data er adskilt, og adgang styres efter rolle." },
-  { icon: "Handshake", title: "Ærlighed om produktet", text: "Vi viser, hvad Nordcall kan i dag – og markerer tydeligt, hvad der er på vej." },
+  { icon: "Handshake", title: "Ærlighed om produktet", text: "Vi viser, hvad Magnora Outbound kan i dag – og markerer tydeligt, hvad der er på vej." },
 ];
 
 const facts = [
@@ -65,12 +65,12 @@ export default function AboutPage() {
       <JsonLd data={breadcrumbSchema(crumbs)} />
       <PageHero eyebrow="Om os" crumbs={crumbs}
         title={<>Bygget af sælgere – <span className="text-gradient">til sælgere</span></>}
-        text={`Nordcall er udviklet af ${dev.domain}. Konceptet bygger på over 20 års egen salgserfaring kombineret med baggrundsviden inden for CRM, virksomhedsstruktur og webudvikling.`} />
+        text={`Magnora Outbound er udviklet af ${dev.domain}. Konceptet bygger på over 20 års egen salgserfaring kombineret med baggrundsviden inden for CRM, virksomhedsstruktur og webudvikling.`} />
 
       <section className="py-20 sm:py-28">
         <div className="container">
           <FeatureSpotlight eyebrow="Historien" title="Vi byggede det system, vi selv manglede"
-            text={`Bag Nordcall står ${dev.name} – et vækstbureau med speciale i B2B-telesalg, mødebooking og digitale løsninger. Erfaringen fra mange års salgsarbejde viste, at regneark, separate telefonsystemer og kalendere, der ikke taler sammen, koster tid og møder. Derfor samlede vi hele outbound-flowet ét sted – bygget ud fra, hvordan telemarketing faktisk foregår.`}
+            text={`Bag Magnora Outbound står ${dev.name} – et vækstbureau med speciale i B2B-telesalg, mødebooking og digitale løsninger. Erfaringen fra mange års salgsarbejde viste, at regneark, separate telefonsystemer og kalendere, der ikke taler sammen, koster tid og møder. Derfor samlede vi hele outbound-flowet ét sted – bygget ud fra, hvordan telemarketing faktisk foregår.`}
             bullets={["Udviklet ud fra praktisk erfaring med salgskampagner", "Til både telemarketing-bureauer og selvstændige sælgere", "Løbende forbedret ud fra erfaringer fra praksis"]}
             shot="dashboard" />
         </div>
@@ -78,7 +78,7 @@ export default function AboutPage() {
 
       <section className="bg-ink-50 py-20 sm:py-24">
         <div className="container">
-          <SectionHeading eyebrow="Fundamentet" title="Fire fagligheder i ét system" text="Et godt salgsværktøj kræver mere end en god telefon. Nordcall er bygget på erfaring fra fire områder, der skal spille sammen." />
+          <SectionHeading eyebrow="Fundamentet" title="Fire fagligheder i ét system" text="Et godt salgsværktøj kræver mere end en god telefon. Magnora Outbound er bygget på erfaring fra fire områder, der skal spille sammen." />
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {foundations.map((f, i) => (
               <Reveal key={f.title} delay={i * 70} className="h-full">
@@ -125,7 +125,7 @@ export default function AboutPage() {
                   <h2 className="mt-4 font-display text-3xl font-extrabold !text-white sm:text-4xl">{dev.domain}</h2>
                   <p className="mt-5 text-lg leading-relaxed text-ink-300">
                     {dev.name} er et resultatdrevet vækstbureau med speciale i B2B-telesalg, mødebooking, leadgenerering, webudvikling og AI-integration.
-                    Den samme kombination af salgskraft og teknik ligger bag Nordcall: et system, der er udviklet af folk, der selv har brugt årevis i telefonen.
+                    Den samme kombination af salgskraft og teknik ligger bag Magnora Outbound: et system, der er udviklet af folk, der selv har brugt årevis i telefonen.
                   </p>
                   <div className="mt-8 flex flex-wrap gap-3">
                     <ButtonLink href={dev.aboutUrl} variant="light" external>Læs mere på {dev.domain}</ButtonLink>
@@ -166,7 +166,7 @@ export default function AboutPage() {
       <section className="py-20">
         <div className="container max-w-3xl text-center">
           <h2 className="h-section">Er du allerede kunde?</h2>
-          <p className="lead mt-4">Log ind i Nordcall-systemet, eller åbn partner-appen som samarbejdspartner.</p>
+          <p className="lead mt-4">Log ind i Magnora Outbound-systemet, eller åbn partner-appen som samarbejdspartner.</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <ButtonLink href={appLinks.login} external>Log ind</ButtonLink>
             <ButtonLink href={appLinks.partnerPortal} variant="secondary" external>Partner-app</ButtonLink>

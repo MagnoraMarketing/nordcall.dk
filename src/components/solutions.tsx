@@ -50,10 +50,10 @@ export const linkedinFlow = [
   { icon: "Target", title: "Vælg målgruppe", text: "Definér branche, rolle og område for de beslutningstagere, I vil i kontakt med.", status: "addon" as const },
   { icon: "Send", title: "Automatisk LinkedIn-outreach", text: "Modulet sender forbindelsesanmodninger og personlige beskeder i jeres navn.", status: "addon" as const },
   { icon: "Inbox", title: "Svar og bookinger samles", text: "Positive svar og bookede samtaler registreres automatisk som leads.", status: "addon" as const },
-  { icon: "LayoutGrid", title: "Kampagne oprettes", text: "Leadsene lægges i en ny kampagne i Nordcall – klar til opkald.", status: "addon" as const },
+  { icon: "LayoutGrid", title: "Kampagne oprettes", text: "Leadsene lægges i en ny kampagne i Magnora Outbound – klar til opkald.", status: "addon" as const },
   { icon: "PhoneCall", title: "Ring op eller book", text: "Power dialeren ringer leadsene op, og møder bookes i kalenderen.", status: "live" as const },
   { icon: "Handshake", title: "Partner giver feedback", text: "Efter mødet giver partneren status i partner-appen.", status: "live" as const },
-  { icon: "TrendingUp", title: "Salg registreres", text: "Møder, salg og mersalg registreres og godkendes i Nordcall.", status: "live" as const },
+  { icon: "TrendingUp", title: "Salg registreres", text: "Møder, salg og mersalg registreres og godkendes i Magnora Outbound.", status: "live" as const },
 ];
 
 export function LinkedInFlow({ dark = false }: { dark?: boolean }) {
@@ -66,7 +66,7 @@ export function LinkedInFlow({ dark = false }: { dark?: boolean }) {
             <span className={`mt-4 font-display text-xs font-extrabold ${dark ? "text-electric-300" : "text-electric-500"}`}>TRIN {i + 1}</span>
             <h3 className={`mt-1 font-display text-[0.98rem] font-bold leading-snug ${dark ? "!text-white" : ""}`}>{step.title}</h3>
             <p className={`mt-2 flex-1 text-sm leading-relaxed [overflow-wrap:anywhere] hyphens-auto ${dark ? "text-ink-300" : "text-ink-500"}`}>{step.text}</p>
-            <span className={`mt-3 text-[0.68rem] font-bold uppercase tracking-wider ${step.status === "live" ? "text-emerald-500" : dark ? "text-electric-300" : "text-electric-600"}`}>{step.status === "live" ? "● I Nordcall i dag" : "◌ Tilkøbsmodul"}</span>
+            <span className={`mt-3 text-[0.68rem] font-bold uppercase tracking-wider ${step.status === "live" ? "text-emerald-500" : dark ? "text-electric-300" : "text-electric-600"}`}>{step.status === "live" ? "● I Magnora Outbound i dag" : "◌ Tilkøbsmodul"}</span>
           </div>
         </Reveal>
       ))}
@@ -84,10 +84,10 @@ export function LinkedInModuleBand() {
         <div className="mx-auto max-w-3xl text-center">
           <StatusBadge status="addon" />
           <h2 className="mt-5 font-display text-3xl font-extrabold leading-tight !text-white sm:text-5xl">LinkedIn Outreach: fra forbindelse til opkald – automatisk</h2>
-          <p className="mt-5 text-lg text-ink-300">Tilkøbsmodulet finder og kontakter jeres målgruppe på LinkedIn, samler svar og bookinger og opretter dem som en kampagne i Nordcall. Så ringer I dem op med power dialeren – eller booker mødet direkte i kalenderen.</p>
+          <p className="mt-5 text-lg text-ink-300">Tilkøbsmodulet finder og kontakter jeres målgruppe på LinkedIn, samler svar og bookinger og opretter dem som en kampagne i Magnora Outbound. Så ringer I dem op med power dialeren – eller booker mødet direkte i kalenderen.</p>
         </div>
         <div className="mt-14"><LinkedInFlow dark /></div>
-        <p className="mx-auto mt-8 max-w-2xl text-center text-sm text-ink-400">Trin med stiplet ramme hører til tilkøbsmodulet, som er under udvikling og lanceres snart. Trin 5–7 findes i Nordcall i dag.</p>
+        <p className="mx-auto mt-8 max-w-2xl text-center text-sm text-ink-400">Trin med stiplet ramme hører til tilkøbsmodulet, som er under udvikling og lanceres snart. Trin 5–7 findes i Magnora Outbound i dag.</p>
         <div className="mt-10 flex flex-wrap justify-center gap-3">
           <ButtonLink href={routes.waitlist} variant="light" size="lg" arrow>Skriv dig på ventelisten</ButtonLink>
           <ButtonLink href={routes.linkedin} variant="outline-light" size="lg">Læs om modulet</ButtonLink>
@@ -105,9 +105,9 @@ export function PartnerAppSection() {
         <Reveal>
           <span className="eyebrow">Partner-app</span>
           <h2 className="h-section mt-4">Status og feedback efter hvert møde</h2>
-          <p className="lead mt-5 !text-lg">Sælger-/partner-appen giver jeres kunder og samarbejdspartnere deres eget login. Her ser de alle bookede møder i en kalender og giver status og feedback, når mødet er holdt – og feedbacken lander direkte hos sælgeren i Nordcall.</p>
+          <p className="lead mt-5 !text-lg">Sælger-/partner-appen giver jeres kunder og samarbejdspartnere deres eget login. Her ser de alle bookede møder i en kalender og giver status og feedback, når mødet er holdt – og feedbacken lander direkte hos sælgeren i Magnora Outbound.</p>
           <ul className="mt-7 space-y-3">
-            {["Alle møder i en kalender – også som kalenderfeed", "Status og feedback efter mødet med én knap", "Tydelig markering, når et møde mangler status efter 12 timer", "Sælgeren ser feedbacken direkte i Nordcall"].map((b) => (
+            {["Alle møder i en kalender – også som kalenderfeed", "Status og feedback efter mødet med én knap", "Tydelig markering, når et møde mangler status efter 12 timer", "Sælgeren ser feedbacken direkte i Magnora Outbound"].map((b) => (
               <li key={b} className="flex gap-3 text-ink-700"><Check className="mt-0.5 h-5 w-5 shrink-0 text-electric-500" aria-hidden />{b}</li>
             ))}
           </ul>
@@ -133,7 +133,7 @@ export function PartnerAppSection() {
 /** Add-on modules overview used on pricing and solution pages. */
 export function AddonModules() {
   const modules = [
-    { icon: "Send", title: "LinkedIn Outreach", text: "Automatisk outreach på LinkedIn. Svar og bookinger bliver til en kampagne i Nordcall, klar til opkald.", href: routes.linkedin, cta: "Læs om modulet" },
+    { icon: "Send", title: "LinkedIn Outreach", text: "Automatisk outreach på LinkedIn. Svar og bookinger bliver til en kampagne i Magnora Outbound, klar til opkald.", href: routes.linkedin, cta: "Læs om modulet" },
     { icon: "Timer", title: "Timer og fakturering via API", text: "Registrér timer, møder og salg pr. kunde, og send fakturaen direkte via jeres eksisterende fakturasystem gennem en API-integration.", href: "/kontakt?emne=timer", cta: "Skriv dig på ventelisten" },
   ];
   return (

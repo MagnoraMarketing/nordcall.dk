@@ -108,7 +108,7 @@ export function FeatureSpotlight({ eyebrow, title, text, bullets, shot, reverse 
   );
 }
 
-export function CtaBand({ title = "Se, hvad Nordcall kan gøre for jeres salg", text = "Book en personlig demo på 30 minutter. Vi viser systemet med jeres egen proces og svarer på alt – helt uforpligtende." }: { title?: string; text?: string }) {
+export function CtaBand({ title = "Se, hvad Magnora Outbound kan gøre for jeres salg", text = "Book en personlig demo på 30 minutter. Vi viser systemet med jeres egen proces og svarer på alt – helt uforpligtende." }: { title?: string; text?: string }) {
   return (
     <section className="py-20 sm:py-28">
       <div className="container">
@@ -191,11 +191,11 @@ export function MobileAppSection() {
       <div className="container">
         <div className="relative grid items-center gap-10 overflow-hidden rounded-[2.25rem] bg-gradient-to-br from-electric-50 via-white to-electric-100 px-6 py-14 ring-1 ring-electric-100 sm:px-14 lg:grid-cols-[1.2fr_1fr]">
           <Reveal>
-            <span className="eyebrow">Nordcall på mobilen</span>
+            <span className="eyebrow">Magnora Outbound på mobilen</span>
             <h2 className="mt-4 font-display text-3xl font-extrabold sm:text-4xl">Hav overblikket med i lommen</h2>
-            <p className="lead mt-4 !text-lg">Nordcall kan føjes til hjemmeskærmen som en app. Scan QR-koden på loginsiden, og hav dagens tal, callbacks og møder lige ved hånden.</p>
+            <p className="lead mt-4 !text-lg">Magnora Outbound kan føjes til hjemmeskærmen som en app. Scan QR-koden på loginsiden, og hav dagens tal, callbacks og møder lige ved hånden.</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <ButtonLink href={appLinks.login} external>Åbn Nordcall</ButtonLink>
+              <ButtonLink href={appLinks.login} external>Åbn Magnora Outbound</ButtonLink>
               <ButtonLink href={routes.demo} variant="secondary" arrow>Se flere skærmbilleder</ButtonLink>
             </div>
           </Reveal>

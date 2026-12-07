@@ -10,7 +10,7 @@ import { breadcrumbSchema, faqSchema, pageMetadata } from "@/lib/seo";
 const crumbs = [{ name: "Forside", path: "/" }, { name: "Telemarketing-bureau", path: routes.bureau }];
 
 export const metadata = pageMetadata({
-  title: "Nordcall til telemarketing-bureauer – kampagner, sælgere og kunder",
+  title: "Magnora Outbound til telemarketing-bureauer – kampagner, sælgere og kunder",
   description: "Styr kampagner, leads og sælgere på tværs af kunder. Tildel kampagner, følg resultater, få feedback fra kunderne i partner-appen, og godkend møder og salg.",
   path: routes.bureau,
   keywords: ["telemarketing bureau", "mødebooking bureau", "callcenter software", "kampagnestyring"],
@@ -28,7 +28,7 @@ const faqs = [
   { q: "Kan vi køre kampagner for flere kunder samtidig?", a: "Ja. Hver kunde kan have sine egne kampagner, leadlister, udgående nummer, bookinglink og partnerlogin." },
   { q: "Kan sælgerne se hinandens leads?", a: "Sælgere ser de kampagner, de er tildelt. Administratorer ser hele teamet og kan filtrere leads pr. sælger." },
   { q: "Hvordan ved kunden, hvad der er booket?", a: "Kunden logger ind i partner-appen og ser alle møder i en kalender. Efter mødet giver kunden status og feedback." },
-  { q: "Kan vi fakturere kunderne ud fra Nordcall?", a: "I dag har I overblik over godkendte møder og salg pr. kampagne. Et tilkøbsmodul, der sender fakturaen via jeres eksisterende fakturasystem gennem en API-integration, er under udvikling." },
+  { q: "Kan vi fakturere kunderne ud fra Magnora Outbound?", a: "I dag har I overblik over godkendte møder og salg pr. kampagne. Et tilkøbsmodul, der sender fakturaen via jeres eksisterende fakturasystem gennem en API-integration, er under udvikling." },
   { q: "Hvem opretter brugere og kampagner?", a: "Administratoren logger ind i admin og opretter brugere, kampagner, samarbejdspartnere og numre. Bureaupakken afregnes pr. bruger, så I kan tilføje og fjerne brugere efter behov." },
 ];
 
@@ -81,7 +81,7 @@ export default function BureauPage() {
         </div>
       </section>
       <Faq items={faqs} title="Spørgsmål fra bureauer" />
-      <CtaBand title="Se Nordcall med jeres kampagner" />
+      <CtaBand title="Se Magnora Outbound med jeres kampagner" />
     </>
   );
 }

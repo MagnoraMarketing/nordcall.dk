@@ -12,8 +12,8 @@ import { SiteTranslator, languageBootScript } from "@/components/i18n";
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Nordcall – Power dialer, outbound calling og lead management",
-    template: "%s | Nordcall",
+    default: "Magnora Outbound – Power dialer, outbound calling og lead management",
+    template: "%s | Magnora Outbound",
   },
   description: site.description,
   applicationName: site.name,

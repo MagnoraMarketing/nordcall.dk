@@ -10,7 +10,7 @@ const crumbs = [{ name: "Forside", path: "/" }, { name: "Outreach", path: routes
 
 export const metadata = pageMetadata({
   title: "Outreach – fra første kontakt til lukket aftale",
-  description: "Nordcalls outreach-koncept i 7 trin: find leads, kontakt, registrér respons, ring op, registrér samtalen, planlæg opfølgning og følg salgsprocessen. Se hvad der findes i dag, og hvad der kommer.",
+  description: "Magnora Outbounds outreach-koncept i 7 trin: find leads, kontakt, registrér respons, ring op, registrér samtalen, planlæg opfølgning og følg salgsprocessen. Se hvad der findes i dag, og hvad der kommer.",
   path: routes.outreach,
   keywords: ["outreach", "salgsopfølgning", "B2B outreach", "LinkedIn outreach"],
 });
@@ -22,12 +22,12 @@ export default function OutreachPage() {
       <JsonLd data={breadcrumbSchema(crumbs)} />
       <PageHero eyebrow="Outreach" crumbs={crumbs}
         title={<>Ét flow fra første kontakt <span className="text-gradient">til lukket aftale</span></>}
-        text="Visionen for Nordcall er at samle al kontakt med et lead – opkald, beskeder og opfølgning – i ét flow. Her er de syv trin, og ærligt markeret, hvad der findes i dag, og hvad der er kommende muligheder." />
+        text="Visionen for Magnora Outbound er at samle al kontakt med et lead – opkald, beskeder og opfølgning – i ét flow. Her er de syv trin, og ærligt markeret, hvad der findes i dag, og hvad der er kommende muligheder." />
 
       <section className="relative overflow-hidden bg-navy-900 py-20 text-white sm:py-28">
         <div className="bg-grid-dark pointer-events-none absolute inset-0 opacity-60" aria-hidden />
         <div className="container relative">
-          <SectionHeading dark eyebrow="Outreach-konceptet" title="Syv trin i ét system" text={`${live} af 7 trin er tilgængelige i Nordcall i dag. Trin med stiplet ramme er kommende muligheder.`} />
+          <SectionHeading dark eyebrow="Outreach-konceptet" title="Syv trin i ét system" text={`${live} af 7 trin er tilgængelige i Magnora Outbound i dag. Trin med stiplet ramme er kommende muligheder.`} />
           <div className="mt-14"><OutreachFlow dark /></div>
           <div className="mt-10 flex flex-wrap justify-center gap-3"><StatusBadge status="live" /><StatusBadge status="soon" /></div>
         </div>
@@ -47,7 +47,7 @@ export default function OutreachPage() {
             <div className="card p-8 sm:p-10">
               <StatusBadge status="soon" />
               <h2 className="mt-4 text-2xl font-extrabold">Om LinkedIn og andre kanaler</h2>
-              <p className="mt-4 leading-relaxed text-ink-500">Nordcall har ikke en LinkedIn-integration i dag. Kontakt via LinkedIn og andre kanaler (trin 2) og samlet registrering af respons fra dem (trin 3) er kommende muligheder i outreach-visionen. Indtil da kan sælgerne skrive noter på virksomheden om kontakt, der er sket andre steder.</p>
+              <p className="mt-4 leading-relaxed text-ink-500">Magnora Outbound har ikke en LinkedIn-integration i dag. Kontakt via LinkedIn og andre kanaler (trin 2) og samlet registrering af respons fra dem (trin 3) er kommende muligheder i outreach-visionen. Indtil da kan sælgerne skrive noter på virksomheden om kontakt, der er sket andre steder.</p>
               <p className="mt-4 leading-relaxed text-ink-500">Vil I høre mere om planerne, eller har I ønsker til kanaler? <Link href={routes.contact} className="font-semibold text-electric-600 hover:underline">Skriv til os</Link>.</p>
             </div>
           </Reveal>

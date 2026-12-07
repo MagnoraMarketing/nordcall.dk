@@ -4,7 +4,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Power dialer – ring flere samtaler fra browseren",
-  description: "Nordcalls power dialer lægger næste lead klar med alle oplysninger, så sælgeren ringer op med ét klik, gemmer resultatet og går videre. Ingen installation.",
+  description: "Magnora Outbounds power dialer lægger næste lead klar med alle oplysninger, så sælgeren ringer op med ét klik, gemmer resultatet og går videre. Ingen installation.",
   path: routes.powerDialer,
   keywords: ["power dialer", "outbound dialer", "telemarketing software", "dialer til salg"],
 });
@@ -27,12 +27,12 @@ export default function PowerDialerPage() {
         { eyebrow: "Manuelle opkald", title: "Dialpad, når du skal ringe til et bestemt nummer", text: "Ud over køen kan sælgeren ringe manuelt fra dialpad'en med kampagnens udgående nummer.", bullets: ["Ring til et vilkårligt nummer", "Samme browseropkald som i køen", "Opkaldet logges i historikken"], shot: "dialpad" },
       ]}
       faqs={[
-        { q: "Hvad er forskellen på en power dialer og en predictive dialer?", a: "En power dialer ringer ét lead op ad gangen, når sælgeren er klar. En predictive dialer ringer flere numre samtidig og risikerer, at kunden møder stilhed. Nordcall er en power dialer – sælgeren har altid kontrollen." },
+        { q: "Hvad er forskellen på en power dialer og en predictive dialer?", a: "En power dialer ringer ét lead op ad gangen, når sælgeren er klar. En predictive dialer ringer flere numre samtidig og risikerer, at kunden møder stilhed. Magnora Outbound er en power dialer – sælgeren har altid kontrollen." },
         { q: "Kræver dialeren særligt udstyr?", a: "Nej. Et headset og en moderne browser som Chrome, Edge, Safari eller Firefox er nok." },
         { q: "Kan vi bruge vores eget nummer?", a: "Hver kampagne kan have sit eget udgående nummer, som administratoren tildeler i systemet." },
       ]}
       related={[
-        { href: routes.leadManagement, title: "Lead Management", text: "Sådan holder Nordcall styr på leads og status." },
+        { href: routes.leadManagement, title: "Lead Management", text: "Sådan holder Magnora Outbound styr på leads og status." },
         { href: "/blog/hvad-er-en-power-dialer", title: "Hvad er en power dialer?", text: "Guide til power dialere og hvornår de giver mening." },
         { href: routes.demo, title: "Produktdemo", text: "Prøv dialeren i den interaktive demo." },
       ]}

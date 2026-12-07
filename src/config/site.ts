@@ -1,24 +1,24 @@
-// Central configuration for every link on nordcall.dk.
-// External links to the existing Nordcall system are defined ONLY here.
+// Central configuration for every link on magnora-outbound.dk.
+// External links to the existing Magnora Outbound system are defined ONLY here.
 
 const appUrl = (process.env.NEXT_PUBLIC_APP_URL || "https://outbound-dialer12.vercel.app").replace(/\/+$/, "");
 
 export const site = {
-  name: "Nordcall",
-  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://nordcall.dk").replace(/\/+$/, ""),
+  name: "Magnora Outbound",
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://magnora-outbound.dk").replace(/\/+$/, ""),
   locale: "da_DK",
   description:
-    "Nordcall er en dansk outbound-platform til telemarketing-bureauer og freelancere: power dialer, lead management, kampagnestyring, mødebooking, partner-app med mødefeedback og registrering af salg.",
-  email: "hej@nordcall.dk",
+    "Magnora Outbound er en dansk outbound-platform til telemarketing-bureauer og freelancere: power dialer, lead management, kampagnestyring, mødebooking, partner-app med mødefeedback og registrering af salg.",
+  email: "mail@magnoramarketing.dk",
   /** Leads from the price calculator are delivered here. */
   leadEmail: "mail@magnoramarketing.dk",
   phoneDisplay: null as string | null,
   city: "Aarhus",
-  /** Nordcall is developed by Magnora Marketing. */
+  /** Magnora Outbound is developed by Magnora Marketing. */
   developer: { name: "Magnora Marketing", domain: "magnoramarketing.dk", url: "https://magnoramarketing.dk", aboutUrl: "https://magnoramarketing.dk/om-os" },
 };
 
-/** Links into the existing Nordcall system (backend). Never change its routes from here. */
+/** Links into the existing Magnora Outbound system (backend). Never change its routes from here. */
 export const appLinks = {
   base: appUrl,
   login: `${appUrl}/`,
@@ -29,7 +29,7 @@ export const appLinks = {
   partnerPortal: `${appUrl}/kunde`,
 } as const;
 
-/** Internal routes on nordcall.dk. */
+/** Internal routes on magnora-outbound.dk. */
 export const routes = {
   home: "/",
   features: "/funktioner",
@@ -42,12 +42,13 @@ export const routes = {
   industries: "/brancher",
   pricing: "/priser",
   blog: "/blog",
-  about: "/om-nordcall",
+  about: "/om-os",
   contact: "/kontakt",
   bookDemo: "/book-demo",
   quote: "/kontakt?emne=tilbud",
   calculator: "/priser#beregner",
   privacy: "/privatlivspolitik",
+  security: "/sikkerhed",
   bureau: "/bureau",
   freelancer: "/freelancer",
   linkedin: "/linkedin-outreach",
@@ -55,7 +56,7 @@ export const routes = {
   waitlist: "/kontakt?emne=linkedin",
 } as const;
 
-/** The two ways to use Nordcall. Chosen from the header and the footer. */
+/** The two ways to use Magnora Outbound. Chosen from the header and the footer. */
 export const solutions = [
   { href: routes.bureau, title: "Telemarketing-bureau", short: "Bureau", text: "Log ind som admin, opret brugere og kampagner, og styr leads på tværs af kunder", icon: "Building2" },
   { href: routes.freelancer, title: "Solo / freelancer", short: "Freelancer", text: "Plug and play: sælger og admin i samme login – ring, book og fakturér", icon: "Rocket" },
@@ -108,6 +109,7 @@ export const footerNav = [
       { href: routes.industries, label: "Brancher" },
       { href: routes.pricing, label: "Priser" },
       { href: routes.blog, label: "Blog" },
+      { href: routes.security, label: "Sikkerhed og GDPR" },
       { href: routes.contact, label: "Kontakt" },
     ],
   },

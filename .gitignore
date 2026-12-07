@@ -28,3 +28,4 @@ out/
 npm-debug.log*
 *.tsbuildinfo
 next-env.d.ts
+i18n/

@@ -34,7 +34,7 @@ export function Header() {
     <header className={`sticky top-0 z-50 transition-all duration-300 ${scrolled ? "border-b border-ink-100/80 bg-white/85 shadow-[0_8px_30px_-20px_rgba(10,20,51,.25)] backdrop-blur-xl" : "bg-white/0"}`}>
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2">Spring til indhold</a>
       <div className="container flex h-[72px] items-center justify-between gap-6">
-        <Link href={routes.home} aria-label="Nordcall forside" className="shrink-0"><Logo /></Link>
+        <Link href={routes.home} aria-label="Magnora Outbound forside" className="shrink-0"><Logo /></Link>
 
         <nav className="hidden items-center gap-1 lg:flex" aria-label="Hovedmenu">
           <div className="relative" onMouseEnter={() => setSolutionOpen(true)} onMouseLeave={() => setSolutionOpen(false)}>
@@ -151,7 +151,7 @@ export function Header() {
         </div>
         <div className="mt-8 grid gap-3">
           <ButtonLink href={routes.bookDemo} size="lg" arrow>Book en personlig demo</ButtonLink>
-          <ButtonLink href={appLinks.login} variant="secondary" size="lg" external>Log ind i Nordcall</ButtonLink>
+          <ButtonLink href={appLinks.login} variant="secondary" size="lg" external>Log ind i Magnora Outbound</ButtonLink>
         </div>
       </div>
     </header>

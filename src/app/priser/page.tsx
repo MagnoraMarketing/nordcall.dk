@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Check, Minus, Sparkles } from "lucide-react";
 import { appLinks, routes } from "@/config/site";
-import { aiVoice, bureauFeatures, bureauTiers, enterprise, freelancePlans, kr, modulesLive, trial } from "@/content/pricing";
+import { aiVoice, bureauFeatures, bureauTiers, enterprise, freelancePlans, kr, modulesLive, phoneNumber, trial } from "@/content/pricing";
 import { CtaBand, Faq, JsonLd, PageHero } from "@/components/sections";
 import { PriceCalculator } from "@/components/price-calculator";
 import { AddonModules } from "@/components/solutions";
@@ -14,12 +14,14 @@ const crumbs = [{ name: "Forside", path: "/" }, { name: "Priser", path: routes.p
 
 export const metadata = pageMetadata({
   title: "Priser – Freelance, Bureau og Enterprise",
-  description: "Freelance Starter 500 kr./md., Freelance Professional 2.800 kr./md. Bureau fra 500 kr. pr. bruger pr. måned. AI Voice 300 kr. pr. bruger og Enterprise 1.000 kr./md. 7 dages gratis prøve.",
+  description: "Freelance Starter 500 kr./md., Freelance Professional 2.800 kr./md. Bureau fra 500 kr. pr. bruger pr. måned. AI Voice 300 kr. pr. bruger, Enterprise 1.000 kr./md. og telefonnumre 99 kr./md. 7 dages gratis prøve med fuld adgang.",
   path: routes.pricing,
 });
 
 const priceFaqs = [
-  { q: "Hvordan fungerer prøveperioden?", a: `Alle nye kunder får ${trial.days} dages gratis prøve med ${trial.minutes} minutters forbrug. Der er ingen betaling i prøveperioden. Når den udløber, vælger du en pakke for at fortsætte.` },
+  { q: "Hvordan fungerer prøveperioden?", a: `Alle nye konti får ${trial.days} dages gratis adgang til hele platformen: kampagner, import, power dialer, partner-app og statistik. Taletid og telefonnumre er ikke med i prøven. Har I egen SIP-trunk eller telefoni-API, kan den kobles på dialeren – kontakt os, så hjælper vi med opsætningen. Ellers tilkøber I taletid og telefonnumre. Der er ingen betaling for selve prøven, og når den udløber, vælger I en pakke.` },
+  { q: "Hvad koster et telefonnummer?", a: `Et telefonnummer koster ${kr(phoneNumber.price)} pr. nummer pr. måned. Hver kampagne kan have sit eget udgående nummer, og I tilkøber kun de numre, I bruger.` },
+  { q: "Kan vi bruge vores egen telefoni?", a: "Ja. Har I egen SIP-trunk eller telefoni-API, kan den kobles på dialeren i stedet for vores telefonnumre og taletid. Kontakt os, så gennemgår vi opsætningen med jer." },
   { q: "Hvordan beregnes bureauprisen?", a: "Prisen pr. bruger afhænger af det samlede antal brugere: 800 kr. for 1–5 brugere, 600 kr. for 6–10 brugere og 500 kr. for 11 eller flere. Prisen gælder alle brugere på kontoen." },
   { q: "Kan vi tilføje og fjerne brugere?", a: "Ja. Bureaupakken er fleksibel, så I kan tilføje og fjerne brugere efter behov. Prisen følger det aktuelle antal brugere." },
   { q: "Hvordan virker AI Voice?", a: `AI Voice er et tilkøbsmodul til ${kr(aiVoice.price)} pr. bruger pr. måned. Det aktiveres individuelt for hver bruger og lægges oven i abonnementet. Det kan tilkøbes på både freelance- og bureaupakkerne.` },
@@ -41,6 +43,8 @@ const compare: { label: string; starter: Cell; pro: Cell; bureau: Cell; ent: Cel
   { label: "Godkendelse og provision pr. sælger", starter: false, pro: false, bureau: true, ent: true },
   { label: "Fakturering via API (tilkøb, snart)", starter: "Tilkøb", pro: "Tilkøb", bureau: "Tilkøb", ent: "Tilkøb" },
   { label: "AI Voice", starter: "+300 kr./md.", pro: "+300 kr./md.", bureau: "+300 kr./bruger", ent: "Ubegrænset forbrug" },
+  { label: "Telefonnummer", starter: "+99 kr./md.", pro: "+99 kr./md.", bureau: "+99 kr./md. pr. nummer", ent: "+99 kr./md. pr. nummer" },
+  { label: "Egen SIP-trunk / telefoni-API", starter: "Efter aftale", pro: "Efter aftale", bureau: "Efter aftale", ent: "Efter aftale" },
 ];
 
 const cell = (value: Cell) => value === true
@@ -53,7 +57,7 @@ export default function PricingPage() {
       <JsonLd data={[breadcrumbSchema(crumbs), faqSchema(priceFaqs), softwareSchema]} />
       <PageHero eyebrow="Priser" crumbs={crumbs} actions={false}
         title={<>Priser til <span className="text-gradient">freelancere og bureauer</span></>}
-        text={`Vælg et fast abonnement som freelancer, eller betal pr. bruger som bureau. Alle starter med ${trial.days} dages gratis prøve med ${trial.minutes} minutter – uden betaling.`}>
+        text={`Vælg et fast abonnement som freelancer, eller betal pr. bruger som bureau. Alle starter med ${trial.days} dages gratis prøve med fuld adgang til platformen. Taletid og telefonnumre tilkøbes – eller kobl jeres egen SIP-trunk eller telefoni-API på.`}>
         <nav aria-label="Prissektioner" className="mt-8 flex flex-wrap gap-2">
           {[["#freelance", "1 · Freelance"], ["#bureau", "2 · Bureau"], ["#enterprise", "3 · Enterprise"], ["#beregner", "Beregn pris"]].map(([href, label]) => (
             <a key={href} href={href} className="rounded-full bg-white px-4 py-2.5 text-sm font-bold text-navy-900 shadow-card ring-1 ring-ink-100 transition hover:ring-electric-300">{label}</a>
@@ -79,7 +83,7 @@ export default function PricingPage() {
                   </ul>
                   <div className="mt-8 grid gap-2">
                     <ButtonLink href={appLinks.tryIt} external variant={plan.highlight ? "light" : "primary"} className="w-full justify-center">Start gratis prøve</ButtonLink>
-                    <p className={`text-center text-xs ${plan.highlight ? "text-ink-400" : "text-ink-400"}`}>{trial.days} dage · {trial.minutes} min. · ingen betaling</p>
+                    <p className={`text-center text-xs ${plan.highlight ? "text-ink-400" : "text-ink-400"}`}>{trial.days} dages gratis prøve · fuld adgang</p>
                   </div>
                 </article>
               </Reveal>
@@ -157,6 +161,18 @@ export default function PricingPage() {
               </article>
             </Reveal>
           </div>
+
+          <Reveal>
+            <article className="card mx-auto mt-6 grid max-w-5xl gap-6 p-8 md:grid-cols-[auto_1fr_auto] md:items-center">
+              <span className="grid h-12 w-12 place-items-center rounded-2xl bg-electric-50 text-electric-600 ring-1 ring-electric-100"><Icon name="PhoneCall" className="h-[22px] w-[22px]" /></span>
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[0.14em] text-ink-400">Telefoni · alle pakker</p>
+                <h3 className="mt-1 text-2xl font-extrabold">Telefonnumre og taletid</h3>
+                <p className="mt-2 max-w-xl text-ink-500">Hver kampagne kan ringe fra sit eget nummer. Taletid og numre er ikke med i prøveperioden – eller kobl jeres egen SIP-trunk eller telefoni-API på dialeren.</p>
+              </div>
+              <p className="flex items-end gap-2 md:justify-end"><span className="font-display text-4xl font-extrabold">{phoneNumber.price}</span><span className="text-ink-500">kr. {phoneNumber.unit}</span></p>
+            </article>
+          </Reveal>
 
           {/* comparison */}
           <div className="mx-auto mt-16 max-w-5xl overflow-x-auto rounded-3xl bg-white shadow-card ring-1 ring-ink-100">

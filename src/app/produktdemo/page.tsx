@@ -11,8 +11,8 @@ import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
 const crumbs = [{ name: "Forside", path: "/" }, { name: "Produktdemo", path: routes.demo }];
 
 export const metadata = pageMetadata({
-  title: "Produktdemo – se Nordcall i aktion",
-  description: "Prøv en interaktiv demo af Nordcall med fiktive data, følg en guidet rundtur i systemet, og se skærmbilleder af alle vigtige funktioner.",
+  title: "Produktdemo – se Magnora Outbound i aktion",
+  description: "Prøv en interaktiv demo af Magnora Outbound med fiktive data, følg en guidet rundtur i systemet, og se skærmbilleder af alle vigtige funktioner.",
   path: routes.demo,
 });
 
@@ -24,7 +24,7 @@ export default function DemoPage() {
       <JsonLd data={breadcrumbSchema(crumbs)} />
       <PageHero eyebrow="Produktdemo" crumbs={crumbs} actions={false}
         title={<>Se systemet <span className="text-gradient">i aktion</span></>}
-        text="Klik rundt i en interaktiv version af Nordcall, følg den guidede rundtur, eller bladr i skærmbillederne. Alt er fiktive data – ingen rigtige kunder og ingen rigtige opkald.">
+        text="Klik rundt i en interaktiv version af Magnora Outbound, følg den guidede rundtur, eller bladr i skærmbillederne. Alt er fiktive data – ingen rigtige kunder og ingen rigtige opkald.">
         <div className="mt-9 flex flex-wrap gap-3">
           <ButtonLink href="#interaktiv" size="lg" arrow>Start den interaktive demo</ButtonLink>
           <ButtonLink href={routes.bookDemo} size="lg" variant="secondary">Book en personlig demo</ButtonLink>
@@ -40,14 +40,14 @@ export default function DemoPage() {
 
       <section className="bg-ink-50 py-20 sm:py-24">
         <div className="container">
-          <SectionHeading eyebrow="Guidet rundtur" title={`${tour.length} skærme, der viser hele flowet`} text="Rigtige skærmbilleder fra Nordcall med fiktive data – fra systemtjek og import til møder og partnerportal." />
+          <SectionHeading eyebrow="Guidet rundtur" title={`${tour.length} skærme, der viser hele flowet`} text="Rigtige skærmbilleder fra Magnora Outbound med fiktive data – fra systemtjek og import til møder og partnerportal." />
           <div className="mt-12"><ProductTour /></div>
         </div>
       </section>
 
       <section className="py-20 sm:py-24">
         <div className="container">
-          <SectionHeading eyebrow="Skærmbilleder" title="Bladr i systemet" text="Et udvalg af skærmene i Nordcall for sælgere, administratorer og samarbejdspartnere." />
+          <SectionHeading eyebrow="Skærmbilleder" title="Bladr i systemet" text="Et udvalg af skærmene i Magnora Outbound for sælgere, administratorer og samarbejdspartnere." />
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {gallery.map((key, i) => (
               <Reveal key={key} delay={(i % 3) * 60}>

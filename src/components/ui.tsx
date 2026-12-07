@@ -50,14 +50,14 @@ export function StatusBadge({ status }: { status: "live" | "soon" | "addon" }) {
 export function Logo({ dark = false }: { dark?: boolean }) {
   return (
     <span className="inline-flex items-center gap-2.5" translate="no">
-      {/* Same mark as the Nordcall app: three bars on the #596ce7 → #3249ce gradient. */}
+      {/* Same mark as the Magnora Outbound app: three bars on the #596ce7 → #3249ce gradient. */}
       <span className="relative inline-flex h-[34px] w-[34px] items-center justify-center gap-[2.5px] rounded-[10px] bg-gradient-to-br from-electric-400 to-electric-600 shadow-[0_4px_10px_rgba(63,83,211,.28)]" aria-hidden>
         <i className="block h-[9px] w-[3.5px] rounded-full bg-white opacity-75" />
         <i className="block h-4 w-[3.5px] rounded-full bg-white" />
         <i className="block h-3 w-[3.5px] rounded-full bg-white opacity-85" />
       </span>
       <span className={`font-display text-[1.45rem] font-extrabold tracking-[-0.05em] ${dark ? "text-white" : "text-navy-900"}`}>
-        nordcall<span className={dark ? "text-electric-300" : "text-electric-400"}>.</span>
+        magnora<span className={dark ? "text-electric-300" : "text-electric-400"}>outbound</span>
       </span>
     </span>
   );

@@ -10,8 +10,8 @@ import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
 const crumbs = [{ name: "Forside", path: "/" }, { name: "Brancher", path: routes.industries }];
 
 export const metadata = pageMetadata({
-  title: "Brancher – Nordcall til mødebooking, SaaS, energi og flere",
-  description: "Se hvordan Nordcall bruges af mødebooking-bureauer, SaaS-virksomheder, energi- og solcellefirmaer, rådgivere, forsikring og rekruttering.",
+  title: "Brancher – Magnora Outbound til mødebooking, SaaS, energi og flere",
+  description: "Se hvordan Magnora Outbound bruges af mødebooking-bureauer, SaaS-virksomheder, energi- og solcellefirmaer, rådgivere, forsikring og rekruttering.",
   path: routes.industries,
 });
 
@@ -21,7 +21,7 @@ export default function IndustriesPage() {
       <JsonLd data={breadcrumbSchema(crumbs)} />
       <PageHero eyebrow="Brancher" crumbs={crumbs}
         title={<>Til teams, der lever af <span className="text-gradient">den første samtale</span></>}
-        text="Nordcall bruges overalt, hvor B2B-salg starter med et opkald. Vælg jeres branche og se, hvordan systemet passer til jeres hverdag." />
+        text="Magnora Outbound bruges overalt, hvor B2B-salg starter med et opkald. Vælg jeres branche og se, hvordan systemet passer til jeres hverdag." />
       <section className="py-20 sm:py-24">
         <div className="container grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {industries.map((industry, i) => (

@@ -40,7 +40,7 @@ export const websiteSchema = {
 export const softwareSchema = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  name: "Nordcall",
+  name: "Magnora Outbound",
   applicationCategory: "BusinessApplication",
   applicationSubCategory: "Power dialer og lead management",
   operatingSystem: "Web (Chrome, Edge, Safari, Firefox)",

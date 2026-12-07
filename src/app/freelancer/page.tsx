@@ -10,7 +10,7 @@ import { breadcrumbSchema, faqSchema, pageMetadata } from "@/lib/seo";
 const crumbs = [{ name: "Forside", path: "/" }, { name: "Solo / freelancer", path: routes.freelancer }];
 
 export const metadata = pageMetadata({
-  title: "Nordcall til freelancere – plug and play outbound dialer",
+  title: "Magnora Outbound til freelancere – plug and play outbound dialer",
   description: "Arbejder du alene som mødebooker eller telemarketing-freelancer? Opret en konto, importér en liste og ring fra browseren samme dag. Kunden giver feedback i partner-appen.",
   path: routes.freelancer,
   keywords: ["freelance mødebooker", "telemarketing freelancer", "dialer til freelancere", "power dialer"],
@@ -24,10 +24,10 @@ const steps = [
 ];
 
 const faqs = [
-  { q: "Kan jeg bruge Nordcall alene?", a: "Ja. Du opretter dit eget team og er selv administrator. Vælg Freelance Starter (500 kr./md., 1.000 min.) eller Freelance Professional (2.800 kr./md., 2.000 min.)." },
+  { q: "Kan jeg bruge Magnora Outbound alene?", a: "Ja. Du opretter dit eget team og er selv administrator. Vælg Freelance Starter (500 kr./md., 1.000 min.) eller Freelance Professional (2.800 kr./md., 2.000 min.)." },
   { q: "Skal jeg installere noget?", a: "Nej. Du ringer direkte fra browseren med et headset." },
   { q: "Kan jeg arbejde for flere kunder?", a: "Ja. Opret en kampagne pr. kunde med eget nummer, bookinglink og partnerlogin." },
-  { q: "Kan jeg fakturere mine kunder fra Nordcall?", a: "Et tilkøbsmodul, der sender fakturaen direkte via dit eksisterende fakturasystem gennem en API-integration, er under udvikling. I dag kan du se dine møder, salg og forbrugte minutter i Nordcall." },
+  { q: "Kan jeg fakturere mine kunder fra Magnora Outbound?", a: "Et tilkøbsmodul, der sender fakturaen direkte via dit eksisterende fakturasystem gennem en API-integration, er under udvikling. I dag kan du se dine møder, salg og forbrugte minutter i Magnora Outbound." },
   { q: "Skal jeg have et særskilt admin-login?", a: "Nej. Som freelancer er du både sælger og administrator i samme login – du skifter bare visning." },
 ];
 
@@ -69,7 +69,7 @@ export default function FreelancerPage() {
           <FeatureSpotlight eyebrow="Ét login" title="Sælger og admin i samme login" text="Som freelancer har du altid admin-adgang. Opret kampagner, importér leads, tilknyt dine kunder som partnere og hold øje med abonnementet – og skift tilbage til sælgervisningen og ring." bullets={["Altid admin-adgang – intet ekstra login", "Opret kampagner og partnere selv", "Skift mellem admin- og sælgervisning"]} shot="adminHome" />
           <FeatureSpotlight reverse eyebrow="Din dag" title="Ét overblik – opkald, møder og mål" text="Dashboardet viser dagens opkald, samtaler, bookede møder og dit budget. Du ser med det samme, hvor du står." bullets={["Dagens tal og aktivitet", "Callbacks, der venter", "Mål og provision"]} shot="dashboard" />
           <FeatureSpotlight eyebrow="Power dialer" title="Ring mere, skriv mindre" text="Vælg kampagne og ring op med ét klik. Resultat, noter og callback gemmes, og næste lead står klar." bullets={["Opkald direkte i browseren", "Resultat med ét klik", "Callbacks på det rigtige tidspunkt"]} shot="call" link={{ href: routes.powerDialer, label: "Mere om power dialeren" }} />
-          <FeatureSpotlight reverse eyebrow="Salg" title="Registrér møder og salg" text="Når du booker et møde eller lukker et salg, registrerer du det i Nordcall – så har du og kunden samme tal." bullets={["Møder, salg og mersalg", "Kalenderfeed til kunden", "Overblik over forbrugte minutter"]} shot="budget" />
+          <FeatureSpotlight reverse eyebrow="Salg" title="Registrér møder og salg" text="Når du booker et møde eller lukker et salg, registrerer du det i Magnora Outbound – så har du og kunden samme tal." bullets={["Møder, salg og mersalg", "Kalenderfeed til kunden", "Overblik over forbrugte minutter"]} shot="budget" />
         </div>
       </section>
 
@@ -89,7 +89,7 @@ export default function FreelancerPage() {
                 </div>
               </div>
               <ol className="space-y-3">
-                {[["Book mødet", "I Nordcall i dag"], ["Partneren giver status og feedback", "I Nordcall i dag"], ["Møder og salg registreres", "I Nordcall i dag"], ["Fakturaen sendes via dit fakturasystem (API)", "Tilkøb · lanceres snart"]].map(([t, n], i) => (
+                {[["Book mødet", "I Magnora Outbound i dag"], ["Partneren giver status og feedback", "I Magnora Outbound i dag"], ["Møder og salg registreres", "I Magnora Outbound i dag"], ["Fakturaen sendes via dit fakturasystem (API)", "Tilkøb · lanceres snart"]].map(([t, n], i) => (
                   <li key={t} className="flex items-center gap-4 rounded-2xl bg-white p-4 shadow-card ring-1 ring-ink-100">
                     <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-full text-sm font-bold ${i < 3 ? "bg-electric-500 text-white" : "bg-white text-electric-600 [border:1.5px_dashed_#8F9CFF]"}`}>{i + 1}</span>
                     <span><span className="block font-bold text-navy-900">{t}</span><span className={`text-xs font-bold uppercase tracking-wider ${i < 3 ? "text-emerald-600" : "text-electric-600"}`}>{n}</span></span>
@@ -117,7 +117,7 @@ export default function FreelancerPage() {
         </div>
       </section>
       <Faq items={faqs} title="Spørgsmål fra freelancere" />
-      <CtaBand title="Klar til at ringe i dag?" text="Prøv Nordcall gratis i 7 dage, eller book en kort demo, så viser vi, hvordan du kommer i gang." />
+      <CtaBand title="Klar til at ringe i dag?" text="Prøv Magnora Outbound gratis i 7 dage, eller book en kort demo, så viser vi, hvordan du kommer i gang." />
     </>
   );
 }

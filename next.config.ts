@@ -18,7 +18,7 @@ const nextConfig: NextConfig = {
     return [
       { source: "/login", destination: process.env.NEXT_PUBLIC_APP_URL || "https://outbound-dialer12.vercel.app", permanent: false },
       { source: "/demo", destination: "/book-demo", permanent: true },
-      { source: "/om-os", destination: "/om-nordcall", permanent: true },
+      { source: "/om-nordcall", destination: "/om-os", permanent: true },
     ];
   },
 };

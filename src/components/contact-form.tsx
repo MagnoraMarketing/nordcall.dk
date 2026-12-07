@@ -11,7 +11,7 @@ const topics = [
   { value: "tilbud", label: "Få et tilbud" },
   { value: "linkedin", label: "LinkedIn Outreach-modul (venteliste)" },
   { value: "timer", label: "Fakturering via API (venteliste)" },
-  { value: "spoergsmaal", label: "Spørgsmål til Nordcall" },
+  { value: "spoergsmaal", label: "Spørgsmål til Magnora Outbound" },
   { value: "support", label: "Hjælp til eksisterende konto" },
   { value: "partner", label: "Samarbejde" },
 ];
@@ -38,7 +38,7 @@ export function ContactForm({ kind, defaultTopic }: { kind: Kind; defaultTopic?:
       setState("error");
       setMessage(body?.error ?? "Beskeden kunne ikke sendes lige nu.");
       if (body?.fallback === "mailto") {
-        const subject = encodeURIComponent(kind === "demo" ? `Demo af Nordcall – ${data.company || data.name}` : `Henvendelse fra nordcall.dk – ${data.name}`);
+        const subject = encodeURIComponent(kind === "demo" ? `Demo af Magnora Outbound – ${data.company || data.name}` : `Henvendelse fra magnora-outbound.dk – ${data.name}`);
         const text = encodeURIComponent(`Navn: ${data.name}\nVirksomhed: ${data.company ?? ""}\nE-mail: ${data.email}\nTelefon: ${data.phone ?? ""}\nEmne: ${data.topic ?? kind}\nTeamstørrelse: ${data.team_size ?? ""}\n\n${data.message ?? ""}`);
         setMailto(`mailto:${site.email}?subject=${subject}&body=${text}`);
       }
@@ -95,7 +95,7 @@ export function ContactForm({ kind, defaultTopic }: { kind: Kind; defaultTopic?:
       <div className="hidden" aria-hidden><label>Websted<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
       <label className="flex gap-3 text-sm text-ink-500 sm:col-span-2">
         <input type="checkbox" name="consent" value="yes" required className="mt-1 h-4 w-4 rounded border-ink-300 accent-electric-500" />
-        <span>Jeg accepterer, at Nordcall bruger mine oplysninger til at besvare henvendelsen, jf. <Link href={routes.privacy} className="font-semibold text-electric-600 underline">privatlivspolitikken</Link>. *</span>
+        <span>Jeg accepterer, at Magnora Outbound bruger mine oplysninger til at besvare henvendelsen, jf. <Link href={routes.privacy} className="font-semibold text-electric-600 underline">privatlivspolitikken</Link>. *</span>
       </label>
       {state === "error" && (
         <div className="rounded-xl bg-rose-50 p-4 text-sm text-rose-800 ring-1 ring-rose-100 sm:col-span-2" role="alert">

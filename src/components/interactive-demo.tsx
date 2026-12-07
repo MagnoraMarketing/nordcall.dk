@@ -6,7 +6,7 @@ import {
   PhoneCall, PhoneOff, RotateCcw, Search, Target,
 } from "lucide-react";
 
-// Presentation only. Fictional data; nothing here talks to the real Nordcall system or places a call.
+// Presentation only. Fictional data; nothing here talks to the real Magnora Outbound system or places a call.
 
 type Tab = "overblik" | "leads" | "dialer" | "statistik" | "moeder";
 type Lead = { id: number; company: string; contact: string; city: string; industry: string; employees: number; status: string; phone: string; note: string };
@@ -105,14 +105,14 @@ export function InteractiveDemo() {
     <div className="overflow-hidden rounded-[1.5rem] bg-white shadow-frame ring-1 ring-navy-900/10">
       <div className="flex h-10 items-center gap-3 border-b border-ink-100 bg-gradient-to-b from-white to-ink-50 px-4">
         <span className="flex gap-1.5" aria-hidden><i className="h-3 w-3 rounded-full bg-[#FF5F57]" /><i className="h-3 w-3 rounded-full bg-[#FEBC2E]" /><i className="h-3 w-3 rounded-full bg-[#28C840]" /></span>
-        <span className="mx-auto rounded-md bg-white px-3 py-0.5 text-[0.7rem] font-medium text-ink-400 ring-1 ring-ink-100">demo.nordcall.dk · fiktive data</span>
+        <span className="mx-auto rounded-md bg-white px-3 py-0.5 text-[0.7rem] font-medium text-ink-400 ring-1 ring-ink-100">demo.magnora-outbound.dk · fiktive data</span>
         <button type="button" onClick={reset} className="inline-flex items-center gap-1 text-[0.7rem] font-semibold text-ink-500 hover:text-electric-600"><RotateCcw className="h-3 w-3" aria-hidden /> Nulstil</button>
       </div>
       <div className="grid min-h-[600px] md:grid-cols-[220px_1fr]">
         <aside className="bg-navy-900 p-4 text-ink-300">
           <div className="flex items-center gap-2 px-2 py-1">
             <span className="inline-flex h-7 w-7 items-center justify-center gap-[2px] rounded-lg bg-gradient-to-br from-electric-400 to-electric-600" aria-hidden><i className="h-2 w-[3px] rounded-full bg-white/75" /><i className="h-3.5 w-[3px] rounded-full bg-white" /><i className="h-2.5 w-[3px] rounded-full bg-white/85" /></span>
-            <span className="font-display text-lg font-extrabold tracking-tight text-white">nordcall<span className="text-electric-300">.</span></span>
+            <span className="font-display text-lg font-extrabold tracking-tight text-white">magnora<span className="text-electric-300">outbound</span></span>
           </div>
           <p className="mt-6 px-2 text-[0.62rem] font-bold uppercase tracking-[0.16em] text-ink-400">Arbejdsplads</p>
           <nav className="mt-2 flex gap-1 overflow-x-auto md:block md:space-y-1" role="tablist" aria-label="Demoens områder">

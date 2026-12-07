@@ -2,13 +2,15 @@
   "name": "nordcall-web",
   "version": "1.0.0",
   "private": true,
-  "description": "Nordcall.dk – præsentations- og salgshjemmeside for Nordcall",
+  "description": "magnora-outbound.dk – præsentations- og salgshjemmeside for Magnora Outbound",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "i18n:check": "node scripts/i18n-check.mjs",
+    "i18n:merge": "node scripts/i18n-merge.mjs"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^5.3.1",

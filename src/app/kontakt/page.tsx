@@ -9,8 +9,8 @@ const crumbs = [{ name: "Forside", path: "/" }, { name: "Kontakt", path: routes.
 const allowed = ["demo", "tilbud", "linkedin", "timer", "spoergsmaal", "support", "partner"];
 
 export const metadata = pageMetadata({
-  title: "Kontakt Nordcall",
-  description: "Kontakt Nordcall om en demo, et tilbud, spørgsmål til systemet eller hjælp til en eksisterende konto. Vi vender hurtigt tilbage.",
+  title: "Kontakt Magnora Outbound",
+  description: "Kontakt Magnora Outbound om en demo, et tilbud, spørgsmål til systemet eller hjælp til en eksisterende konto. Vi vender hurtigt tilbage.",
   path: routes.contact,
 });
 
@@ -22,7 +22,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
       <JsonLd data={breadcrumbSchema(crumbs)} />
       <PageHero eyebrow="Kontakt" crumbs={crumbs} actions={false}
         title={topic === "tilbud" ? <>Få et <span className="text-gradient">tilbud</span></> : topic === "linkedin" || topic === "timer" ? <>Skriv dig på <span className="text-gradient">ventelisten</span></> : <>Lad os <span className="text-gradient">tale sammen</span></>}
-        text="Skriv til os om en demo, et tilbud eller spørgsmål til Nordcall. Vi vender hurtigt tilbage." />
+        text="Skriv til os om en demo, et tilbud eller spørgsmål til Magnora Outbound. Vi vender hurtigt tilbage." />
       <section className="-mt-8 pb-24">
         <div className="container grid gap-10 lg:grid-cols-[1.4fr_1fr]">
           <div className="rounded-[2rem] bg-white p-7 shadow-lift ring-1 ring-ink-100 sm:p-10">

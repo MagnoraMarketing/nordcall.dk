@@ -50,7 +50,7 @@ export default async function IndustryPage({ params }: Params) {
             </ul>
           </Reveal>
           <div>
-            <span className="eyebrow">Sådan hjælper Nordcall</span>
+            <span className="eyebrow">Sådan hjælper Magnora Outbound</span>
             <div className="mt-6 grid gap-5 sm:grid-cols-2">
               {industry.solutions.map((s, i) => (
                 <Reveal key={s.title} delay={i * 70} className="h-full">

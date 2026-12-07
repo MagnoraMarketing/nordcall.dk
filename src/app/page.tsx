@@ -8,6 +8,7 @@ import { posts, getCategory } from "@/content/blog";
 import { ButtonLink, Pill, SectionHeading } from "@/components/ui";
 import { HeroVisual } from "@/components/hero-visual";
 import { ProductTour } from "@/components/product-tour";
+import { SecurityBand } from "@/components/security";
 import { CtaBand, Faq, FeatureCard, FeatureSpotlight, GettingStarted, JsonLd, MobileAppSection } from "@/components/sections";
 import { Reveal } from "@/components/reveal";
 import { Icon } from "@/components/icon";
@@ -15,8 +16,8 @@ import { LinkedInModuleBand, PartnerAppSection, SolutionChooser } from "@/compon
 import { faqSchema, pageMetadata, softwareSchema } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Nordcall – Power dialer, outbound calling og lead management",
-  description: "Få mere ud af hvert eneste salgslead. Nordcall samler outbound calling, power dialer, lead management og mødebooking i én dansk salgsplatform.",
+  title: "Magnora Outbound – Power dialer, outbound calling og lead management",
+  description: "Få mere ud af hvert eneste salgslead. Magnora Outbound samler outbound calling, power dialer, lead management og mødebooking i én dansk salgsplatform.",
   path: "/",
   keywords: ["power dialer", "outbound dialer", "telemarketing software", "mødebooking system", "lead management", "B2B salgssoftware", "outbound calling", "salgsautomatisering"],
 });
@@ -53,7 +54,7 @@ export default function HomePage() {
             </Reveal>
             <Reveal delay={160}>
               <p className="lead mx-auto mt-7 max-w-3xl">
-                Nordcall samler outbound calling, lead management og salgsopfølgning i én effektiv platform. Giv dit salgsteam bedre overblik, og brug tiden på de kunder, der betyder noget.
+                Magnora Outbound samler outbound calling, lead management og salgsopfølgning i én effektiv platform. Giv dit salgsteam bedre overblik, og brug tiden på de kunder, der betyder noget.
               </p>
             </Reveal>
             <Reveal delay={240}>
@@ -109,7 +110,7 @@ export default function HomePage() {
       <section className="relative overflow-hidden bg-ink-50 py-24 sm:py-32">
         <div className="bg-grid pointer-events-none absolute inset-0 opacity-60 [mask-image:linear-gradient(to_bottom,transparent,#000_20%,#000_80%,transparent)]" aria-hidden />
         <div className="container relative">
-          <SectionHeading eyebrow="Produktdemonstration" title="Se hele Nordcall på ét minut" text="Rigtige skærmbilleder fra systemet – fra systemtjek og import til opkald, møder og resultater. Eksemplet bruger fiktive data." />
+          <SectionHeading eyebrow="Produktdemonstration" title="Se hele Magnora Outbound på ét minut" text="Rigtige skærmbilleder fra systemet – fra systemtjek og import til opkald, møder og resultater. Eksemplet bruger fiktive data." />
           <div className="mt-14"><ProductTour /></div>
           <div className="mt-10 flex flex-wrap justify-center gap-3">
             <ButtonLink href={routes.demo} arrow>Prøv den interaktive demo</ButtonLink>
@@ -121,10 +122,10 @@ export default function HomePage() {
       {/* HOW IT WORKS */}
       <section className="py-24 sm:py-32">
         <div className="container space-y-28">
-          <SectionHeading eyebrow="Sådan fungerer Nordcall" title="Ét flow fra første opkald til næste skridt" />
+          <SectionHeading eyebrow="Sådan fungerer Magnora Outbound" title="Ét flow fra første opkald til næste skridt" />
           <FeatureSpotlight
             eyebrow="1 · Ring" title="Næste gode samtale ligger altid klar"
-            text="Vælg kampagne, og Nordcalls power dialer viser næste lead med kontaktperson, branche, størrelse og tidligere kontakt. Tryk Ring op – opkaldet går direkte fra browseren."
+            text="Vælg kampagne, og Magnora Outbounds power dialer viser næste lead med kontaktperson, branche, størrelse og tidligere kontakt. Tryk Ring op – opkaldet går direkte fra browseren."
             bullets={["Callbacks, afsluttede leads og ugyldige numre holdes ude af køen", "Eget udgående nummer pr. kampagne", "Manuelle opkald via dialpad, når det er nødvendigt"]}
             shot="dialer" link={{ href: routes.powerDialer, label: "Mere om power dialeren" }}
           />
@@ -149,7 +150,7 @@ export default function HomePage() {
         <div className="pointer-events-none absolute -right-40 top-0 h-[500px] w-[500px] rounded-full bg-electric-500/25 blur-3xl" aria-hidden />
         <div className="container relative grid items-center gap-16 lg:grid-cols-[1fr_1.1fr]">
           <div>
-            <SectionHeading align="left" dark eyebrow="Fordele" title="Bygget til sælgere. Elsket af ledere." text="Nordcall er bygget på over 20 års egen salgserfaring – til B2B-teams, der lever af gode samtaler, og som vil have et system, der føles let." />
+            <SectionHeading align="left" dark eyebrow="Fordele" title="Bygget til sælgere. Elsket af ledere." text="Magnora Outbound er bygget på over 20 års egen salgserfaring – til B2B-teams, der lever af gode samtaler, og som vil have et system, der føles let." />
             <div className="mt-10 grid gap-5 sm:grid-cols-2">
               {benefits.map((benefit, index) => (
                 <Reveal key={benefit.title} delay={index * 80} className="rounded-2xl bg-white/[0.04] p-5 ring-1 ring-white/10">
@@ -175,7 +176,7 @@ export default function HomePage() {
       {/* USE CASES / INDUSTRIES */}
       <section className="py-24 sm:py-32">
         <div className="container">
-          <SectionHeading eyebrow="Anvendelsesområder" title="Til teams, der lever af den første samtale" text="Nordcall bruges af mødebookere, SDR-teams og salgsafdelinger, der ringer til virksomheder hver dag." />
+          <SectionHeading eyebrow="Anvendelsesområder" title="Til teams, der lever af den første samtale" text="Magnora Outbound bruges af mødebookere, SDR-teams og salgsafdelinger, der ringer til virksomheder hver dag." />
           <div className="mt-16 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {industries.map((industry, index) => (
               <Reveal key={industry.slug} delay={(index % 3) * 80}>
@@ -237,6 +238,7 @@ export default function HomePage() {
         </div>
       </section>
 
+      <SecurityBand />
       <CtaBand />
     </>
   );

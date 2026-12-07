@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Nordcall – Få mere ud af hvert eneste salgslead";
+export const alt = "Magnora Outbound – Få mere ud af hvert eneste salgslead";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -14,7 +14,7 @@ export default function OpengraphImage() {
             <div style={{ width: 7, height: 30, borderRadius: 4, background: "white" }} />
             <div style={{ width: 7, height: 23, borderRadius: 4, background: "rgba(255,255,255,.85)" }} />
           </div>
-          <div style={{ fontSize: 44, fontWeight: 800, letterSpacing: -2 }}>nordcall.</div>
+          <div style={{ fontSize: 44, fontWeight: 800, letterSpacing: -2 }}>magnora outbound</div>
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 72, fontWeight: 800, lineHeight: 1.05, letterSpacing: -3, maxWidth: 950 }}>Få mere ud af hvert eneste salgslead</div>

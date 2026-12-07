@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { Building2, CheckCircle2, Loader2, Minus, Plus, Rocket, Send } from "lucide-react";
 import { routes, site } from "@/config/site";
-import { aiVoice, bureauPricePerUser, bureauTiers, enterprise, eurPrice, freelancePlans, kr, monthlyPrice, type FreelancePlan } from "@/content/pricing";
+import { aiVoice, bureauPricePerUser, bureauTiers, enterprise, eurPrice, freelancePlans, kr, monthlyPrice, phoneNumber, trial, type FreelancePlan } from "@/content/pricing";
 import { detectLanguage } from "@/components/i18n";
 
 type Kind = "solo" | "bureau";
@@ -30,6 +30,8 @@ export function PriceCalculator({ initialKind = "solo" }: { initialKind?: Kind }
   const [hours, setHours] = useState(initialKind === "solo" ? 40 : 240);
   const [booking, setBooking] = useState<Booking>("selv");
   const [linkedin, setLinkedin] = useState(false);
+  const [numbers, setNumbers] = useState(1);
+  const [ownSip, setOwnSip] = useState(false);
 
   const [company, setCompany] = useState("");
   const [phone, setPhone] = useState("");
@@ -63,18 +65,21 @@ export function PriceCalculator({ initialKind = "solo" }: { initialKind?: Kind }
       rows.push(...monthlyPrice({ kind: "bureau", users, aiVoiceUsers: Math.min(voiceUsers, users), enterprise: withEnterprise }, conv).lines);
       if (usage === "fri") rows.push({ label: "Friforbrug", detail: "Ubegrænset taletid for bureauet", amount: null });
     }
+    if (ownSip) rows.push({ label: "Egen telefoni (SIP/API)", detail: "Kobles på dialeren · opsætning efter aftale", amount: null });
+    else if (numbers > 0) rows.push({ label: "Telefonnumre", detail: `${numbers} × ${conv(phoneNumber.price)} kr.`, amount: numbers * conv(phoneNumber.price) });
     if (booking === "hjaelp") rows.push({ label: "Hjælp til mødebooking", detail: "Mødebookere booker for jer", amount: null });
     if (linkedin) rows.push({ label: "LinkedIn Outreach", detail: "Tilkøbsmodul · lanceres snart", amount: null });
     const total = rows.reduce((sum, r) => sum + (r.amount ?? 0), 0);
     return { rows, total, open: rows.some((r) => r.amount === null) };
-  }, [kind, usage, planId, users, soloVoice, voiceUsers, withEnterprise, booking, linkedin, conv]);
+  }, [kind, usage, planId, users, soloVoice, voiceUsers, withEnterprise, booking, linkedin, numbers, ownSip, conv]);
 
   const configuration = [
     `Løsning: ${kind === "solo" ? "SOLO / freelancer" : `Bureau (${users} brugere)`}`,
     `Forbrug: ${usage === "pakke" ? (kind === "solo" ? freelancePlans.find((p) => p.id === planId)?.name : "Pris pr. bruger") : "Friforbrug"}`,
     `Forventet antal timer pr. måned: ${hours}`,
-    `Booking: ${booking === "selv" ? "Booker selv i Nordcall" : "Ønsker hjælp til mødebooking"}`,
+    `Booking: ${booking === "selv" ? "Booker selv i Magnora Outbound" : "Ønsker hjælp til mødebooking"}`,
     `LinkedIn Outreach: ${linkedin ? "Ja, interesseret" : "Nej"}`,
+    `Telefoni: ${ownSip ? "Egen SIP-trunk / telefoni-API" : `${numbers} telefonnumre`}`,
     `AI Voice: ${kind === "solo" ? (soloVoice ? "Ja" : "Nej") : `${Math.min(voiceUsers, users)} brugere`}`,
     ...(kind === "bureau" ? [`Enterprise: ${withEnterprise ? "Ja" : "Nej"}`] : []),
     "",
@@ -98,7 +103,7 @@ export function PriceCalculator({ initialKind = "solo" }: { initialKind?: Kind }
       setState("error");
       setError(body?.error ?? "Forespørgslen kunne ikke sendes lige nu.");
       if (body?.fallback === "mailto") {
-        const subject = encodeURIComponent(`Prisforespørgsel fra nordcall.dk – ${company}`);
+        const subject = encodeURIComponent(`Prisforespørgsel fra magnora-outbound.dk – ${company}`);
         const text = encodeURIComponent(`Firmanavn: ${company}\nTelefon: ${phone}\nE-mail: ${email}\n\nBeskrivelse:\n${description}\n\n${configuration}`);
         setMailto(`mailto:${site.leadEmail}?subject=${subject}&body=${text}`);
       }
@@ -148,7 +153,7 @@ export function PriceCalculator({ initialKind = "solo" }: { initialKind?: Kind }
     <form onSubmit={submit} data-eur-ready={eurLang ? "" : undefined} className="grid gap-8 rounded-[2rem] bg-white p-6 shadow-lift ring-1 ring-ink-100 sm:p-10 lg:grid-cols-[1.35fr_1fr]">
       <div className="min-w-0 space-y-8">
         <fieldset>
-          <legend>{step(1, "Hvem skal bruge Nordcall?")}</legend>
+          <legend>{step(1, "Hvem skal bruge Magnora Outbound?")}</legend>
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
             {([["solo", "SOLO / freelancer", "Én bruger – sælger og admin i samme login", Rocket], ["bureau", "Bureau", "Flere brugere, kampagner og leadstyring", Building2]] as const).map(([value, title, text, Ico]) => (
               <label key={value} className={`flex gap-4 ${option(kind === value)}`}>
@@ -213,7 +218,7 @@ export function PriceCalculator({ initialKind = "solo" }: { initialKind?: Kind }
         <fieldset>
           <legend>{step(4, "Booking af møder")}</legend>
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
-            {([["selv", "Vi booker selv", "Møder bookes i kalenderen direkte fra Nordcall"], ["hjaelp", "Vi ønsker hjælp til booking", "Erfarne mødebookere booker for jer – pris efter tilbud"]] as const).map(([value, title, text]) => (
+            {([["selv", "Vi booker selv", "Møder bookes i kalenderen direkte fra Magnora Outbound"], ["hjaelp", "Vi ønsker hjælp til booking", "Erfarne mødebookere booker for jer – pris efter tilbud"]] as const).map(([value, title, text]) => (
               <label key={value} className={option(booking === value)}>
                 <input type="radio" name="booking" className="sr-only" checked={booking === value} onChange={() => setBooking(value)} />
                 <span className="block font-bold text-navy-900">{title}</span>
@@ -235,6 +240,11 @@ export function PriceCalculator({ initialKind = "solo" }: { initialKind?: Kind }
                   {stepper(Math.min(voiceUsers, users), setVoiceUsers, 0, users, "AI Voice-brugere")}
                 </div>
               )}
+            <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl p-4 ring-1 ring-ink-100">
+              <div><p className="font-bold text-navy-900">Telefonnumre</p><p className="text-sm text-ink-500">+{money(conv(phoneNumber.price))} pr. nummer pr. måned</p></div>
+              {ownSip ? <span className="text-sm font-semibold text-ink-500">Egen telefoni</span> : stepper(numbers, setNumbers, 0, 50, "telefonnumre")}
+            </div>
+            {check(ownSip, setOwnSip, "Vi har egen SIP-trunk eller telefoni-API", "Kobles på dialeren i stedet for vores numre og taletid. Opsætning efter aftale.")}
             {kind === "bureau" && check(withEnterprise, setWithEnterprise, `${enterprise.name} · +${money(conv(enterprise.price))}/md.`, "Hele bureauets konto · ubegrænset AI Voice-forbrug.")}
           </div>
         </div>
@@ -256,7 +266,7 @@ export function PriceCalculator({ initialKind = "solo" }: { initialKind?: Kind }
               <span className="text-ink-300">{open ? "Fra pr. måned" : "I alt pr. måned"}</span>
               <span className="font-display text-4xl font-extrabold">{money(total)}</span>
             </div>
-            <p className="mt-2 text-xs text-ink-400">{open ? "Punkter markeret “Tilbud” prissættes i dit personlige tilbud. " : ""}7 dages gratis prøve med 10 minutter.</p>
+            <p className="mt-2 text-xs text-ink-400">{open ? "Punkter markeret “Tilbud” prissættes i dit personlige tilbud. " : ""}{trial.days} dages gratis prøve med fuld adgang. Taletid og telefonnumre tilkøbes.</p>
           </div>
         </div>
 

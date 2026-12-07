@@ -1,23 +1,23 @@
-// Every feature below exists in the Nordcall system and is documented in docs/FUNKTIONSRAPPORT.md.
+// Every feature below exists in the Magnora Outbound system and is documented in docs/FUNKTIONSRAPPORT.md.
 // Status "soon" is used ONLY for ideas that are not built yet.
 
 export const shots = {
-  dashboard: { src: "/images/product/dashboard.webp", alt: "Nordcall-overblik med opkald i dag, samtaler, bookede møder, budget og opkaldsaktivitet" },
-  dialer: { src: "/images/product/dialer.webp", alt: "Nordcall power dialer med næste lead i opkaldskøen og virksomhedsoplysninger" },
-  call: { src: "/images/product/call-interface.webp", alt: "Aktivt opkald i Nordcall med status Forbundet, timer, resultatknapper og samtalenoter" },
-  leads: { src: "/images/product/leads.webp", alt: "Virksomhedslisten i Nordcall med leadstatus, filtre og eksport" },
+  dashboard: { src: "/images/product/dashboard.webp", alt: "Magnora Outbound-overblik med opkald i dag, samtaler, bookede møder, budget og opkaldsaktivitet" },
+  dialer: { src: "/images/product/dialer.webp", alt: "Magnora Outbound power dialer med næste lead i opkaldskøen og virksomhedsoplysninger" },
+  call: { src: "/images/product/call-interface.webp", alt: "Aktivt opkald i Magnora Outbound med status Forbundet, timer, resultatknapper og samtalenoter" },
+  leads: { src: "/images/product/leads.webp", alt: "Virksomhedslisten i Magnora Outbound med leadstatus, filtre og eksport" },
   statistics: { src: "/images/product/statistics.webp", alt: "Administratoroverblik med opkald, forbundne samtaler, bookede møder og resultater pr. kampagne" },
   adminHome: { src: "/images/product/admin-home.webp", alt: "Administrators forside med systemtjek og status for hver kampagne" },
-  campaigns: { src: "/images/product/campaigns.webp", alt: "Kampagner i Nordcall med kalender, opfølgningsmail og udgående nummer" },
-  settings: { src: "/images/product/settings.webp", alt: "Indstillinger i Nordcall med profil, adgangskode og mikrofontjek" },
+  campaigns: { src: "/images/product/campaigns.webp", alt: "Kampagner i Magnora Outbound med kalender, opfølgningsmail og udgående nummer" },
+  settings: { src: "/images/product/settings.webp", alt: "Indstillinger i Magnora Outbound med profil, adgangskode og mikrofontjek" },
   budget: { src: "/images/product/budget.webp", alt: "Sælgerens budget med møder pr. dag, provision og fremdrift" },
   budgetAdmin: { src: "/images/product/budget-admin.webp", alt: "Budgetadministration med standardbudget og budget pr. sælger" },
-  callbacks: { src: "/images/product/callbacks.webp", alt: "Callbacks i Nordcall med tidspunkt, virksomhed og noter" },
-  meetings: { src: "/images/product/meetings.webp", alt: "Møder i Nordcall med mødetype, status og partnerfeedback" },
+  callbacks: { src: "/images/product/callbacks.webp", alt: "Callbacks i Magnora Outbound med tidspunkt, virksomhed og noter" },
+  meetings: { src: "/images/product/meetings.webp", alt: "Møder i Magnora Outbound med mødetype, status og partnerfeedback" },
   history: { src: "/images/product/call-history.webp", alt: "Opkaldshistorik med status, resultat og varighed" },
-  messages: { src: "/images/product/messages.webp", alt: "Teambeskeder i Nordcall" },
+  messages: { src: "/images/product/messages.webp", alt: "Teambeskeder i Magnora Outbound" },
   dialpad: { src: "/images/product/dialpad.webp", alt: "Dialpad til manuelle opkald direkte fra browseren" },
-  games: { src: "/images/product/games.webp", alt: "WhoIsTheBest – pausespil med fælles leaderboard i Nordcall" },
+  games: { src: "/images/product/games.webp", alt: "WhoIsTheBest – pausespil med fælles leaderboard i Magnora Outbound" },
   team: { src: "/images/product/team.webp", alt: "Brugere og tildelinger: roller, kampagneadgang og opkaldsrettigheder" },
   partners: { src: "/images/product/partners.webp", alt: "Samarbejdspartnere med kampagner og kundelogins" },
   feedback: { src: "/images/product/meeting-feedback.webp", alt: "Mødefeedback fra samarbejdspartnere med overskredne møder" },
@@ -26,8 +26,8 @@ export const shots = {
   subscription: { src: "/images/product/subscription.webp", alt: "Abonnement med plan og forbrugte taleminutter" },
   import: { src: "/images/product/import.webp", alt: "Import af leads fra CSV eller Excel til en kampagne" },
   partnerPortal: { src: "/images/product/partner-portal.webp", alt: "Partnerportalen med kalender over bookede møder" },
-  login: { src: "/images/product/login.webp", alt: "Login til Nordcall med QR-kode til mobilappen" },
-  mobile: { src: "/images/product/mobile-dashboard.webp", alt: "Nordcall-overblikket på en mobiltelefon" },
+  login: { src: "/images/product/login.webp", alt: "Login til Magnora Outbound med QR-kode til mobilappen" },
+  mobile: { src: "/images/product/mobile-dashboard.webp", alt: "Magnora Outbound-overblikket på en mobiltelefon" },
 } as const;
 
 export type ShotKey = keyof typeof shots;
@@ -113,10 +113,10 @@ export const integrations: { name: string; text: string; icon: string; status: "
   { name: "Indbygget telefoni", text: "Opkald direkte i browseren (WebRTC), udgående numre pr. kampagne og opkaldsstatus i realtid.", icon: "PhoneCall", status: "live", category: "Telefoni" },
   { name: "Kalenderfeed (ICS)", text: "Abonnér på en kampagnes møder i Google Kalender, Outlook eller Apple Kalender.", icon: "CalendarDays", status: "live", category: "Kalender" },
   { name: "Bookinglink pr. kampagne", text: "Tilknyt jeres eget bookinglink, så sælgeren kan åbne kalenderen, mens kunden er i røret.", icon: "CalendarClock", status: "live", category: "Kalender" },
-  { name: "E-mail via Resend", text: "Opfølgningsmails efter samtalen fra kampagnens skabelon og jeres eget domæne.", icon: "Mail", status: "live", category: "E-mail" },
+  { name: "Opfølgningsmail", text: "Opfølgningsmails efter samtalen fra kampagnens skabelon og jeres eget domæne.", icon: "Mail", status: "live", category: "E-mail" },
   { name: "CSV og Excel", text: "Import af CSV, TSV, TXT og .xlsx med kolonnematch. Eksport af leads og opkald til CSV.", icon: "FileSpreadsheet", status: "live", category: "Data" },
-  { name: "Mobilapp (PWA)", text: "Føj Nordcall til hjemmeskærmen på mobilen – scan QR-koden på loginsiden.", icon: "Smartphone", status: "live", category: "Apps" },
-  { name: "LinkedIn Outreach-modul", text: "Automatisk outreach på LinkedIn. Svar og bookinger oprettes som en kampagne i Nordcall, klar til opkald.", icon: "Send", status: "addon", category: "Tilkøbsmodul" },
+  { name: "Mobilapp (PWA)", text: "Føj Magnora Outbound til hjemmeskærmen på mobilen – scan QR-koden på loginsiden.", icon: "Smartphone", status: "live", category: "Apps" },
+  { name: "LinkedIn Outreach-modul", text: "Automatisk outreach på LinkedIn. Svar og bookinger oprettes som en kampagne i Magnora Outbound, klar til opkald.", icon: "Send", status: "addon", category: "Tilkøbsmodul" },
   { name: "Fakturering via API", text: "Send fakturaer direkte via jeres eksisterende fakturasystem gennem en API-integration – baseret på timer, møder og salg.", icon: "Timer", status: "addon", category: "Tilkøbsmodul" },
   { name: "CRM-synkronisering", text: "Synkronisering af leads og resultater med eksterne CRM-systemer.", icon: "Repeat", status: "soon", category: "CRM" },
 ];
@@ -124,15 +124,15 @@ export const integrations: { name: string; text: string; icon: string; status: "
 // Prices live in src/content/pricing.ts.
 
 export const faqs = [
-  { q: "Hvad er Nordcall?", a: "Nordcall er en dansk salgsplatform til outbound salg. Den samler power dialer, opkald i browseren, lead management, callbacks, mødebooking, partnerfeedback og teamets mål i ét system." },
-  { q: "Skal vi installere noget for at ringe?", a: "Nej. Sælgerne ringer direkte fra browseren med et headset. Telefonien er indbygget i Nordcall, og hver kampagne kan have sit eget udgående nummer." },
+  { q: "Hvad er Magnora Outbound?", a: "Magnora Outbound er en dansk salgsplatform til outbound salg. Den samler power dialer, opkald i browseren, lead management, callbacks, mødebooking, partnerfeedback og teamets mål i ét system." },
+  { q: "Skal vi installere noget for at ringe?", a: "Nej. Sælgerne ringer direkte fra browseren med et headset. Telefonien er indbygget i Magnora Outbound, og hver kampagne kan have sit eget udgående nummer." },
   { q: "Kan vi importere vores eksisterende leads?", a: "Ja. Upload en CSV-, TSV-, TXT- eller Excel-fil, match kolonnerne, og vælg kampagne. Dubletter i filen springes over, og ugyldige numre holdes ude af opkaldskøen." },
   { q: "Kan vores kunder se de møder, vi booker for dem?", a: "Ja. Samarbejdspartnere får deres eget login til partner-appen, hvor de ser alle møder i en kalender, kan abonnere på et kalenderfeed og giver feedback på hvert møde." },
-  { q: "Understøtter Nordcall LinkedIn?", a: "LinkedIn Outreach er et tilkøbsmodul, der lanceres snart. Det kontakter jeres målgruppe på LinkedIn og opretter svar og bookinger som en kampagne, I kan ringe op. Skriv dig på ventelisten for at høre mere." },
-  { q: "Er Nordcall til bureauer eller freelancere?", a: "Begge. Bureauer får kampagnetildeling, lead management på tværs af kunder og godkendelse af møder og salg. Freelancere kommer i gang på få minutter alene. Freelancere betaler et fast månedligt abonnement, bureauer betaler pr. bruger." },
+  { q: "Understøtter Magnora Outbound LinkedIn?", a: "LinkedIn Outreach er et tilkøbsmodul, der lanceres snart. Det kontakter jeres målgruppe på LinkedIn og opretter svar og bookinger som en kampagne, I kan ringe op. Skriv dig på ventelisten for at høre mere." },
+  { q: "Er Magnora Outbound til bureauer eller freelancere?", a: "Begge. Bureauer får kampagnetildeling, lead management på tværs af kunder og godkendelse af møder og salg. Freelancere kommer i gang på få minutter alene. Freelancere betaler et fast månedligt abonnement, bureauer betaler pr. bruger." },
   { q: "Hvordan er vores data beskyttet?", a: "Hvert teams data er adskilt i databasen. Sælgere og partnere ser kun det, der er relevant for dem, og følsomme handlinger er forbeholdt administratorer og logges." },
-  { q: "Hvad koster Nordcall?", a: "Alle starter med 7 dages gratis prøve med 10 minutter. Freelance Starter koster 500 kr./md. og Freelance Professional 2.800 kr./md. Bureauer betaler fra 500 til 800 kr. pr. bruger pr. måned afhængigt af antal brugere. AI Voice og Enterprise kan tilkøbes." },
-  { q: "Hvordan logger jeg ind?", a: "Brug knappen Log ind øverst på siden. Den fører til Nordcall-systemet, hvor sælgere og administratorer logger ind. Partnere logger ind via partner-appen." },
+  { q: "Hvad koster Magnora Outbound?", a: "Alle starter med 7 dages gratis prøve med fuld adgang til platformen. Freelance Starter koster 500 kr./md. og Freelance Professional 2.800 kr./md. Bureauer betaler fra 500 til 800 kr. pr. bruger pr. måned afhængigt af antal brugere. Telefonnumre koster 99 kr. pr. nummer pr. måned, og AI Voice og Enterprise kan tilkøbes." },
+  { q: "Hvordan logger jeg ind?", a: "Brug knappen Log ind øverst på siden. Den fører til Magnora Outbound-systemet, hvor sælgere og administratorer logger ind. Partnere logger ind via partner-appen." },
 ];
 
 export const stats = [

@@ -10,7 +10,7 @@ const crumbs = [{ name: "Forside", path: "/" }, { name: "Integrationer", path: r
 
 export const metadata = pageMetadata({
   title: "Integrationer – telefoni, kalender, e-mail og import",
-  description: "Nordcall har sin egen indbyggede telefoni og arbejder sammen med kalenderfeeds (ICS), bookinglinks, e-mail via Resend og import fra CSV og Excel. Se hvad der virker i dag, og hvad der kommer.",
+  description: "Magnora Outbound har sin egen indbyggede telefoni og arbejder sammen med kalenderfeeds (ICS), bookinglinks, e-mail fra jeres eget domæne og import fra CSV og Excel. Se hvad der virker i dag, og hvad der kommer.",
   path: routes.integrations,
 });
 
@@ -39,20 +39,20 @@ export default function IntegrationsPage() {
       <JsonLd data={breadcrumbSchema(crumbs)} />
       <PageHero eyebrow="Integrationer" crumbs={crumbs} shot="campaigns"
         title={<>Bygget til at <span className="text-gradient">spille sammen</span></>}
-        text="Telefoni, kalender, e-mail og data er koblet ind i Nordcall, så sælgeren kan ringe, booke og følge op uden at skifte værktøj." />
+        text="Telefoni, kalender, e-mail og data er koblet ind i Magnora Outbound, så sælgeren kan ringe, booke og følge op uden at skifte værktøj." />
       <section className="py-20 sm:py-24">
         <div className="container">
-          <SectionHeading eyebrow="Tilgængelig i dag" title="Det virker allerede" text="Disse integrationer er en del af Nordcall i dag." />
+          <SectionHeading eyebrow="Tilgængelig i dag" title="Det virker allerede" text="Disse integrationer er en del af Magnora Outbound i dag." />
           <Grid items={live} />
         </div>
       </section>
       <section className="bg-ink-50 py-20 sm:py-24">
         <div className="container">
-          <SectionHeading eyebrow="Tilkøbsmoduler og kommende muligheder" title="På vej" text="Disse muligheder er ikke en del af Nordcall i dag. Tilkøbsmodulerne lanceres snart – skriv dig på ventelisten via kontaktformularen." />
+          <SectionHeading eyebrow="Tilkøbsmoduler og kommende muligheder" title="På vej" text="Disse muligheder er ikke en del af Magnora Outbound i dag. Tilkøbsmodulerne lanceres snart – skriv dig på ventelisten via kontaktformularen." />
           <Grid items={soon} />
         </div>
       </section>
-      <CtaBand title="Mangler I en integration?" text="Fortæl os, hvilke systemer jeres team bruger, så viser vi, hvordan Nordcall passer ind i dag." />
+      <CtaBand title="Mangler I en integration?" text="Fortæl os, hvilke systemer jeres team bruger, så viser vi, hvordan Magnora Outbound passer ind i dag." />
     </>
   );
 }

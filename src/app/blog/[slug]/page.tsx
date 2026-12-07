@@ -43,11 +43,23 @@ export default async function PostPage({ params }: Params) {
             {category && <Link href={`${routes.blog}/kategori/${category.slug}`} className="mt-10 inline-block rounded-full bg-electric-50 px-3 py-1 text-xs font-bold text-electric-700 ring-1 ring-electric-100">{category.name}</Link>}
             <h1 className="mt-5 font-display text-4xl font-extrabold leading-[1.08] tracking-[-0.035em] sm:text-5xl">{post.title}</h1>
             <p className="lead mt-6">{post.description}</p>
-            <p className="mt-6 text-sm text-ink-400">Af Nordcall · <time dateTime={post.date}>{formatDate(post.date)}</time> · {post.readingMinutes} min. læsning</p>
+            <p className="mt-6 text-sm text-ink-400">Af Magnora Outbound · <time dateTime={post.date}>{formatDate(post.date)}</time> · {post.readingMinutes} min. læsning</p>
           </div>
         </header>
         <div className="container grid max-w-6xl gap-12 py-16 lg:grid-cols-[1fr_260px]">
-          <div className="min-w-0 max-w-3xl"><Markdown body={post.body} /></div>
+          <div className="min-w-0 max-w-3xl">
+            <Markdown body={post.body} />
+            {post.cta && (
+              <div className="mt-12 flex flex-col gap-5 rounded-3xl bg-electric-50 p-7 ring-1 ring-electric-100 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-[0.14em] text-electric-600">Næste skridt</p>
+                  <p className="mt-1 font-display text-xl font-bold text-navy-900">{post.cta.title}</p>
+                  <p className="mt-1 text-ink-600">{post.cta.text}</p>
+                </div>
+                <ButtonLink href={post.cta.href} arrow className="shrink-0">{post.cta.label}</ButtonLink>
+              </div>
+            )}
+          </div>
           <aside className="space-y-6 lg:sticky lg:top-28 lg:self-start">
             {toc.length > 0 && (
               <nav aria-label="Indhold" className="card p-6">
@@ -58,7 +70,7 @@ export default async function PostPage({ params }: Params) {
               </nav>
             )}
             <div className="rounded-3xl bg-navy-900 p-6 text-white">
-              <p className="font-display text-lg font-bold">Se Nordcall i aktion</p>
+              <p className="font-display text-lg font-bold">Se Magnora Outbound i aktion</p>
               <p className="mt-2 text-sm text-ink-300">Power dialer, leads og møder i ét system.</p>
               <div className="mt-5 flex flex-col gap-2">
                 <ButtonLink href={routes.bookDemo} variant="light" size="sm" arrow>Book en demo</ButtonLink>

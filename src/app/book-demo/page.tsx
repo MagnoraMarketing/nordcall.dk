@@ -8,8 +8,8 @@ import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
 const crumbs = [{ name: "Forside", path: "/" }, { name: "Book en demo", path: routes.bookDemo }];
 
 export const metadata = pageMetadata({
-  title: "Book en personlig demo af Nordcall",
-  description: "Book en uforpligtende demo af Nordcall på 30 minutter. Vi viser power dialer, lead management og mødebooking med udgangspunkt i jeres proces.",
+  title: "Book en personlig demo af Magnora Outbound",
+  description: "Book en uforpligtende demo af Magnora Outbound på 30 minutter. Vi viser power dialer, lead management og mødebooking med udgangspunkt i jeres proces.",
   path: routes.bookDemo,
 });
 
@@ -26,7 +26,7 @@ export default function BookDemoPage() {
     <>
       <JsonLd data={breadcrumbSchema(crumbs)} />
       <PageHero eyebrow="Book en demo" crumbs={crumbs} actions={false}
-        title={<>Se Nordcall med <span className="text-gradient">jeres egen proces</span></>}
+        title={<>Se Magnora Outbound med <span className="text-gradient">jeres egen proces</span></>}
         text="Udfyld formularen, så kontakter vi dig for at finde et tidspunkt. Demoen tager cirka 30 minutter og foregår online." />
       <section className="-mt-8 pb-24">
         <div className="container grid gap-10 lg:grid-cols-[1.4fr_1fr]">
