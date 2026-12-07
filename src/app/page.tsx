@@ -149,7 +149,7 @@ export default function HomePage() {
         <div className="pointer-events-none absolute -right-40 top-0 h-[500px] w-[500px] rounded-full bg-electric-500/25 blur-3xl" aria-hidden />
         <div className="container relative grid items-center gap-16 lg:grid-cols-[1fr_1.1fr]">
           <div>
-            <SectionHeading align="left" dark eyebrow="Fordele" title="Bygget til sælgere. Elsket af ledere." text="Nordcall er designet i København til B2B-teams, der lever af gode samtaler – og som vil have et system, der føles let." />
+            <SectionHeading align="left" dark eyebrow="Fordele" title="Bygget til sælgere. Elsket af ledere." text="Nordcall er bygget på over 20 års egen salgserfaring – til B2B-teams, der lever af gode samtaler, og som vil have et system, der føles let." />
             <div className="mt-10 grid gap-5 sm:grid-cols-2">
               {benefits.map((benefit, index) => (
                 <Reveal key={benefit.title} delay={index * 80} className="rounded-2xl bg-white/[0.04] p-5 ring-1 ring-white/10">

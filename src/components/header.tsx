@@ -142,7 +142,7 @@ export function Header() {
           ))}
         </div>
         <div className="mt-6 grid gap-1 border-t border-ink-100 pt-6">
-          {[{ href: routes.features, label: "Funktioner" }, ...mainNav, { href: routes.about, label: "Om Nordcall" }, { href: routes.contact, label: "Kontakt" }].map((item) => (
+          {[{ href: routes.features, label: "Funktioner" }, ...mainNav, { href: routes.about, label: "Om os" }, { href: routes.contact, label: "Kontakt" }].map((item) => (
             <Link key={item.href} href={item.href} className="rounded-xl px-3 py-3 text-lg font-bold text-navy-900 hover:bg-ink-50">{item.label}</Link>
           ))}
         </div>

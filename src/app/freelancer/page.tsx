@@ -2,6 +2,7 @@ import { appLinks, routes } from "@/config/site";
 import { CtaBand, Faq, FeatureSpotlight, JsonLd, PageHero } from "@/components/sections";
 import { AddonModules, LinkedInModuleBand, PartnerAppSection } from "@/components/solutions";
 import { Icon } from "@/components/icon";
+import { PriceCalculator } from "@/components/price-calculator";
 import { Reveal } from "@/components/reveal";
 import { ButtonLink, SectionHeading, StatusBadge } from "@/components/ui";
 import { breadcrumbSchema, faqSchema, pageMetadata } from "@/lib/seo";
@@ -107,6 +108,12 @@ export default function FreelancerPage() {
           <SectionHeading eyebrow="Tilkøbsmoduler" title="Flere leads og nemmere fakturering" text="Begge moduler er under udvikling og kan tilkøbes ved lancering." />
           <div className="mt-12"><AddonModules /></div>
           <div className="mt-12 text-center"><ButtonLink href={`${routes.pricing}#freelance`} variant="secondary" arrow>Se freelance-priserne</ButtonLink></div>
+        </div>
+      </section>
+      <section id="beregner" className="scroll-mt-24 bg-ink-50 py-20 sm:py-24">
+        <div className="container">
+          <SectionHeading eyebrow="Prisberegner" title="Beregn din pris som freelancer" text="Sammensæt løsningen og send forespørgslen – så vender vi tilbage med et konkret tilbud." />
+          <div className="mx-auto mt-12 max-w-5xl"><PriceCalculator initialKind="solo" /></div>
         </div>
       </section>
       <Faq items={faqs} title="Spørgsmål fra freelancere" />

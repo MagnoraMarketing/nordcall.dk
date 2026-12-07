@@ -2,6 +2,7 @@ import { routes } from "@/config/site";
 import { CtaBand, Faq, FeatureSpotlight, JsonLd, PageHero } from "@/components/sections";
 import { AddonModules, LinkedInModuleBand, PartnerAppSection } from "@/components/solutions";
 import { Icon } from "@/components/icon";
+import { PriceCalculator } from "@/components/price-calculator";
 import { Reveal } from "@/components/reveal";
 import { ButtonLink, SectionHeading } from "@/components/ui";
 import { breadcrumbSchema, faqSchema, pageMetadata } from "@/lib/seo";
@@ -71,6 +72,12 @@ export default function BureauPage() {
           <SectionHeading eyebrow="Tilkøbsmoduler" title="Udvid med flere leads og nem fakturering" text="Begge moduler er under udvikling og kan tilkøbes ved lancering." />
           <div className="mt-12"><AddonModules /></div>
           <div className="mt-12 text-center"><ButtonLink href={`${routes.pricing}#bureau`} variant="secondary" arrow>Se bureaupriser – fra 500 kr. pr. bruger</ButtonLink></div>
+        </div>
+      </section>
+      <section id="beregner" className="scroll-mt-24 bg-ink-50 py-20 sm:py-24">
+        <div className="container">
+          <SectionHeading eyebrow="Prisberegner" title="Beregn prisen for jeres bureau" text="Sammensæt løsningen og send forespørgslen – så vender vi tilbage med et konkret tilbud." />
+          <div className="mx-auto mt-12 max-w-5xl"><PriceCalculator initialKind="bureau" /></div>
         </div>
       </section>
       <Faq items={faqs} title="Spørgsmål fra bureauer" />

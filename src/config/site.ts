@@ -10,8 +10,12 @@ export const site = {
   description:
     "Nordcall er en dansk outbound-platform til telemarketing-bureauer og freelancere: power dialer, lead management, kampagnestyring, mødebooking, partner-app med mødefeedback og registrering af salg.",
   email: "hej@nordcall.dk",
+  /** Leads from the price calculator are delivered here. */
+  leadEmail: "mail@magnoramarketing.dk",
   phoneDisplay: null as string | null,
-  city: "København",
+  city: "Aarhus",
+  /** Nordcall is developed by Magnora Marketing. */
+  developer: { name: "Magnora Marketing", domain: "magnoramarketing.dk", url: "https://magnoramarketing.dk", aboutUrl: "https://magnoramarketing.dk/om-os" },
 };
 
 /** Links into the existing Nordcall system (backend). Never change its routes from here. */
@@ -42,6 +46,7 @@ export const routes = {
   contact: "/kontakt",
   bookDemo: "/book-demo",
   quote: "/kontakt?emne=tilbud",
+  calculator: "/priser#beregner",
   privacy: "/privatlivspolitik",
   bureau: "/bureau",
   freelancer: "/freelancer",
@@ -99,7 +104,7 @@ export const footerNav = [
     title: "Virksomhed",
     links: [
       { href: routes.home, label: "Forside" },
-      { href: routes.about, label: "Om Nordcall" },
+      { href: routes.about, label: "Om os" },
       { href: routes.industries, label: "Brancher" },
       { href: routes.pricing, label: "Priser" },
       { href: routes.blog, label: "Blog" },

@@ -53,7 +53,7 @@ export function Footer() {
         </div>
         <div className="flex flex-col gap-3 py-8 text-sm sm:flex-row sm:items-center sm:justify-between">
           <p>© {year} Nordcall. Alle rettigheder forbeholdes.</p>
-          <p className="text-ink-400">Designet og udviklet i {site.city}.</p>
+          <p className="text-ink-400">Udviklet af <a href={site.developer.url} target="_blank" rel="noopener" className="font-semibold text-ink-300 transition hover:text-white">{site.developer.domain}</a></p>
         </div>
       </div>
     </footer>

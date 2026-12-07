@@ -187,7 +187,7 @@ export default function PricingPage() {
       {/* CALCULATOR */}
       <section id="beregner" className="scroll-mt-24 bg-ink-50 py-20 sm:py-24">
         <div className="container">
-          <SectionHeading eyebrow="Beregn din pris" title="Se den samlede månedlige pris" text="Vælg pakke og tilvalg. Hvert tilvalg vises på sin egen linje, så du kender totalen, før du vælger abonnement." />
+          <SectionHeading eyebrow="Prisberegner" title="Beregn din pris – og få et tilbud" text="Vælg SOLO eller bureau, forbrug, forventede timer, booking og LinkedIn Outreach. Send forespørgslen, så vender vi tilbage med et konkret tilbud." />
           <div className="mx-auto mt-12 max-w-5xl"><PriceCalculator /></div>
         </div>
       </section>
