@@ -2,11 +2,10 @@
 // Prices are only written as unit prices from src/content/pricing.ts (no totals), so the euro
 // figures in the other languages always match the price page.
 import type { Post } from "@/content/blog";
-import { aiVoice, bureauTiers, freelancePlans, phoneNumber, trial } from "@/content/pricing";
+import { aiVoice, freelancePlans, fromPrice, phoneNumber, trial } from "@/content/pricing";
 
 const n = (value: number) => value.toLocaleString("da-DK");
 const [starter, professional] = freelancePlans;
-const [tier1, tier2, tier3] = bureauTiers;
 
 export const pagePosts: Post[] = [
   {
@@ -31,8 +30,8 @@ export const pagePosts: Post[] = [
 
 Vælg efter, hvor meget du ringer:
 
-- **${starter.name}** koster ${n(starter.price)} kr./md. med ${n(starter.minutes)} minutter inkluderet. Til dig, der ringer fast hver uge.
-- **${professional.name}** koster ${n(professional.price)} kr./md. med ${n(professional.minutes)} minutter inkluderet. Til dig med flere kunder og et højt opkaldsvolumen.
+- **${starter.name}** fra ${n(fromPrice.freelance)} kr./md. med ${n(starter.minutes)} minutter inkluderet. Til dig, der ringer fast hver uge.
+- **${professional.name}** med ${n(professional.minutes)} minutter inkluderet. Til dig med flere kunder og et højt opkaldsvolumen.
 
 Telefonnumre koster ${n(phoneNumber.price)} kr. pr. nummer pr. måned, og AI Voice kan tilkøbes for ${n(aiVoice.price)} kr. pr. måned. Har du egen SIP-trunk eller telefoni-API, kan den kobles på dialeren.
 
@@ -67,7 +66,7 @@ Lad sælgerne registrere møder, salg og mersalg, men godkend dem, før de tæll
 
 ## Prisen følger teamet
 
-En bureauløsning betales typisk pr. bruger. Hos os koster det ${n(tier1.price)} kr. pr. bruger pr. måned for ${tier1.label}, ${n(tier2.price)} kr. for ${tier2.label} og ${n(tier3.price)} kr. for ${tier3.label}.`,
+En bureauløsning betales typisk pr. bruger. Hos os starter det fra ${n(fromPrice.bureau)} kr. pr. bruger pr. måned, og prisen pr. bruger falder, jo flere I er.`,
   },
   {
     slug: "kundefeedback-paa-moeder",
@@ -143,11 +142,11 @@ Med ${trial.days} dages gratis prøve kan du teste hele platformen. Taletid og n
 
 ## Freelance
 
-${starter.name} koster ${n(starter.price)} kr./md. og ${professional.name} ${n(professional.price)} kr./md. Begge er én bruger, hvor du er sælger og admin i samme login.
+Som freelancer starter du fra ${n(fromPrice.freelance)} kr./md. med minutter inkluderet. Du er én bruger, der er både sælger og admin i samme login.
 
 ## Bureau
 
-Bureauer betaler pr. bruger, og prisen falder med antallet: ${n(tier1.price)} kr. for ${tier1.label}, ${n(tier2.price)} kr. for ${tier2.label} og ${n(tier3.price)} kr. for ${tier3.label}. Prisen gælder alle brugere på kontoen.
+Bureauer betaler fra ${n(fromPrice.bureau)} kr. pr. bruger pr. måned, og prisen pr. bruger falder med antallet af brugere. Prisen gælder alle brugere på kontoen.
 
 ## Beregn din egen pris
 

@@ -131,7 +131,7 @@ export const faqs = [
   { q: "Understøtter Magnora Outbound LinkedIn?", a: "LinkedIn Outreach er et tilkøbsmodul, der lanceres snart. Det kontakter jeres målgruppe på LinkedIn og opretter svar og bookinger som en kampagne, I kan ringe op. Skriv dig på ventelisten for at høre mere." },
   { q: "Er Magnora Outbound til bureauer eller freelancere?", a: "Begge. Bureauer får kampagnetildeling, lead management på tværs af kunder og godkendelse af møder og salg. Freelancere kommer i gang på få minutter alene. Freelancere betaler et fast månedligt abonnement, bureauer betaler pr. bruger." },
   { q: "Hvordan er vores data beskyttet?", a: "Hvert teams data er adskilt i databasen. Sælgere og partnere ser kun det, der er relevant for dem, og følsomme handlinger er forbeholdt administratorer og logges." },
-  { q: "Hvad koster Magnora Outbound?", a: "Alle starter med 7 dages gratis prøve med fuld adgang til platformen. Freelance Starter koster 500 kr./md. og Freelance Professional 2.800 kr./md. Bureauer betaler fra 500 til 800 kr. pr. bruger pr. måned afhængigt af antal brugere. Telefonnumre koster 99 kr. pr. nummer pr. måned, og AI Voice og Enterprise kan tilkøbes." },
+  { q: "Hvad koster Magnora Outbound?", a: "Alle starter med 7 dages gratis prøve med fuld adgang til platformen. Freelancere starter fra 500 kr./md. Bureauer betaler fra 500 kr. pr. bruger pr. måned, og prisen falder med antallet af brugere. Telefonnumre koster 99 kr. pr. nummer pr. måned, og AI Voice og Enterprise kan tilkøbes." },
   { q: "Hvordan logger jeg ind?", a: "Brug knappen Log ind øverst på siden. Den fører til Magnora Outbound-systemet, hvor sælgere og administratorer logger ind. Partnere logger ind via partner-appen." },
 ];
 

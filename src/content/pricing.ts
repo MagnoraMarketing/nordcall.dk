@@ -55,6 +55,13 @@ export const enterprise = {
  */
 export const modulesLive = { aiVoice: false, enterprise: false } as const;
 
+/** "From" prices shown on the site. Exact prices per plan and tier are given in the price calculator and in quotes. */
+export const fromPrice = {
+  freelance: Math.min(...freelancePlans.map((p) => p.price)),
+  bureau: Math.min(...bureauTiers.map((t) => t.price)),
+  enterprise: enterprise.price,
+} as const;
+
 export const bureauPricePerUser = (users: number) =>
   (bureauTiers.find((tier) => users >= tier.from && users <= tier.to) ?? bureauTiers[bureauTiers.length - 1]).price;
 

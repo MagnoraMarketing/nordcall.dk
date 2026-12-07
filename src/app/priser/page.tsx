@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Check, Minus, Sparkles } from "lucide-react";
 import { appLinks, routes } from "@/config/site";
-import { aiVoice, bureauFeatures, bureauTiers, enterprise, freelancePlans, kr, modulesLive, phoneNumber, trial } from "@/content/pricing";
+import { aiVoice, bureauFeatures, bureauTiers, enterprise, freelancePlans, fromPrice, kr, modulesLive, phoneNumber, trial } from "@/content/pricing";
 import { CtaBand, Faq, JsonLd, PageHero } from "@/components/sections";
 import { PriceCalculator } from "@/components/price-calculator";
 import { AddonModules } from "@/components/solutions";
@@ -14,7 +14,7 @@ const crumbs = [{ name: "Forside", path: "/" }, { name: "Priser", path: routes.p
 
 export const metadata = pageMetadata({
   title: "Priser – Freelance, Bureau og Enterprise",
-  description: "Freelance Starter 500 kr./md., Freelance Professional 2.800 kr./md. Bureau fra 500 kr. pr. bruger pr. måned. AI Voice 300 kr. pr. bruger, Enterprise 1.000 kr./md. og telefonnumre 99 kr./md. 7 dages gratis prøve med fuld adgang.",
+  description: "Ringesystem og mødebooking til freelancere fra 500 kr./md. Bureau fra 500 kr. pr. bruger pr. måned og Enterprise fra 1.000 kr./md. Telefonnumre 99 kr./md. 7 dages gratis prøve med fuld adgang.",
   path: routes.pricing,
 });
 
@@ -22,16 +22,16 @@ const priceFaqs = [
   { q: "Hvordan fungerer prøveperioden?", a: `Alle nye konti får ${trial.days} dages gratis adgang til hele platformen: kampagner, import, power dialer, partner-app og statistik. Taletid og telefonnumre er ikke med i prøven. Har I egen SIP-trunk eller telefoni-API, kan den kobles på dialeren – kontakt os, så hjælper vi med opsætningen. Ellers tilkøber I taletid og telefonnumre. Der er ingen betaling for selve prøven, og når den udløber, vælger I en pakke.` },
   { q: "Hvad koster et telefonnummer?", a: `Et telefonnummer koster ${kr(phoneNumber.price)} pr. nummer pr. måned. Hver kampagne kan have sit eget udgående nummer, og I tilkøber kun de numre, I bruger.` },
   { q: "Kan vi bruge vores egen telefoni?", a: "Ja. Har I egen SIP-trunk eller telefoni-API, kan den kobles på dialeren i stedet for vores telefonnumre og taletid. Kontakt os, så gennemgår vi opsætningen med jer." },
-  { q: "Hvordan beregnes bureauprisen?", a: "Prisen pr. bruger afhænger af det samlede antal brugere: 800 kr. for 1–5 brugere, 600 kr. for 6–10 brugere og 500 kr. for 11 eller flere. Prisen gælder alle brugere på kontoen." },
+  { q: "Hvordan beregnes bureauprisen?", a: `Bureauer betaler pr. bruger fra ${kr(fromPrice.bureau)} pr. måned. Prisen pr. bruger falder, jo flere brugere I er, og gælder alle brugere på kontoen. Brug prisberegneren, eller kontakt os for et konkret tilbud.` },
   { q: "Kan vi tilføje og fjerne brugere?", a: "Ja. Bureaupakken er fleksibel, så I kan tilføje og fjerne brugere efter behov. Prisen følger det aktuelle antal brugere." },
   { q: "Hvordan virker AI Voice?", a: `AI Voice er et tilkøbsmodul til ${kr(aiVoice.price)} pr. bruger pr. måned. Det aktiveres individuelt for hver bruger og lægges oven i abonnementet. Det kan tilkøbes på både freelance- og bureaupakkerne.` },
-  { q: "Hvad er Enterprise?", a: `Enterprise er en opgradering til bureaupakken til ${kr(enterprise.price)} pr. måned for hele kontoen. Den giver helt ubegrænset AI Voice-forbrug.` },
+  { q: "Hvad er Enterprise?", a: `Enterprise er en opgradering til bureaupakken fra ${kr(enterprise.price)} pr. måned for hele kontoen. Den giver helt ubegrænset AI Voice-forbrug.` },
   { q: "Kan vi få et skriftligt tilbud?", a: "Ja. Kontakt os, så sender vi et tilbud med de aktuelle vilkår." },
 ];
 
 type Cell = boolean | string;
 const compare: { label: string; starter: Cell; pro: Cell; bureau: Cell; ent: Cell }[] = [
-  { label: "Pris", starter: "500 kr./md.", pro: "2.800 kr./md.", bureau: "500–800 kr./bruger/md.", ent: "+1.000 kr./md." },
+  { label: "Pris", starter: `Fra ${kr(fromPrice.freelance)}/md.`, pro: "Efter forbrug", bureau: `Fra ${kr(fromPrice.bureau)}/bruger/md.`, ent: `Fra ${kr(fromPrice.enterprise)}/md.` },
   { label: "Brugere", starter: "1", pro: "1", bureau: "Fleksibelt antal", ent: "Hele kontoen" },
   { label: "Anvendelse", starter: "1.000 min. / md.", pro: "2.000 min. / md.", bureau: "Ubegrænset pr. bruger", ent: "Ubegrænset pr. bruger" },
   { label: "Login", starter: "Sælger + admin i ét", pro: "Sælger + admin i ét", bureau: "Admin opretter brugere", ent: "Admin opretter brugere" },
@@ -76,8 +76,10 @@ export default function PricingPage() {
                   {plan.highlight && <span className="absolute -top-3 left-8 rounded-full bg-electric-500 px-3 py-1 text-xs font-bold text-white">Mest taletid</span>}
                   <h3 className={`text-xl font-bold ${plan.highlight ? "!text-white" : ""}`}>{plan.name}</h3>
                   <p className={`mt-2 ${plan.highlight ? "text-ink-300" : "text-ink-500"}`}>{plan.text}</p>
-                  <p className="mt-6 flex items-end gap-2"><span className="font-display text-5xl font-extrabold">{plan.price.toLocaleString("da-DK")}</span><span className={plan.highlight ? "text-ink-300" : "text-ink-500"}>kr./md.</span></p>
-                  <p className={`text-sm ${plan.highlight ? "text-ink-300" : "text-ink-400"}`}>{plan.minutes.toLocaleString("da-DK")} minutter inkluderet pr. måned</p>
+                  {i === 0
+                    ? <p className="mt-6 flex items-end gap-2"><span className={`pb-1.5 text-lg font-bold ${plan.highlight ? "text-ink-300" : "text-ink-500"}`}>Fra</span><span className="font-display text-5xl font-extrabold">{fromPrice.freelance.toLocaleString("da-DK")}</span><span className={plan.highlight ? "text-ink-300" : "text-ink-500"}>kr./md.</span></p>
+                    : <p className="mt-6 flex items-end gap-2"><span className="font-display text-3xl font-extrabold sm:text-4xl">Efter forbrug</span></p>}
+                  <p className={`text-sm ${plan.highlight ? "text-ink-300" : "text-ink-400"}`}>{plan.minutes.toLocaleString("da-DK")} minutter inkluderet pr. måned{i > 0 && <> · <a href="#beregner" className="font-bold text-electric-300 hover:text-white">beregn din pris</a></>}</p>
                   <ul className="mt-7 flex-1 space-y-3">
                     {plan.features.map((f) => <li key={f} className="flex gap-3"><Check className={`mt-0.5 h-5 w-5 shrink-0 ${plan.highlight ? "text-electric-300" : "text-electric-500"}`} aria-hidden />{f}</li>)}
                   </ul>
@@ -96,15 +98,15 @@ export default function PricingPage() {
       <section id="bureau" className="scroll-mt-24 bg-ink-50 py-20 sm:py-24">
         <div className="container">
           <SectionHeading eyebrow="2 · Bureau" title="Betal pr. bruger – jo flere, jo billigere" text="Fleksibel brugerbaseret pris. Tilføj og fjern brugere efter behov – prisen pr. bruger følger det samlede antal." />
+          <p className="mt-6 text-center"><span className="text-lg font-bold text-ink-500">Fra </span><span className="font-display text-4xl font-extrabold text-navy-900">{fromPrice.bureau.toLocaleString("da-DK")}</span><span className="text-ink-500"> kr. pr. bruger pr. måned</span></p>
           <div className="mx-auto mt-12 grid max-w-5xl gap-6 lg:grid-cols-[1.2fr_1fr]">
             <Reveal>
               <div className="grid gap-4 sm:grid-cols-3">
                 {bureauTiers.map((tier, i) => (
                   <div key={tier.label} className={`flex flex-col rounded-[1.75rem] p-6 text-center ${i === 2 ? "bg-navy-900 text-white shadow-glow" : "bg-white shadow-card ring-1 ring-ink-100"}`}>
                     <p className={`text-sm font-bold uppercase tracking-[0.12em] ${i === 2 ? "text-electric-300" : "text-electric-600"}`}>{tier.label}</p>
-                    <p className="mt-4 font-display text-4xl font-extrabold">{tier.price}</p>
-                    <p className={`text-sm ${i === 2 ? "text-ink-300" : "text-ink-500"}`}>kr. pr. bruger<br />pr. måned</p>
-                    {i > 0 && <p className={`mt-4 text-xs font-bold ${i === 2 ? "text-mint-500" : "text-emerald-600"}`}>Spar {kr(800 - tier.price)} pr. bruger</p>}
+                    <p className="mt-4 font-display text-2xl font-extrabold">{["Startpris", "Mængderabat", "Laveste pris"][i]}</p>
+                    <p className={`mt-1 text-sm ${i === 2 ? "text-ink-300" : "text-ink-500"}`}>{["pr. bruger pr. måned", "lavere pris pr. bruger", `fra ${kr(fromPrice.bureau)} pr. bruger`][i]}</p>
                   </div>
                 ))}
               </div>
@@ -153,7 +155,7 @@ export default function PricingPage() {
                 </div>
                 <p className="relative mt-6 text-xs font-bold uppercase tracking-[0.14em] text-electric-300">Opgradering til Bureau</p>
                 <h3 className="relative mt-1 text-2xl font-extrabold !text-white">{enterprise.name}</h3>
-                <p className="relative mt-3 flex items-end gap-2"><span className="font-display text-4xl font-extrabold">+{enterprise.price.toLocaleString("da-DK")}</span><span className="text-ink-300">kr. {enterprise.unit}</span></p>
+                <p className="relative mt-3 flex items-end gap-2"><span className="pb-1 text-lg font-bold text-ink-300">Fra</span><span className="font-display text-4xl font-extrabold">{fromPrice.enterprise.toLocaleString("da-DK")}</span><span className="text-ink-300">kr. {enterprise.unit}</span></p>
                 <ul className="relative mt-6 flex-1 space-y-3">
                   {enterprise.features.map((f) => <li key={f} className="flex gap-3 text-ink-200"><Check className="mt-0.5 h-5 w-5 shrink-0 text-electric-300" aria-hidden />{f}</li>)}
                 </ul>

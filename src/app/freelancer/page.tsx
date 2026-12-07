@@ -24,7 +24,7 @@ const steps = [
 ];
 
 const faqs = [
-  { q: "Kan jeg bruge Magnora Outbound alene?", a: "Ja. Du opretter dit eget team og er selv administrator. Vælg Freelance Starter (500 kr./md., 1.000 min.) eller Freelance Professional (2.800 kr./md., 2.000 min.)." },
+  { q: "Kan jeg bruge Magnora Outbound alene?", a: "Ja. Du opretter dit eget team og er selv administrator. Freelance starter fra 500 kr./md. med 1.000 minutter inkluderet. Ringer du meget, giver Freelance Professional 2.000 minutter – se prisen i prisberegneren." },
   { q: "Skal jeg installere noget?", a: "Nej. Du ringer direkte fra browseren med et headset." },
   { q: "Kan jeg arbejde for flere kunder?", a: "Ja. Opret en kampagne pr. kunde med eget nummer, bookinglink og partnerlogin." },
   { q: "Kan jeg fakturere mine kunder fra Magnora Outbound?", a: "Et tilkøbsmodul, der sender fakturaen direkte via dit eksisterende fakturasystem gennem en API-integration, er under udvikling. I dag kan du se dine møder, salg og forbrugte minutter i Magnora Outbound." },
