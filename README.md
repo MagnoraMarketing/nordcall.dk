@@ -1,46 +1,24 @@
-# magnora-outbound.dk
+# Magnora Outbound – magnora-outbound.dk
 
-Salgs- og præsentationssitet for **Magnora Outbound** (tidligere Nordcall). Det er en selvstændig Next.js-frontend med forside, produktsider, interaktiv demo, priser, brancher, blog og kontakt.
+**Ringesystem, mødebooking og kundefeedback til bureauer og freelancere.**
 
-Selve Magnora Outbound-systemet (dialer, Supabase, API'er og login) ligger i et separat repo og en separat deployment: [`outbound-dialer12`](https://github.com/MagnoraMarketing/outbound-dialer12). Dette site ændrer intet i systemet. Det linker kun til det, via **Log ind**, **Prøv systemet**, **Gå til dialer** og **Partnerportal**.
+Dette er hjemmesiden for Magnora Outbound. Den præsenterer platformen for nye kunder på dansk, engelsk, tysk, spansk og portugisisk. Uden for Danmark vises priserne i euro.
 
-## Kom i gang
+Udviklet af [magnoramarketing.dk](https://magnoramarketing.dk).
 
-```bash
-npm install
-cp .env.example .env.local
-npm run dev        # http://localhost:3000
-npm run build      # produktionsbuild
-npm run lint && npm run typecheck
-```
+## Hvad hjemmesiden viser
 
-## Miljøvariabler
+- **Løsninger** til telemarketing-bureauer og til freelancere, der arbejder alene.
+- **Produktet:** power dialer, opkald fra browseren, lead management, kampagner, mødebooking og partner-app til kunderne.
+- **Interaktiv produktdemo** med fiktive data, så man kan klikke rundt uden at oprette noget.
+- **Priser og prisberegner:** freelance fra 500 kr./md., bureau pr. bruger og tilvalg som AI Voice, Enterprise og telefonnumre.
+- **Brancher:** sådan bruges systemet i bl.a. rådgivning, energi, SaaS og rekruttering.
+- **Sikkerhed og GDPR:** certificeret hosting og database, adskilte data og rollebaseret adgang.
+- **Blog** med praktiske guides om telemarketing, mødebooking og outbound salg.
+- **Book en demo, få et tilbud og kontakt.**
 
-| Variabel | Formål | Standard |
-|---|---|---|
-| `NEXT_PUBLIC_SITE_URL` | Sitets egen URL (canonical, sitemap, OG) | `https://nordcall.dk` |
-| `NEXT_PUBLIC_APP_URL` | URL til Magnora Outbound-systemet (alle login-/app-links) | `https://outbound-dialer12.vercel.app` |
-| `RESEND_API_KEY` | Sender kontakt- og demoformularer som e-mail | – |
-| `CONTACT_TO_EMAIL` | Modtager af henvendelser | `hej@nordcall.dk` |
-| `CONTACT_FROM_EMAIL` | Afsender (verificeret domæne i Resend) | `Magnora Outbound <noreply@magnora-outbound.dk>` |
+Funktioner, der ikke findes i systemet i dag, er tydeligt markeret som tilkøb eller *kommende*.
 
-Uden `RESEND_API_KEY` virker formularerne stadig: validering og spambeskyttelse kører, og brugeren får et udfyldt `mailto:`-link til `hej@nordcall.dk`.
+## Prøv platformen
 
-## Deployment på Vercel
-
-1. Opret et **nyt** Vercel-projekt fra repoet `MagnoraMarketing/nordcall.dk`. Den eksisterende deployment af `outbound-dialer12` skal ikke overskrives.
-2. Framework: Next.js (registreres automatisk via `vercel.json`).
-3. Sæt miljøvariablerne ovenfor.
-4. Tilføj domænet `nordcall.dk` (og `www.nordcall.dk`) under *Domains*.
-5. Når systemet får sit eget domæne (fx `app.nordcall.dk`), skal kun `NEXT_PUBLIC_APP_URL` ændres. Alle links styres fra `src/config/site.ts`.
-
-## Struktur
-
-- `src/config/site.ts` – central linkkonfiguration (interne ruter og links til systemet)
-- `src/content/` – produktindhold, brancher og blogartikler
-- `src/components/` – UI, sektioner, interaktiv demo, formularer
-- `src/app/` – sider, `sitemap.ts`, `robots.ts`, `opengraph-image.tsx`, `api/contact`
-- `public/images/product/` – skærmbilleder af systemet med **fiktive data**
-- `docs/FUNKTIONSRAPPORT.md` – funktionsrapport og oversigt over skærmbilleder
-
-Funktioner, der ikke findes i systemet i dag (fx LinkedIn-outreach og CRM-synkronisering), er markeret som **Kommende mulighed**.
+Start en gratis prøveperiode på 7 dage med fuld adgang på [magnora-outbound.dk](https://magnora-outbound.dk).

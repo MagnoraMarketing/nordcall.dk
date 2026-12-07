@@ -31,3 +31,8 @@ New pages must be in `src/app/sitemap.ts`, or the check will not see them.
 - Features that are not live are marked as add-on or coming ("tilkøb", "lanceres snart").
 - Do not name third-party suppliers (hosting, database, telephony) in marketing copy. Telephony is
   described as Magnora Outbound's own, built-in telephony.
+
+## Development
+
+`npm install`, `cp .env.example .env.local`, `npm run dev`. Before pushing: `npm run lint && npm run typecheck && npm run build`.
+Environment variables are documented in `.env.example`. The README is a non-technical presentation for visitors; keep technical notes here.
