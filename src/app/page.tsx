@@ -1,17 +1,17 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, Check, Headphones, PhoneCall, ShieldCheck, Sparkles } from "lucide-react";
-import { appLinks, routes } from "@/config/site";
+import { appLinks, routes, solutions } from "@/config/site";
 import { faqs, featureGroups, shots, stats } from "@/content/product";
 import { industries } from "@/content/industries";
 import { posts, getCategory } from "@/content/blog";
-import { ButtonLink, Pill, SectionHeading, StatusBadge } from "@/components/ui";
+import { ButtonLink, Pill, SectionHeading } from "@/components/ui";
 import { HeroVisual } from "@/components/hero-visual";
 import { ProductTour } from "@/components/product-tour";
-import { OutreachFlow } from "@/components/outreach-flow";
 import { CtaBand, Faq, FeatureCard, FeatureSpotlight, GettingStarted, JsonLd, MobileAppSection } from "@/components/sections";
 import { Reveal } from "@/components/reveal";
 import { Icon } from "@/components/icon";
+import { LinkedInModuleBand, PartnerAppSection, SolutionChooser } from "@/components/solutions";
 import { faqSchema, pageMetadata, softwareSchema } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -22,8 +22,8 @@ export const metadata = pageMetadata({
 });
 
 const highlights = [
-  featureGroups[0].features[0], featureGroups[0].features[1], featureGroups[1].features[0],
-  featureGroups[1].features[1], featureGroups[2].features[0], featureGroups[2].features[2],
+  featureGroups[0].features[0], featureGroups[1].features[0], featureGroups[1].features[2],
+  featureGroups[2].features[2], featureGroups[2].features[3], featureGroups[3].features[3],
 ];
 
 const benefits = [
@@ -66,6 +66,14 @@ export default function HomePage() {
                 <span className="inline-flex items-center gap-1.5"><Check className="h-4 w-4 text-mint-500" aria-hidden /> Ingen installation</span>
                 <span className="inline-flex items-center gap-1.5"><Check className="h-4 w-4 text-mint-500" aria-hidden /> Ring direkte fra browseren</span>
               </p>
+              <div className="mx-auto mt-8 inline-flex flex-wrap items-center justify-center gap-1.5 rounded-full bg-white p-1.5 shadow-card ring-1 ring-ink-100">
+                <span className="px-3 text-sm font-semibold text-ink-500">Jeg er:</span>
+                {solutions.map((item) => (
+                  <Link key={item.href} href={item.href} className="inline-flex h-9 items-center gap-2 rounded-full px-4 text-sm font-bold text-navy-900 transition hover:bg-electric-500 hover:text-white">
+                    <Icon name={item.icon} className="h-4 w-4" />{item.title}
+                  </Link>
+                ))}
+              </div>
             </Reveal>
           </div>
           <Reveal delay={200} className="mt-16 sm:mt-20"><HeroVisual /></Reveal>
@@ -83,6 +91,8 @@ export default function HomePage() {
           ))}
         </div>
       </section>
+
+      <SolutionChooser />
 
       {/* FEATURES */}
       <section className="py-24 sm:py-32">
@@ -126,7 +136,7 @@ export default function HomePage() {
           />
           <FeatureSpotlight
             eyebrow="3 · Følg op" title="Ledere ser resultaterne. Kunderne ser møderne."
-            text="Administratorer følger opkald, forbundne samtaler og møder pr. kampagne. Samarbejdspartnere ser deres møder i partnerportalen og vurderer hvert møde."
+            text="Administratorer følger opkald, forbundne samtaler og møder pr. kampagne. Samarbejdspartnere ser deres møder i partner-appen og vurderer hvert møde."
             bullets={["30-dages overblik for hele teamet og hver kampagne", "Budget, mål og provision pr. sælger – live", "Godkendelse af møder, salg og mersalg"]}
             shot="statistics" link={{ href: routes.leadManagement, label: "Mere om lead management" }}
           />
@@ -181,15 +191,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* OUTREACH CONCEPT */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-ink-50 to-white py-24 sm:py-32">
-        <div className="container">
-          <SectionHeading eyebrow="Outreach-konceptet" title="Fra første kontakt til lukket aftale – i én platform" text="Nordcall håndterer allerede telefonen, opfølgningen og salgsprocessen. Visionen er at samle flere kontaktkanaler, så LinkedIn og telefon arbejder sammen." />
-          <div className="mt-16"><OutreachFlow /></div>
-          <div className="mt-10 flex flex-wrap justify-center gap-2"><StatusBadge status="live" /><StatusBadge status="soon" /></div>
-          <div className="mt-10 text-center"><ButtonLink href={routes.outreach} variant="secondary" arrow>Læs om outreach-visionen</ButtonLink></div>
-        </div>
-      </section>
+      <LinkedInModuleBand />
+      <PartnerAppSection />
 
       <GettingStarted />
 
@@ -228,7 +231,7 @@ export default function HomePage() {
             </div>
             <div className="flex flex-wrap gap-3">
               <ButtonLink href={appLinks.dialer} external><PhoneCall className="h-4 w-4" aria-hidden /> Gå til dialer</ButtonLink>
-              <ButtonLink href={appLinks.partnerPortal} variant="secondary" external>Partnerportal</ButtonLink>
+              <ButtonLink href={appLinks.partnerPortal} variant="secondary" external>Partner-app</ButtonLink>
             </div>
           </div>
         </div>

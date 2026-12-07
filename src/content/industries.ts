@@ -15,7 +15,7 @@ export const industries: Industry[] = [
     challenges: ["Kunderne vil se de møder, de betaler for", "Sælgerne mangler feedback på mødernes kvalitet", "Mange kampagner og lister på én gang", "Provision skal godkendes, før den udbetales"],
     solutions: [
       { title: "En kampagne pr. kunde", text: "Opret partneren, kampagnen og upload leads i samme flow." },
-      { title: "Partnerportal", text: "Kunden ser alle møder i en kalender og kan abonnere på et kalenderfeed." },
+      { title: "Partner-app", text: "Kunden ser alle møder i en kalender og kan abonnere på et kalenderfeed." },
       { title: "Mødefeedback", text: "Kunden vurderer hvert møde, og sælgeren ser noten i Nordcall." },
       { title: "Godkend indtjening", text: "Møder og salg tæller først som indtjening, når administratoren har godkendt dem." },
     ],

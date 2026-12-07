@@ -16,12 +16,12 @@ export const metadata = pageMetadata({
 
 export default function IntegrationsPage() {
   const live = integrations.filter((i) => i.status === "live");
-  const soon = integrations.filter((i) => i.status === "soon");
+  const soon = integrations.filter((i) => i.status !== "live");
   const Grid = ({ items }: { items: typeof integrations }) => (
     <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {items.map((item, i) => (
         <Reveal key={item.name} delay={(i % 3) * 70} className="h-full">
-          <article className={`card h-full p-7 ${item.status === "soon" ? "border-dashed" : ""}`}>
+          <article className={`card h-full p-7 ${item.status !== "live" ? "border-dashed" : ""}`}>
             <div className="flex items-start justify-between gap-4">
               <span className="grid h-12 w-12 place-items-center rounded-2xl bg-electric-50 text-electric-600 ring-1 ring-electric-100"><Icon name={item.icon} className="h-[22px] w-[22px]" /></span>
               <StatusBadge status={item.status} />
@@ -48,7 +48,7 @@ export default function IntegrationsPage() {
       </section>
       <section className="bg-ink-50 py-20 sm:py-24">
         <div className="container">
-          <SectionHeading eyebrow="Kommende muligheder" title="På vej" text="Disse muligheder er ikke en del af Nordcall i dag, men indgår i planerne. Har I et konkret behov, så fortæl os det." />
+          <SectionHeading eyebrow="Tilkøbsmoduler og kommende muligheder" title="På vej" text="Disse muligheder er ikke en del af Nordcall i dag. Tilkøbsmodulerne lanceres snart – skriv dig på ventelisten via kontaktformularen." />
           <Grid items={soon} />
         </div>
       </section>

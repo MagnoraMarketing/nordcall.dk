@@ -8,7 +8,7 @@ export const site = {
   url: (process.env.NEXT_PUBLIC_SITE_URL || "https://nordcall.dk").replace(/\/+$/, ""),
   locale: "da_DK",
   description:
-    "Nordcall samler outbound calling, power dialer, lead management og mødebooking i én dansk salgsplatform. Ring direkte fra browseren, følg op til tiden og giv dit salgsteam overblik.",
+    "Nordcall er en dansk outbound-platform til telemarketing-bureauer og freelancere: power dialer, lead management, kampagnestyring, mødebooking, partner-app med mødefeedback og registrering af salg.",
   email: "hej@nordcall.dk",
   phoneDisplay: null as string | null,
   city: "København",
@@ -43,19 +43,29 @@ export const routes = {
   bookDemo: "/book-demo",
   quote: "/kontakt?emne=tilbud",
   privacy: "/privatlivspolitik",
+  bureau: "/bureau",
+  freelancer: "/freelancer",
+  linkedin: "/linkedin-outreach",
+  partnerApp: "/partner-app",
+  waitlist: "/kontakt?emne=linkedin",
 } as const;
+
+/** The two ways to use Nordcall. Chosen from the header and the footer. */
+export const solutions = [
+  { href: routes.bureau, title: "Telemarketing-bureau", short: "Bureau", text: "Team, kampagnetildeling, lead management og partnerfeedback", icon: "Building2" },
+  { href: routes.freelancer, title: "Solo / freelancer", short: "Freelancer", text: "Plug and play: importér, ring og book – alene", icon: "Rocket" },
+] as const;
 
 export const productNav = [
   { href: routes.powerDialer, title: "Power Dialer", text: "Opkaldskø og browseropkald i ét flow", icon: "PhoneCall" },
   { href: routes.leadManagement, title: "Lead Management", text: "Kampagner, lister, status og import", icon: "Building2" },
   { href: routes.outboundCalling, title: "Outbound Calling", text: "Ring fra browseren med eget nummer", icon: "Headphones" },
-  { href: routes.outreach, title: "Outreach", text: "Visionen om samlet kontakt og opfølgning", icon: "Workflow" },
+  { href: routes.linkedin, title: "LinkedIn Outreach", text: "Tilkøbsmodul: leads fra LinkedIn direkte i en kampagne", icon: "Send" },
+  { href: routes.partnerApp, title: "Partner-app", text: "Partneren giver status og feedback efter mødet", icon: "Handshake" },
   { href: routes.features, title: "Alle funktioner", text: "Det komplette overblik", icon: "LayoutGrid" },
-  { href: routes.integrations, title: "Integrationer", text: "Telefoni, kalender, e-mail og import", icon: "Plug" },
 ] as const;
 
 export const mainNav = [
-  { href: routes.features, label: "Funktioner" },
   { href: routes.demo, label: "Produktdemo" },
   { href: routes.industries, label: "Brancher" },
   { href: routes.pricing, label: "Priser" },
@@ -64,6 +74,16 @@ export const mainNav = [
 
 export const footerNav = [
   {
+    title: "Løsninger",
+    links: [
+      { href: routes.bureau, label: "Telemarketing-bureau" },
+      { href: routes.freelancer, label: "Solo / freelancer" },
+      { href: routes.linkedin, label: "LinkedIn Outreach" },
+      { href: routes.partnerApp, label: "Partner-app" },
+      { href: routes.pricing, label: "Priser" },
+    ],
+  },
+  {
     title: "Produkt",
     links: [
       { href: routes.features, label: "Funktioner" },
@@ -71,7 +91,7 @@ export const footerNav = [
       { href: routes.powerDialer, label: "Power Dialer" },
       { href: routes.leadManagement, label: "Lead Management" },
       { href: routes.outboundCalling, label: "Outbound Calling" },
-      { href: routes.outreach, label: "Outreach" },
+      { href: routes.outreach, label: "Outreach-flowet" },
       { href: routes.integrations, label: "Integrationer" },
     ],
   },
@@ -92,7 +112,7 @@ export const footerNav = [
       { href: routes.bookDemo, label: "Book en demo" },
       { href: routes.quote, label: "Få et tilbud" },
       { href: appLinks.login, label: "Log ind", external: true },
-      { href: appLinks.partnerPortal, label: "Partnerportal", external: true },
+      { href: appLinks.partnerPortal, label: "Partner-app (log ind)", external: true },
       { href: routes.privacy, label: "Privatlivspolitik" },
     ],
   },
