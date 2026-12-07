@@ -6,7 +6,7 @@ import { ButtonLink } from "@/components/ui";
 import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
 
 const crumbs = [{ name: "Forside", path: "/" }, { name: "Kontakt", path: routes.contact }];
-const allowed = ["demo", "tilbud", "spoergsmaal", "support", "partner"];
+const allowed = ["demo", "tilbud", "linkedin", "timer", "spoergsmaal", "support", "partner"];
 
 export const metadata = pageMetadata({
   title: "Kontakt Nordcall",
@@ -21,7 +21,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
     <>
       <JsonLd data={breadcrumbSchema(crumbs)} />
       <PageHero eyebrow="Kontakt" crumbs={crumbs} actions={false}
-        title={topic === "tilbud" ? <>Få et <span className="text-gradient">tilbud</span></> : <>Lad os <span className="text-gradient">tale sammen</span></>}
+        title={topic === "tilbud" ? <>Få et <span className="text-gradient">tilbud</span></> : topic === "linkedin" || topic === "timer" ? <>Skriv dig på <span className="text-gradient">ventelisten</span></> : <>Lad os <span className="text-gradient">tale sammen</span></>}
         text="Skriv til os om en demo, et tilbud eller spørgsmål til Nordcall. Vi vender hurtigt tilbage." />
       <section className="-mt-8 pb-24">
         <div className="container grid gap-10 lg:grid-cols-[1.4fr_1fr]">
@@ -39,10 +39,10 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
             </div>
             <div className="rounded-3xl bg-navy-900 p-7 text-white">
               <h2 className="text-lg font-bold !text-white">Er du allerede kunde?</h2>
-              <p className="mt-2 text-ink-300">Log ind i systemet, eller åbn partnerportalen.</p>
+              <p className="mt-2 text-ink-300">Log ind i systemet, eller åbn partner-appen.</p>
               <div className="mt-5 flex flex-wrap gap-2">
                 <ButtonLink href={appLinks.login} variant="light" size="sm" external>Log ind</ButtonLink>
-                <ButtonLink href={appLinks.partnerPortal} variant="outline-light" size="sm" external>Partnerportal</ButtonLink>
+                <ButtonLink href={appLinks.partnerPortal} variant="outline-light" size="sm" external>Partner-app</ButtonLink>
               </div>
             </div>
             <div className="card p-7">

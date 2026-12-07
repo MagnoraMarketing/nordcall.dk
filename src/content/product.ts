@@ -73,7 +73,7 @@ export const featureGroups: { id: string; eyebrow: string; title: string; text: 
     features: [
       { title: "Callbacks til tiden", text: "Planlæg tilbageopkald fra samtalen. Leads med fremtidige callbacks holdes ude af køen til tiden kommer.", icon: "CalendarClock", shot: "callbacks", audience: "Sælgere" },
       { title: "Mødebooking", text: "Book online-, fysiske og telefonmøder direkte fra opkaldet – med kampagnens bookinglink ved hånden.", icon: "CalendarDays", shot: "meetings", audience: "Sælgere" },
-      { title: "Partnerportal", text: "Jeres kunder ser alle møder booket til dem i en kalender og kan abonnere på et kalenderfeed.", icon: "Handshake", shot: "partnerPortal", audience: "Samarbejdspartnere" },
+      { title: "Partner-app", text: "Jeres kunder ser alle møder booket til dem i en kalender og kan abonnere på et kalenderfeed.", icon: "Handshake", shot: "partnerPortal", audience: "Samarbejdspartnere" },
       { title: "Feedback på hvert møde", text: "Partneren vurderer mødet: godt, mindre godt eller ikke kvalificeret – og sælgeren ser noten.", icon: "ClipboardCheck", shot: "feedback", audience: "Sælgere og partnere" },
     ],
   },
@@ -106,50 +106,33 @@ export const tour: { shot: ShotKey; title: string; text: string }[] = [
   { shot: "meetings", title: "Møder og feedback", text: "Bookede møder med partnerens vurdering, når mødet er holdt." },
   { shot: "statistics", title: "Teamets resultater", text: "Opkald, forbundne samtaler og møder fordelt på kampagner." },
   { shot: "budget", title: "Budget og provision", text: "Mål og indtjening opdateres live, hver gang et møde bookes." },
-  { shot: "partnerPortal", title: "Partnerportal", text: "Jeres kunder ser deres møder i en kalender og giver feedback." },
+  { shot: "partnerPortal", title: "Partner-app", text: "Jeres kunder ser deres møder i en kalender og giver feedback." },
 ];
 
-export const integrations: { name: string; text: string; icon: string; status: "live" | "soon"; category: string }[] = [
+export const integrations: { name: string; text: string; icon: string; status: "live" | "soon" | "addon"; category: string }[] = [
   { name: "Telefoni via Telnyx", text: "Opkald direkte i browseren (WebRTC), udgående numre pr. kampagne og opkaldsstatus i realtid.", icon: "PhoneCall", status: "live", category: "Telefoni" },
   { name: "Kalenderfeed (ICS)", text: "Abonnér på en kampagnes møder i Google Kalender, Outlook eller Apple Kalender.", icon: "CalendarDays", status: "live", category: "Kalender" },
   { name: "Bookinglink pr. kampagne", text: "Tilknyt jeres eget bookinglink, så sælgeren kan åbne kalenderen, mens kunden er i røret.", icon: "CalendarClock", status: "live", category: "Kalender" },
   { name: "E-mail via Resend", text: "Opfølgningsmails efter samtalen fra kampagnens skabelon og jeres eget domæne.", icon: "Mail", status: "live", category: "E-mail" },
   { name: "CSV og Excel", text: "Import af CSV, TSV, TXT og .xlsx med kolonnematch. Eksport af leads og opkald til CSV.", icon: "FileSpreadsheet", status: "live", category: "Data" },
   { name: "Mobilapp (PWA)", text: "Føj Nordcall til hjemmeskærmen på mobilen – scan QR-koden på loginsiden.", icon: "Smartphone", status: "live", category: "Apps" },
-  { name: "LinkedIn-outreach", text: "Registrér kontakt og respons fra LinkedIn og andre kanaler i samme flow som opkaldene.", icon: "Send", status: "soon", category: "Outreach" },
+  { name: "LinkedIn Outreach-modul", text: "Automatisk outreach på LinkedIn. Svar og bookinger oprettes som en kampagne i Nordcall, klar til opkald.", icon: "Send", status: "addon", category: "Tilkøbsmodul" },
+  { name: "Fakturering via API", text: "Send fakturaer direkte via jeres eksisterende fakturasystem gennem en API-integration – baseret på timer, møder og salg.", icon: "Timer", status: "addon", category: "Tilkøbsmodul" },
   { name: "CRM-synkronisering", text: "Synkronisering af leads og resultater med eksterne CRM-systemer.", icon: "Repeat", status: "soon", category: "CRM" },
 ];
 
-export const plans = [
-  {
-    id: "trial", name: "Prøveperiode", price: "0", unit: "kr.", period: "7 dage", minutes: "10 minutters taletid",
-    text: "Prøv hele platformen med dit eget team – uden kreditkort.", highlight: false,
-    features: ["Alle funktioner", "Opkald direkte i browseren", "Import af leads", "Uden kreditkort"],
-    cta: { label: "Prøv systemet", app: true },
-  },
-  {
-    id: "1000", name: "Outbound 1.000", price: "500", unit: "kr./md.", period: "pr. team", minutes: "1.000 minutters taletid pr. måned",
-    text: "Til det mindre salgsteam, der ringer fast hver uge.", highlight: false,
-    features: ["Power dialer og dialpad", "Kampagner, leadlister og import", "Callbacks, møder og partnerportal", "Budget, mål og teamoverblik"],
-    cta: { label: "Få et tilbud", app: false },
-  },
-  {
-    id: "2000", name: "Outbound 2.000", price: "800", unit: "kr./md.", period: "pr. team", minutes: "2.000 minutters taletid pr. måned",
-    text: "Til teams med flere sælgere og flere kampagner i gang.", highlight: true,
-    features: ["Alt i Outbound 1.000", "Dobbelt så meget taletid", "Eget nummer pr. kampagne", "Godkendelse af indtjening"],
-    cta: { label: "Book en demo", app: false },
-  },
-] as const;
+// Prices live in src/content/pricing.ts.
 
 export const faqs = [
   { q: "Hvad er Nordcall?", a: "Nordcall er en dansk salgsplatform til outbound salg. Den samler power dialer, opkald i browseren, lead management, callbacks, mødebooking, partnerfeedback og teamets mål i ét system." },
   { q: "Skal vi installere noget for at ringe?", a: "Nej. Sælgerne ringer direkte fra browseren med et headset. Telefonien kører via Telnyx, og hver kampagne kan have sit eget udgående nummer." },
   { q: "Kan vi importere vores eksisterende leads?", a: "Ja. Upload en CSV-, TSV-, TXT- eller Excel-fil, match kolonnerne, og vælg kampagne. Dubletter i filen springes over, og ugyldige numre holdes ude af opkaldskøen." },
-  { q: "Kan vores kunder se de møder, vi booker for dem?", a: "Ja. Samarbejdspartnere får deres eget login til partnerportalen, hvor de ser alle møder i en kalender, kan abonnere på et kalenderfeed og giver feedback på hvert møde." },
-  { q: "Understøtter Nordcall LinkedIn?", a: "Ikke endnu. LinkedIn-outreach er en kommende mulighed i Nordcalls vision om samlet outreach. I dag håndterer Nordcall telefonopkald, opfølgning, møder og e-mail efter samtalen." },
+  { q: "Kan vores kunder se de møder, vi booker for dem?", a: "Ja. Samarbejdspartnere får deres eget login til partner-appen, hvor de ser alle møder i en kalender, kan abonnere på et kalenderfeed og giver feedback på hvert møde." },
+  { q: "Understøtter Nordcall LinkedIn?", a: "LinkedIn Outreach er et tilkøbsmodul, der lanceres snart. Det kontakter jeres målgruppe på LinkedIn og opretter svar og bookinger som en kampagne, I kan ringe op. Skriv dig på ventelisten for at høre mere." },
+  { q: "Er Nordcall til bureauer eller freelancere?", a: "Begge. Bureauer får kampagnetildeling, lead management på tværs af kunder og godkendelse af møder og salg. Freelancere kommer i gang på få minutter alene. Freelancere betaler et fast månedligt abonnement, bureauer betaler pr. bruger." },
   { q: "Hvordan er vores data beskyttet?", a: "Hvert teams data er adskilt i databasen. Sælgere og partnere ser kun det, der er relevant for dem, og følsomme handlinger er forbeholdt administratorer og logges." },
-  { q: "Hvad koster Nordcall?", a: "Der er en gratis prøveperiode med 10 minutters taletid i 7 dage. Derefter vælger I en plan efter, hvor meget taletid teamet bruger. Se priserne, eller kontakt os for et tilbud." },
-  { q: "Hvordan logger jeg ind?", a: "Brug knappen Log ind øverst på siden. Den fører til Nordcall-systemet, hvor sælgere og administratorer logger ind. Partnere logger ind via partnerportalen." },
+  { q: "Hvad koster Nordcall?", a: "Alle starter med 7 dages gratis prøve med 10 minutter. Freelance Starter koster 500 kr./md. og Freelance Professional 2.800 kr./md. Bureauer betaler fra 500 til 800 kr. pr. bruger pr. måned afhængigt af antal brugere. AI Voice og Enterprise kan tilkøbes." },
+  { q: "Hvordan logger jeg ind?", a: "Brug knappen Log ind øverst på siden. Den fører til Nordcall-systemet, hvor sælgere og administratorer logger ind. Partnere logger ind via partner-appen." },
 ];
 
 export const stats = [

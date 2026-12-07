@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { site } from "@/config/site";
 
 // Handles the contact and demo forms. Validates and limits input on the server, drops bots
 // (honeypot + time trap + simple rate limit) and delivers via Resend when it is configured.
@@ -41,7 +42,7 @@ export async function POST(request: Request) {
   // Bots: filled honeypot or submitted faster than a person can type. Pretend success.
   if (clean(body.website, 200) || Number(body.elapsed ?? 0) < 2500) return NextResponse.json({ ok: true });
 
-  const kind = body.kind === "demo" ? "demo" : "kontakt";
+  const kind = body.kind === "demo" ? "demo" : body.kind === "beregner" ? "beregner" : "kontakt";
   const data = {
     name: clean(body.name, 120),
     company: clean(body.company, 160),
@@ -51,24 +52,29 @@ export async function POST(request: Request) {
     team_size: clean(body.team_size, 10),
     preferred_time: clean(body.preferred_time, 20),
     message: clean(body.message, 4000),
+    configuration: clean(body.configuration, 3000),
   };
   const errors: string[] = [];
-  if (data.name.length < 2) errors.push("navn");
+  if (kind !== "beregner" && data.name.length < 2) errors.push("navn");
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.email)) errors.push("e-mail");
-  if (kind === "demo" && data.company.length < 2) errors.push("virksomhed");
-  if (kind === "kontakt" && data.message.length < 5) errors.push("besked");
-  if (body.consent !== "yes") errors.push("samtykke");
+  if (kind !== "kontakt" && data.company.length < 2) errors.push("firmanavn");
+  if (kind === "beregner" && data.phone.replace(/\D/g, "").length < 8) errors.push("telefon");
+  if (kind !== "demo" && data.message.length < 5) errors.push(kind === "beregner" ? "beskrivelse" : "besked");
+  if (kind !== "beregner" && body.consent !== "yes") errors.push("samtykke");
   if (errors.length) return NextResponse.json({ ok: false, error: `Tjek venligst: ${errors.join(", ")}.` }, { status: 422 });
 
   const apiKey = process.env.RESEND_API_KEY;
-  const to = process.env.CONTACT_TO_EMAIL || "hej@nordcall.dk";
+  // Calculator leads go to Magnora Marketing; other forms to the general inbox.
+  const to = kind === "beregner" ? (process.env.LEAD_TO_EMAIL || site.leadEmail) : (process.env.CONTACT_TO_EMAIL || site.email);
   const from = process.env.CONTACT_FROM_EMAIL || "Nordcall <noreply@nordcall.dk>";
   if (!apiKey) {
     console.warn("Contact form: RESEND_API_KEY is not set; offering mailto fallback.");
     return NextResponse.json({ ok: false, fallback: "mailto", error: "Formularen er ikke koblet til e-mail endnu." }, { status: 503 });
   }
 
-  const subject = kind === "demo" ? `Demoanmodning: ${data.company} (${data.name})` : `Henvendelse fra nordcall.dk: ${data.name}`;
+  const subject = kind === "demo" ? `Demoanmodning: ${data.company} (${data.name})`
+    : kind === "beregner" ? `Nyt lead fra prisberegneren: ${data.company}`
+    : `Henvendelse fra nordcall.dk: ${data.name}`;
   const rows = Object.entries(data).filter(([, v]) => v).map(([k, v]) => `<tr><td style="padding:4px 12px 4px 0;color:#5d6a84">${k}</td><td style="padding:4px 0">${escapeHtml(v).replace(/\n/g, "<br>")}</td></tr>`).join("");
   const response = await fetch("https://api.resend.com/emails", {
     method: "POST",

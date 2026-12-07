@@ -11,7 +11,7 @@ export function MinutesCalculator() {
   const [minutes, setMinutes] = useState(1.5);
   const workdays = 21;
   const monthly = Math.round(sellers * calls * minutes * workdays);
-  const plan = monthly <= 1000 ? "Outbound 1.000" : monthly <= 2000 ? "Outbound 2.000" : "Kontakt os for et tilbud";
+  const plan = monthly <= 1000 ? "Freelance Starter" : monthly <= 2000 ? "Freelance Professional" : "Bureau – kontakt os for et tilbud";
 
   const slider = "mt-3 w-full accent-electric-500";
   return (

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { plans } from "@/content/product";
+import { bureauTiers, freelancePlans } from "@/content/pricing";
 import { site } from "@/config/site";
 
 export function pageMetadata({ title, description, path, image, type = "website", keywords }: {
@@ -47,12 +47,10 @@ export const softwareSchema = {
   url: site.url,
   inLanguage: "da",
   description: site.description,
-  offers: plans.map((plan) => ({
-    "@type": "Offer",
-    name: plan.name,
-    price: plan.price,
-    priceCurrency: "DKK",
-  })),
+  offers: [
+    ...freelancePlans.map((plan) => ({ "@type": "Offer", name: plan.name, price: String(plan.price), priceCurrency: "DKK" })),
+    ...bureauTiers.map((tier) => ({ "@type": "Offer", name: `Bureau ${tier.label} (pr. bruger)`, price: String(tier.price), priceCurrency: "DKK" })),
+  ],
 };
 
 export function breadcrumbSchema(items: { name: string; path: string }[]) {

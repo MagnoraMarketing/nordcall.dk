@@ -40,7 +40,8 @@ export function SectionHeading({
   );
 }
 
-export function StatusBadge({ status }: { status: "live" | "soon" }) {
+export function StatusBadge({ status }: { status: "live" | "soon" | "addon" }) {
+  if (status === "addon") return <span className="inline-flex items-center gap-1.5 rounded-full bg-electric-50 px-2.5 py-1 text-[0.7rem] font-bold uppercase tracking-wider text-electric-700 ring-1 ring-electric-200"><span className="h-1.5 w-1.5 rounded-full bg-electric-500" />Tilkøbsmodul · lanceres snart</span>;
   return status === "live"
     ? <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-[0.7rem] font-bold uppercase tracking-wider text-emerald-700 ring-1 ring-emerald-200"><span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />Tilgængelig i dag</span>
     : <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-2.5 py-1 text-[0.7rem] font-bold uppercase tracking-wider text-amber-700 ring-1 ring-amber-200"><span className="h-1.5 w-1.5 rounded-full bg-amber-500" />Kommende mulighed</span>;
