@@ -37,7 +37,7 @@ Telefonnumre koster ${n(phoneNumber.price)} kr. pr. nummer pr. måned, og AI Voi
 
 ## Prøv før du vælger
 
-Alle starter med ${trial.days} dages gratis prøve med fuld adgang til platformen. Taletid og telefonnumre tilkøbes, når du er klar til at ringe.`,
+Alle starter med ${trial.days} dages gratis prøve med fuld adgang til platformen og ${trial.minutes} testminutter. Telefonnumre tilkøbes, når du er klar til at ringe.`,
   },
   {
     slug: "telemarketing-bureau-system",
@@ -120,7 +120,7 @@ Har I allerede en SIP-trunk eller et telefoni-API, kan det kobles på dialeren i
 
 ## Prøv det selv
 
-Med ${trial.days} dages gratis prøve kan du teste hele platformen. Taletid og numre tilkøbes, når du vil ringe rigtige opkald.`,
+Med ${trial.days} dages gratis prøve og ${trial.minutes} testminutter kan du teste hele platformen. Numre tilkøbes, når du vil ringe rigtige opkald.`,
   },
   {
     slug: "hvad-koster-et-ringesystem",
@@ -199,7 +199,7 @@ Giv hvert punkt et ja eller nej, og bed om at se det i praksis. En demo med jere
 
 ## Brug prøveperioden
 
-Med ${trial.days} dages gratis prøve har I fuld adgang til platformen. Opret en kampagne, importér en rigtig liste, og lad en sælger arbejde i den. Taletid og telefonnumre tilkøbes, når I vil ringe rigtige opkald – eller I kobler jeres egen telefoni på.
+Med ${trial.days} dages gratis prøve har I fuld adgang til platformen. Opret en kampagne, importér en rigtig liste, og lad en sælger arbejde i den. Prøven indeholder ${trial.minutes} testminutter. Telefonnumre tilkøbes, når I vil ringe rigtige opkald – eller I kobler jeres egen telefoni på.
 
 ## Se det uden at oprette noget
 

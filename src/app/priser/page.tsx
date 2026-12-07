@@ -19,7 +19,7 @@ export const metadata = pageMetadata({
 });
 
 const priceFaqs = [
-  { q: "Hvordan fungerer prøveperioden?", a: `Alle nye konti får ${trial.days} dages gratis adgang til hele platformen: kampagner, import, power dialer, partner-app og statistik. Taletid og telefonnumre er ikke med i prøven. Har I egen SIP-trunk eller telefoni-API, kan den kobles på dialeren – kontakt os, så hjælper vi med opsætningen. Ellers tilkøber I taletid og telefonnumre. Der er ingen betaling for selve prøven, og når den udløber, vælger I en pakke.` },
+  { q: "Hvordan fungerer prøveperioden?", a: `Alle nye konti får ${trial.days} dages gratis adgang til hele platformen: kampagner, import, power dialer, partner-app og statistik. Prøven indeholder ${trial.minutes} testminutter, så I kan prøve opkald med det samme. Telefonnumre er ikke med i prøven. Har I egen SIP-trunk eller telefoni-API, kan den kobles på dialeren – kontakt os, så hjælper vi med opsætningen. Når prøven udløber, er taletiden inkluderet i jeres pakke, og telefonnumre tilkøbes. Der er ingen betaling for selve prøven, og I vælger selv, om I vil fortsætte med en pakke.` },
   { q: "Hvad koster et telefonnummer?", a: `Et telefonnummer koster ${kr(phoneNumber.price)} pr. nummer pr. måned. Hver kampagne kan have sit eget udgående nummer, og I tilkøber kun de numre, I bruger.` },
   { q: "Kan vi bruge vores egen telefoni?", a: "Ja. Har I egen SIP-trunk eller telefoni-API, kan den kobles på dialeren i stedet for vores telefonnumre og taletid. Kontakt os, så gennemgår vi opsætningen med jer." },
   { q: "Hvordan beregnes bureauprisen?", a: `Bureauer betaler pr. bruger fra ${kr(fromPrice.bureau)} pr. måned. Prisen pr. bruger falder, jo flere brugere I er, og gælder alle brugere på kontoen. Brug prisberegneren, eller kontakt os for et konkret tilbud.` },
@@ -29,9 +29,27 @@ const priceFaqs = [
   { q: "Kan vi få et skriftligt tilbud?", a: "Ja. Kontakt os, så sender vi et tilbud med de aktuelle vilkår." },
 ];
 
+const overview = [
+  { href: "#freelance", type: "1 · Freelance", title: "Til dig, der arbejder alene", who: "Freelancere og selvstændige sælgere", price: `Fra ${kr(fromPrice.freelance)}/md.`,
+    points: ["1 bruger – sælger og admin i ét", `${freelancePlans[0].minutes.toLocaleString("da-DK")}–${freelancePlans[1].minutes.toLocaleString("da-DK")} minutter inkluderet`, "Fast månedlig pris"] },
+  { href: "#bureau", type: "2 · Bureau", title: "Til teams og bureauer", who: "Telemarketing-bureauer og SDR-teams", price: `Fra ${kr(fromPrice.bureau)}/bruger/md.`,
+    points: ["Betal pr. bruger", "Lavere pris, jo flere brugere", "Admin, kampagner og partner-app"] },
+  { href: "#enterprise", type: "3 · Enterprise", title: "Til bureauer med AI Voice", who: "Opgradering til bureaupakken", price: `Fra ${kr(fromPrice.enterprise)}/md.`,
+    points: ["Gælder hele kontoen", "Ubegrænset AI Voice-forbrug", modulesLive.enterprise ? "Kan tilkøbes nu" : "Lanceres snart"] },
+  { href: "#tilvalg", type: "4 · Tilvalg", title: "Byg din egen pakke", who: "Kan lægges på alle pakker", price: `Numre ${kr(phoneNumber.price)}/md.`,
+    points: ["Telefonnumre pr. kampagne", "AI Voice pr. bruger", "Egen SIP-trunk eller telefoni-API"] },
+];
+
+const options: { icon: string; title: string; price: string; points: string[] }[] = [
+  { icon: "PhoneCall", title: "Telefonnumre", price: `${kr(phoneNumber.price)} ${phoneNumber.unit}`, points: ["Eget udgående nummer pr. kampagne", "Køb kun de numre, I bruger", "Taletid er inkluderet i freelancepakkerne", `Prøven har ${trial.minutes} testminutter`] },
+  { icon: "Headphones", title: "AI Voice", price: `${kr(aiVoice.price)} ${aiVoice.unit}`, points: ["Aktiveres for den enkelte bruger", modulesLive.aiVoice ? "Kan tilkøbes på alle pakker" : "Tilkøbsmodul – lanceres snart"] },
+  { icon: "Plug", title: "Egen telefoni", price: "Efter aftale", points: ["Kobl jeres SIP-trunk eller telefoni-API på", "Vi hjælper med opsætningen"] },
+  { icon: "Sparkles", title: "Flere moduler på vej", price: "Pris ved lancering", points: ["Fx fakturering via API", "Se listen længere nede"] },
+];
+
 type Cell = boolean | string;
 const compare: { label: string; starter: Cell; pro: Cell; bureau: Cell; ent: Cell }[] = [
-  { label: "Pris", starter: `Fra ${kr(fromPrice.freelance)}/md.`, pro: "Efter forbrug", bureau: `Fra ${kr(fromPrice.bureau)}/bruger/md.`, ent: `Fra ${kr(fromPrice.enterprise)}/md.` },
+  { label: "Pris", starter: `Fra ${kr(fromPrice.freelance)}/md.`, pro: `${kr(freelancePlans[1].price)}/md.`, bureau: `Fra ${kr(fromPrice.bureau)}/bruger/md.`, ent: `Fra ${kr(fromPrice.enterprise)}/md.` },
   { label: "Brugere", starter: "1", pro: "1", bureau: "Fleksibelt antal", ent: "Hele kontoen" },
   { label: "Anvendelse", starter: "1.000 min. / md.", pro: "2.000 min. / md.", bureau: "Ubegrænset pr. bruger", ent: "Ubegrænset pr. bruger" },
   { label: "Login", starter: "Sælger + admin i ét", pro: "Sælger + admin i ét", bureau: "Admin opretter brugere", ent: "Admin opretter brugere" },
@@ -57,13 +75,34 @@ export default function PricingPage() {
       <JsonLd data={[breadcrumbSchema(crumbs), faqSchema(priceFaqs), softwareSchema]} />
       <PageHero eyebrow="Priser" crumbs={crumbs} actions={false}
         title={<>Priser til <span className="text-gradient">freelancere og bureauer</span></>}
-        text={`Vælg et fast abonnement som freelancer, eller betal pr. bruger som bureau. Alle starter med ${trial.days} dages gratis prøve med fuld adgang til platformen. Taletid og telefonnumre tilkøbes – eller kobl jeres egen SIP-trunk eller telefoni-API på.`}>
+        text={`Vælg et fast abonnement som freelancer, eller betal pr. bruger som bureau. Alle starter med ${trial.days} dages gratis prøve med fuld adgang til platformen og ${trial.minutes} testminutter. Telefonnumre tilkøbes – eller kobl jeres egen SIP-trunk eller telefoni-API på.`}>
         <nav aria-label="Prissektioner" className="mt-8 flex flex-wrap gap-2">
-          {[["#freelance", "1 · Freelance"], ["#bureau", "2 · Bureau"], ["#enterprise", "3 · Enterprise"], ["#beregner", "Beregn pris"]].map(([href, label]) => (
+          {[["#overblik", "Overblik"], ["#freelance", "1 · Freelance"], ["#bureau", "2 · Bureau"], ["#enterprise", "3 · Enterprise"], ["#tilvalg", "4 · Tilvalg"], ["#sammenlign", "Sammenlign"], ["#beregner", "Beregn pris"]].map(([href, label]) => (
             <a key={href} href={href} className="rounded-full bg-white px-4 py-2.5 text-sm font-bold text-navy-900 shadow-card ring-1 ring-ink-100 transition hover:ring-electric-300">{label}</a>
           ))}
         </nav>
       </PageHero>
+
+      {/* OVERBLIK */}
+      <section id="overblik" className="scroll-mt-24 pt-16 sm:pt-20">
+        <div className="container">
+          <SectionHeading eyebrow="Overblik" title="Find den rigtige løsning på 10 sekunder" text="Vælg efter, hvordan I arbejder. Alle løsninger indeholder dialer, leads, kampagner, møder og partner-app." />
+          <div className="mx-auto mt-10 grid max-w-6xl gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {overview.map((o) => (
+              <a key={o.href} href={o.href} className="group flex flex-col rounded-[1.75rem] bg-white p-6 shadow-card ring-1 ring-ink-100 transition hover:-translate-y-0.5 hover:ring-electric-300">
+                <p className="text-xs font-bold uppercase tracking-[0.14em] text-electric-600">{o.type}</p>
+                <h3 className="mt-2 text-xl font-extrabold">{o.title}</h3>
+                <p className="mt-1 text-sm text-ink-500">{o.who}</p>
+                <p className="mt-4 font-display text-2xl font-extrabold text-navy-900">{o.price}</p>
+                <ul className="mt-4 flex-1 space-y-2 text-sm text-ink-700">
+                  {o.points.map((pt) => <li key={pt} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-electric-500" aria-hidden />{pt}</li>)}
+                </ul>
+                <span className="mt-5 text-sm font-bold text-electric-600 group-hover:underline">Se detaljer →</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* 1 · FREELANCE */}
       <section id="freelance" className="scroll-mt-24 py-20 sm:py-24">
@@ -76,10 +115,8 @@ export default function PricingPage() {
                   {plan.highlight && <span className="absolute -top-3 left-8 rounded-full bg-electric-500 px-3 py-1 text-xs font-bold text-white">Mest taletid</span>}
                   <h3 className={`text-xl font-bold ${plan.highlight ? "!text-white" : ""}`}>{plan.name}</h3>
                   <p className={`mt-2 ${plan.highlight ? "text-ink-300" : "text-ink-500"}`}>{plan.text}</p>
-                  {i === 0
-                    ? <p className="mt-6 flex items-end gap-2"><span className={`pb-1.5 text-lg font-bold ${plan.highlight ? "text-ink-300" : "text-ink-500"}`}>Fra</span><span className="font-display text-5xl font-extrabold">{fromPrice.freelance.toLocaleString("da-DK")}</span><span className={plan.highlight ? "text-ink-300" : "text-ink-500"}>kr./md.</span></p>
-                    : <p className="mt-6 flex items-end gap-2"><span className="font-display text-3xl font-extrabold sm:text-4xl">Efter forbrug</span></p>}
-                  <p className={`text-sm ${plan.highlight ? "text-ink-300" : "text-ink-400"}`}>{plan.minutes.toLocaleString("da-DK")} minutter inkluderet pr. måned{i > 0 && <> · <a href="#beregner" className="font-bold text-electric-300 hover:text-white">beregn din pris</a></>}</p>
+                  <p className="mt-6 flex items-end gap-2">{i === 0 && <span className={`pb-1.5 text-lg font-bold ${plan.highlight ? "text-ink-300" : "text-ink-500"}`}>Fra</span>}<span className="font-display text-5xl font-extrabold">{plan.price.toLocaleString("da-DK")}</span><span className={plan.highlight ? "text-ink-300" : "text-ink-500"}>kr./md.</span></p>
+                  <p className={`text-sm ${plan.highlight ? "text-ink-300" : "text-ink-400"}`}>{plan.minutes.toLocaleString("da-DK")} minutter inkluderet pr. måned</p>
                   <ul className="mt-7 flex-1 space-y-3">
                     {plan.features.map((f) => <li key={f} className="flex gap-3"><Check className={`mt-0.5 h-5 w-5 shrink-0 ${plan.highlight ? "text-electric-300" : "text-electric-500"}`} aria-hidden />{f}</li>)}
                   </ul>
@@ -130,7 +167,7 @@ export default function PricingPage() {
       {/* 3 · ENTERPRISE + ADD-ONS */}
       <section id="enterprise" className="scroll-mt-24 py-20 sm:py-24">
         <div className="container">
-          <SectionHeading eyebrow="3 · Enterprise og tilvalg" title="Opgradér med AI Voice og Enterprise" text="Tilvalg vises separat og lægges oven i abonnementet, så I altid kan se den samlede pris." />
+          <SectionHeading eyebrow="3 · Enterprise og AI Voice" title="Opgradér med AI Voice og Enterprise" text="Til bureauer, der vil bruge AI Voice i stor skala. Prisen lægges oven i abonnementet, så I altid kan se den samlede pris." />
           <div className="mx-auto mt-12 grid max-w-5xl gap-6 md:grid-cols-2">
             <Reveal className="h-full">
               <article className="card flex h-full flex-col p-8">
@@ -164,20 +201,36 @@ export default function PricingPage() {
             </Reveal>
           </div>
 
-          <Reveal>
-            <article className="card mx-auto mt-6 grid max-w-5xl gap-6 p-8 md:grid-cols-[auto_1fr_auto] md:items-center">
-              <span className="grid h-12 w-12 place-items-center rounded-2xl bg-electric-50 text-electric-600 ring-1 ring-electric-100"><Icon name="PhoneCall" className="h-[22px] w-[22px]" /></span>
-              <div>
-                <p className="text-xs font-bold uppercase tracking-[0.14em] text-ink-400">Telefoni · alle pakker</p>
-                <h3 className="mt-1 text-2xl font-extrabold">Telefonnumre og taletid</h3>
-                <p className="mt-2 max-w-xl text-ink-500">Hver kampagne kan ringe fra sit eget nummer. Taletid og numre er ikke med i prøveperioden – eller kobl jeres egen SIP-trunk eller telefoni-API på dialeren.</p>
-              </div>
-              <p className="flex items-end gap-2 md:justify-end"><span className="font-display text-4xl font-extrabold">{phoneNumber.price}</span><span className="text-ink-500">kr. {phoneNumber.unit}</span></p>
-            </article>
-          </Reveal>
+        </div>
+      </section>
 
-          {/* comparison */}
-          <div className="mx-auto mt-16 max-w-5xl overflow-x-auto rounded-3xl bg-white shadow-card ring-1 ring-ink-100">
+      {/* 4 · TILVALG */}
+      <section id="tilvalg" className="scroll-mt-24 bg-ink-50 py-20 sm:py-24">
+        <div className="container">
+          <SectionHeading eyebrow="4 · Tilvalg og muligheder" title="Byg pakken, så den passer til jer" text="Vælg kun det, I bruger. Alle tilvalg kan lægges på alle pakker." />
+          <div className="mx-auto mt-12 grid max-w-5xl gap-4 sm:grid-cols-2">
+            {options.map((o) => (
+              <div key={o.title} className="card flex gap-4 p-6">
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-electric-50 text-electric-600 ring-1 ring-electric-100"><Icon name={o.icon} className="h-5 w-5" /></span>
+                <div>
+                  <h3 className="text-lg font-bold">{o.title}</h3>
+                  <p className="mt-0.5 text-sm font-bold text-electric-600">{o.price}</p>
+                  <ul className="mt-3 space-y-1.5 text-sm text-ink-600">
+                    {o.points.map((pt) => <li key={pt} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-electric-500" aria-hidden />{pt}</li>)}
+                  </ul>
+                </div>
+              </div>
+            ))}
+          </div>
+
+        </div>
+      </section>
+
+      {/* SAMMENLIGN */}
+      <section id="sammenlign" className="scroll-mt-24 py-20 sm:py-24">
+        <div className="container">
+          <SectionHeading eyebrow="Sammenlign" title="Alle pakker side om side" />
+          <div className="mx-auto mt-12 max-w-5xl overflow-x-auto rounded-3xl bg-white shadow-card ring-1 ring-ink-100">
             <table className="w-full min-w-[720px] text-sm">
               <caption className="sr-only">Sammenligning af pakker</caption>
               <thead>
