@@ -3,6 +3,7 @@ import { CtaBand, Faq, FeatureSpotlight, JsonLd, PageHero } from "@/components/s
 import { AddonModules, LinkedInModuleBand, PartnerAppSection } from "@/components/solutions";
 import { Icon } from "@/components/icon";
 import { PriceCalculator } from "@/components/price-calculator";
+import { FeatureClip, PresentationVideo } from "@/components/presentation-video";
 import { Reveal } from "@/components/reveal";
 import { ButtonLink, SectionHeading } from "@/components/ui";
 import { breadcrumbSchema, faqSchema, pageMetadata } from "@/lib/seo";
@@ -40,6 +41,9 @@ export default function BureauPage() {
         title={<>Styr alle kampagner og sælgere <span className="text-gradient">ét sted</span></>}
         text="Til bureauer og callcentre, der ringer for flere kunder. Log ind som admin, opret brugere og kampagner, tildel leads, se resultater pr. kampagne – og lad kunderne give status og feedback i partner-appen." />
 
+      <PresentationVideo video="bureau" primary="demo" title="Se hele bureauløsningen på 1½ minut"
+        text="Brugere, kampagner, sælgere, partner-app, godkendelse og spil i teamet – vist i det rigtige system med fiktive demodata." />
+
       <section className="py-20 sm:py-24">
         <div className="container grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
           {pillars.map((p, i) => (
@@ -60,9 +64,11 @@ export default function BureauPage() {
           <FeatureSpotlight reverse eyebrow="Kampagnehåndtering" title="En kampagne pr. kunde – med sit eget setup" text="Hver kampagne samler leadlister, udgående nummer, bookinglink og opfølgningsmail. Tildel sælgerne, og de kan ringe med det samme." bullets={["Eget udgående nummer pr. kampagne", "Bookinglink og kalenderfeed pr. kampagne", "Tildel kampagner til de rigtige sælgere"]} shot="campaigns" />
           <FeatureSpotlight eyebrow="Lead management" title="Overblik over tusindvis af leads" text="Importér lister fra kunderne, læg dem i kampagner og følg status på hver virksomhed. Filtrér på sælger, by, branche og størrelse." bullets={["Import fra CSV og Excel med kolonnematch", "11 faste leadstatusser", "Tildel leads til en bestemt sælger"]} shot="leads" link={{ href: routes.leadManagement, label: "Mere om lead management" }} />
           <FeatureSpotlight reverse eyebrow="Team og resultater" title="Se hvem der leverer – og belønn det" text="Følg opkald, samtaler og møder pr. sælger og kampagne. Sæt budgetter og provision, og godkend møder og salg, før de tæller." bullets={["Teamoverblik pr. kampagne", "Budget og provision pr. sælger", "Godkendelse af møder, salg og mersalg"]} shot="earnings" />
+          <FeatureSpotlight reverse eyebrow="Spil og konkurrence" title="Konkurrence i teamet – med spil" text="To spil gør resultaterne synlige og pauserne sjovere. Sælgerne dyster med kollegaerne i deres eget team." bullets={["Magnora Empire: tjen virtuelle kroner på møder og godkendte salg, og byg din virksomhed", "WhoIsTheBest: Snake med teamets rangliste – i dag, 7 dage og altid", "Magnora Market: handl virtuelle bygninger med kollegaerne, når markedet er låst op"]} shot="games" />
           <FeatureSpotlight eyebrow="Samarbejdspartnere" title="Kunderne som partnere – med eget login" text="Opret kunden som samarbejdspartner, tilknyt kampagnerne, og send et login til partner-appen." bullets={["Partnere tilknyttes kampagner", "Kunden ser kun sine egne møder", "Feedback lander hos sælgeren"]} shot="partners" />
         </div>
       </section>
+      <FeatureClip video="spil" eyebrow="Spil og konkurrence" title="Se spillene i aktion" text="Magnora Empire og WhoIsTheBest: sælgerne tjener virtuelle kroner på møder og godkendte salg og dyster om førstepladsen på teamets rangliste – med kollegaerne i deres eget team." />
 
       <PartnerAppSection />
       <LinkedInModuleBand />

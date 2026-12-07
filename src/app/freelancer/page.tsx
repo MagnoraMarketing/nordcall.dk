@@ -5,6 +5,7 @@ import { Icon } from "@/components/icon";
 import { PriceCalculator } from "@/components/price-calculator";
 import { Reveal } from "@/components/reveal";
 import { ButtonLink, SectionHeading, StatusBadge } from "@/components/ui";
+import { PresentationVideo } from "@/components/presentation-video";
 import { breadcrumbSchema, faqSchema, pageMetadata } from "@/lib/seo";
 
 const crumbs = [{ name: "Forside", path: "/" }, { name: "Solo / freelancer", path: routes.freelancer }];
@@ -43,6 +44,9 @@ export default function FreelancerPage() {
           <ButtonLink href={routes.bookDemo} size="lg" variant="secondary" arrow>Book en demo</ButtonLink>
         </div>
       </PageHero>
+
+      <PresentationVideo video="freelance" primary="trial" title="Se hvordan du kommer i gang på 1½ minut"
+        text="Fra ny konto til første møde: sæt din kunde op, ring fra browseren, og lad kunden følge med i partner-appen – vist i det rigtige system med fiktive demodata." />
 
       <section className="py-20 sm:py-24">
         <div className="container">

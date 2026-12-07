@@ -1,6 +1,7 @@
 import { appLinks, routes } from "@/config/site";
 import { CtaBand, Faq, FeatureSpotlight, JsonLd, PageHero } from "@/components/sections";
 import { ButtonLink } from "@/components/ui";
+import { FeatureClip } from "@/components/presentation-video";
 import { breadcrumbSchema, faqSchema, pageMetadata } from "@/lib/seo";
 
 const crumbs = [{ name: "Forside", path: "/" }, { name: "Partner-app", path: routes.partnerApp }];
@@ -31,6 +32,7 @@ export default function PartnerAppPage() {
           <ButtonLink href={appLinks.partnerPortal} size="lg" variant="secondary" external>Log ind som partner</ButtonLink>
         </div>
       </PageHero>
+      <FeatureClip video="partner" tinted title="Se partner-appen på et halvt minut" text="Kunden ser sine møder og giver status efter hvert møde – og bureauet kan se, hvilke møder der mangler feedback. Vist med fiktive demodata." />
       <section className="py-20 sm:py-28">
         <div className="container space-y-24 sm:space-y-32">
           <FeatureSpotlight eyebrow="For partneren" title="Alle møder i en kalender" text="Partneren ser de møder, der er booket til dem, med tidspunkt, virksomhed og mødetype – og kan filtrere og abonnere på et kalenderfeed." bullets={["Kalender og liste over møder", "Kalenderfeed til egen kalender", "Kun egne møder er synlige"]} shot="partnerPortal" />

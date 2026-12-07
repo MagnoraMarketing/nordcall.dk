@@ -1,6 +1,7 @@
 import { routes } from "@/config/site";
 import { ProductLanding } from "@/components/product-landing";
 import { pageMetadata } from "@/lib/seo";
+import { FeatureClip } from "@/components/presentation-video";
 
 export const metadata = pageMetadata({
   title: "Lead management – kampagner, leadlister og status",
@@ -36,6 +37,8 @@ export default function LeadManagementPage() {
         { href: "/blog/lead-management-guide", title: "Guide til lead management", text: "Sådan holder du styr på B2B-leads." },
         { href: routes.features, title: "Alle funktioner", text: "Det komplette overblik over Magnora Outbound." },
       ]}
-    />
+    >
+      <FeatureClip video="kampagner" title="En kampagne pr. kunde" text="Se, hvordan hver kunde får sin egen kampagne med leadliste og udgående nummer – og hvordan sælgerne kun ser de leads, de er tildelt. Vist med fiktive demodata." />
+    </ProductLanding>
   );
 }
