@@ -1,6 +1,7 @@
 import { routes } from "@/config/site";
 import { ProductLanding } from "@/components/product-landing";
 import { pageMetadata } from "@/lib/seo";
+import { FeatureClip } from "@/components/presentation-video";
 
 export const metadata = pageMetadata({
   title: "Power dialer – ring flere samtaler fra browseren",
@@ -36,6 +37,8 @@ export default function PowerDialerPage() {
         { href: "/blog/hvad-er-en-power-dialer", title: "Hvad er en power dialer?", text: "Guide til power dialere og hvornår de giver mening." },
         { href: routes.demo, title: "Produktdemo", text: "Prøv dialeren i den interaktive demo." },
       ]}
-    />
+    >
+      <FeatureClip video="dialer" title="Se dialeren i brug" text="På et halvt minut: sælgeren ringer fra browseren, næste lead står klar, og noter, resultater og callbacks gemmes, mens der arbejdes. Vist i det rigtige system med fiktive demodata." />
+    </ProductLanding>
   );
 }
