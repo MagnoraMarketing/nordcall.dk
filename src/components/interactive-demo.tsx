@@ -105,7 +105,7 @@ export function InteractiveDemo() {
     <div className="overflow-hidden rounded-[1.5rem] bg-white shadow-frame ring-1 ring-navy-900/10">
       <div className="flex h-10 items-center gap-3 border-b border-ink-100 bg-gradient-to-b from-white to-ink-50 px-4">
         <span className="flex gap-1.5" aria-hidden><i className="h-3 w-3 rounded-full bg-[#FF5F57]" /><i className="h-3 w-3 rounded-full bg-[#FEBC2E]" /><i className="h-3 w-3 rounded-full bg-[#28C840]" /></span>
-        <span className="mx-auto rounded-md bg-white px-3 py-0.5 text-[0.7rem] font-medium text-ink-400 ring-1 ring-ink-100">demo.magnora-outbound.dk · fiktive data</span>
+        <span className="mx-auto rounded-md bg-white px-3 py-0.5 text-[0.7rem] font-medium text-ink-400 ring-1 ring-ink-100">demo.magnoramarketing.dk · fiktive data</span>
         <button type="button" onClick={reset} className="inline-flex items-center gap-1 text-[0.7rem] font-semibold text-ink-500 hover:text-electric-600"><RotateCcw className="h-3 w-3" aria-hidden /> Nulstil</button>
       </div>
       <div className="grid min-h-[600px] md:grid-cols-[220px_1fr]">

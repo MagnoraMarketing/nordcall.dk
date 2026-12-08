@@ -103,7 +103,7 @@ export function PriceCalculator({ initialKind = "solo" }: { initialKind?: Kind }
       setState("error");
       setError(body?.error ?? "Forespørgslen kunne ikke sendes lige nu.");
       if (body?.fallback === "mailto") {
-        const subject = encodeURIComponent(`Prisforespørgsel fra magnora-outbound.dk – ${company}`);
+        const subject = encodeURIComponent(`Prisforespørgsel fra outbound.magnoramarketing.dk – ${company}`);
         const text = encodeURIComponent(`Firmanavn: ${company}\nTelefon: ${phone}\nE-mail: ${email}\n\nBeskrivelse:\n${description}\n\n${configuration}`);
         setMailto(`mailto:${site.leadEmail}?subject=${subject}&body=${text}`);
       }

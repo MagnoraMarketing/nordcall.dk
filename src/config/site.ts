@@ -1,11 +1,11 @@
-// Central configuration for every link on magnora-outbound.dk.
+// Central configuration for every link on outbound.magnoramarketing.dk.
 // External links to the existing Magnora Outbound system are defined ONLY here.
 
-const appUrl = (process.env.NEXT_PUBLIC_APP_URL || "https://outbound-dialer12.vercel.app").replace(/\/+$/, "");
+const appUrl = (process.env.NEXT_PUBLIC_APP_URL || "https://app.magnoramarketing.dk").replace(/\/+$/, "");
 
 export const site = {
   name: "Magnora Outbound",
-  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://magnora-outbound.dk").replace(/\/+$/, ""),
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://outbound.magnoramarketing.dk").replace(/\/+$/, ""),
   locale: "da_DK",
   description:
     "Magnora Outbound er en dansk outbound-platform til telemarketing-bureauer og freelancere: power dialer, lead management, kampagnestyring, mødebooking, partner-app med mødefeedback og registrering af salg.",
@@ -29,7 +29,7 @@ export const appLinks = {
   partnerPortal: `${appUrl}/kunde`,
 } as const;
 
-/** Internal routes on magnora-outbound.dk. */
+/** Internal routes on outbound.magnoramarketing.dk. */
 export const routes = {
   home: "/",
   features: "/funktioner",

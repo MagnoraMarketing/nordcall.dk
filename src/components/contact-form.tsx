@@ -38,7 +38,7 @@ export function ContactForm({ kind, defaultTopic }: { kind: Kind; defaultTopic?:
       setState("error");
       setMessage(body?.error ?? "Beskeden kunne ikke sendes lige nu.");
       if (body?.fallback === "mailto") {
-        const subject = encodeURIComponent(kind === "demo" ? `Demo af Magnora Outbound – ${data.company || data.name}` : `Henvendelse fra magnora-outbound.dk – ${data.name}`);
+        const subject = encodeURIComponent(kind === "demo" ? `Demo af Magnora Outbound – ${data.company || data.name}` : `Henvendelse fra outbound.magnoramarketing.dk – ${data.name}`);
         const text = encodeURIComponent(`Navn: ${data.name}\nVirksomhed: ${data.company ?? ""}\nE-mail: ${data.email}\nTelefon: ${data.phone ?? ""}\nEmne: ${data.topic ?? kind}\nTeamstørrelse: ${data.team_size ?? ""}\n\n${data.message ?? ""}`);
         setMailto(`mailto:${site.email}?subject=${subject}&body=${text}`);
       }

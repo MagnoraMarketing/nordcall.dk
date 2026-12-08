@@ -1,4 +1,4 @@
-// Single source of truth for every price on magnora-outbound.dk.
+// Single source of truth for every price on outbound.magnoramarketing.dk.
 // Change prices here only – the pricing page, the calculator and the structured data all read from this file.
 
 /** Free trial: full access to the platform for 7 days, including 10 test minutes (matches the backend trial plan). Phone numbers are not included. */
