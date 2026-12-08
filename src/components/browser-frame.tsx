@@ -3,7 +3,7 @@ import { Lock } from "lucide-react";
 
 /** Premium browser mockup around a real product screenshot. */
 export function BrowserFrame({
-  src, alt, url = "app.magnora-outbound.dk", priority = false, className = "", sizes = "(min-width: 1280px) 1100px, 100vw", tilt = false,
+  src, alt, url = "app.magnoramarketing.dk", priority = false, className = "", sizes = "(min-width: 1280px) 1100px, 100vw", tilt = false,
 }: { src: string; alt: string; url?: string; priority?: boolean; className?: string; sizes?: string; tilt?: boolean }) {
   return (
     <figure
