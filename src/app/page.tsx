@@ -8,6 +8,7 @@ import { posts, getCategory } from "@/content/blog";
 import { ButtonLink, Pill, SectionHeading } from "@/components/ui";
 import { HeroVisual } from "@/components/hero-visual";
 import { ProductTour } from "@/components/product-tour";
+import { PresentationVideo } from "@/components/presentation-video";
 import { SecurityBand } from "@/components/security";
 import { CtaBand, Faq, FeatureCard, FeatureSpotlight, GettingStarted, JsonLd, MobileAppSection } from "@/components/sections";
 import { Reveal } from "@/components/reveal";
@@ -118,6 +119,10 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* STORY VIDEO */}
+      <PresentationVideo video="historie" primary="trial" eyebrow="Se videoen" title="Bygget af mødebookere – til mødebookere"
+        text="Se på 2 minutter, hvordan du importerer leads, ringer fra browseren, booker møder direkte i kundens kalender og følger resultaterne – som solo-sælger eller bureau. Vist med fiktive demodata." />
 
       {/* HOW IT WORKS */}
       <section className="py-24 sm:py-32">

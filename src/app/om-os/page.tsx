@@ -4,6 +4,7 @@ import { CtaBand, FeatureSpotlight, JsonLd, PageHero } from "@/components/sectio
 import { Icon } from "@/components/icon";
 import { Reveal } from "@/components/reveal";
 import { ButtonLink, SectionHeading } from "@/components/ui";
+import { PresentationVideo } from "@/components/presentation-video";
 import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
 
 const crumbs = [{ name: "Forside", path: "/" }, { name: "Om os", path: routes.about }];
@@ -75,6 +76,9 @@ export default function AboutPage() {
             shot="dashboard" />
         </div>
       </section>
+
+      <PresentationVideo video="historie" primary="trial" eyebrow="Se historien" title="Historien bag Magnora Outbound på 2 minutter"
+        text="Over 20 års erfaring med mødebooking blev til et ringesystem med lav fast pris, nem lead-import, møder direkte i kundens kalender og et klart overblik for både solo-sælgere og bureauer. Vist i det rigtige system med fiktive demodata." />
 
       <section className="bg-ink-50 py-20 sm:py-24">
         <div className="container">

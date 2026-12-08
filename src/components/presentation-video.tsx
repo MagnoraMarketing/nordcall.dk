@@ -9,6 +9,11 @@ import { VideoPlayer } from "@/components/video-player";
  * (da, en, de, es, pt) as public/videos/<file>-<lang>.{mp4,jpg,vtt}; the player picks the visitor's language.
  */
 export const videos = {
+  historie: {
+    name: "Magnora Outbound – historien bag systemet",
+    description: "Se på 2 minutter, hvorfor Magnora Marketing byggede Magnora Outbound: lav fast pris, nem lead-import, møder booket direkte i kundens kalender og et klart overblik for både solo-sælgere og bureauer.",
+    file: "magnora-outbound-historie", duration: "PT1M57S",
+  },
   freelance: {
     name: "Magnora Outbound til freelancere",
     description: "Se på 1½ minut, hvordan du som freelancer opretter en konto, sætter din kunde op, ringer fra browseren og lader kunden følge med i partner-appen.",
