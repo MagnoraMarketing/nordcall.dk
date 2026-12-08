@@ -5,7 +5,7 @@ import { detectLanguage, languages, type Lang } from "@/components/i18n";
 
 /**
  * Plays the product video in the visitor's language. Every video exists in all site languages
- * (speak, on-screen text and captions) as /videos/<file>-<lang>.{mp4,jpg,vtt}. Danish is rendered
+ * (on-screen text, music and captions; no voiceover) as /videos/<file>-<lang>.{mp4,jpg,vtt}. Danish is rendered
  * by the server; other languages switch after the language is detected in the browser.
  */
 export function VideoPlayer({ file, label, className = "" }: { file: string; label: string; className?: string }) {
