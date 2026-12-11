@@ -1,0 +1,303 @@
+{
+  "da": [
+    {
+      "start": 0,
+      "title": "Hele systemet i 10 trin"
+    },
+    {
+      "start": 6,
+      "title": "Systemtjek",
+      "headline": "Klar til at ringe på ét blik"
+    },
+    {
+      "start": 16,
+      "title": "Importér leads",
+      "headline": "Fra Excel til kampagne på minutter"
+    },
+    {
+      "start": 26,
+      "title": "Overblik",
+      "headline": "Sælgerens dag samlet ét sted"
+    },
+    {
+      "start": 36,
+      "title": "Power dialer",
+      "headline": "Næste lead står altid klar"
+    },
+    {
+      "start": 46,
+      "title": "Opkald i browseren",
+      "headline": "Ring med headset – intet at installere"
+    },
+    {
+      "start": 56,
+      "title": "Callbacks",
+      "headline": "Ingen glemte aftaler"
+    },
+    {
+      "start": 66,
+      "title": "Møder og feedback",
+      "headline": "Partneren vurderer hvert møde"
+    },
+    {
+      "start": 76,
+      "title": "Teamets resultater",
+      "headline": "Tal pr. kampagne for hele teamet"
+    },
+    {
+      "start": 86,
+      "title": "Budget og provision",
+      "headline": "Mål og indtjening opdateres live"
+    },
+    {
+      "start": 96,
+      "title": "Partner-app",
+      "headline": "Kunderne følger med i deres møder"
+    },
+    {
+      "start": 106,
+      "title": "Prøv gratis i 7 dage"
+    }
+  ],
+  "en": [
+    {
+      "start": 0,
+      "title": "The whole system in 10 steps"
+    },
+    {
+      "start": 6,
+      "title": "System check",
+      "headline": "Ready to call at a glance"
+    },
+    {
+      "start": 16,
+      "title": "Import leads",
+      "headline": "From Excel to campaign in minutes"
+    },
+    {
+      "start": 26,
+      "title": "Overview",
+      "headline": "The seller's day in one place"
+    },
+    {
+      "start": 36,
+      "title": "Power dialer",
+      "headline": "The next lead is always ready"
+    },
+    {
+      "start": 46,
+      "title": "Browser calling",
+      "headline": "Call with a headset – nothing to install"
+    },
+    {
+      "start": 56,
+      "title": "Callbacks",
+      "headline": "No forgotten appointments"
+    },
+    {
+      "start": 66,
+      "title": "Meetings and feedback",
+      "headline": "The partner rates every meeting"
+    },
+    {
+      "start": 76,
+      "title": "Team results",
+      "headline": "Numbers per campaign for the whole team"
+    },
+    {
+      "start": 86,
+      "title": "Budget and commission",
+      "headline": "Targets and earnings update live"
+    },
+    {
+      "start": 96,
+      "title": "Partner app",
+      "headline": "Customers follow their meetings"
+    },
+    {
+      "start": 106,
+      "title": "Try free for 7 days"
+    }
+  ],
+  "de": [
+    {
+      "start": 0,
+      "title": "Das ganze System in 10 Schritten"
+    },
+    {
+      "start": 6,
+      "title": "Systemcheck",
+      "headline": "Auf einen Blick bereit zum Anrufen"
+    },
+    {
+      "start": 16,
+      "title": "Leads importieren",
+      "headline": "Von Excel zur Kampagne in Minuten"
+    },
+    {
+      "start": 26,
+      "title": "Übersicht",
+      "headline": "Der Tag des Verkäufers an einem Ort"
+    },
+    {
+      "start": 36,
+      "title": "Power Dialer",
+      "headline": "Der nächste Lead ist immer bereit"
+    },
+    {
+      "start": 46,
+      "title": "Anrufe im Browser",
+      "headline": "Mit Headset telefonieren – nichts zu installieren"
+    },
+    {
+      "start": 56,
+      "title": "Rückrufe",
+      "headline": "Keine vergessenen Termine"
+    },
+    {
+      "start": 66,
+      "title": "Termine und Feedback",
+      "headline": "Der Partner bewertet jeden Termin"
+    },
+    {
+      "start": 76,
+      "title": "Ergebnisse des Teams",
+      "headline": "Zahlen pro Kampagne für das ganze Team"
+    },
+    {
+      "start": 86,
+      "title": "Budget und Provision",
+      "headline": "Ziele und Verdienst live aktualisiert"
+    },
+    {
+      "start": 96,
+      "title": "Partner-App",
+      "headline": "Kunden verfolgen ihre Termine"
+    },
+    {
+      "start": 106,
+      "title": "7 Tage kostenlos testen"
+    }
+  ],
+  "es": [
+    {
+      "start": 0,
+      "title": "Todo el sistema en 10 pasos"
+    },
+    {
+      "start": 6,
+      "title": "Comprobación del sistema",
+      "headline": "Listo para llamar de un vistazo"
+    },
+    {
+      "start": 16,
+      "title": "Importar leads",
+      "headline": "De Excel a campaña en minutos"
+    },
+    {
+      "start": 26,
+      "title": "Visión general",
+      "headline": "El día del vendedor en un solo lugar"
+    },
+    {
+      "start": 36,
+      "title": "Power dialer",
+      "headline": "El siguiente lead siempre está listo"
+    },
+    {
+      "start": 46,
+      "title": "Llamadas en el navegador",
+      "headline": "Llama con auriculares, sin instalar nada"
+    },
+    {
+      "start": 56,
+      "title": "Rellamadas",
+      "headline": "Ninguna cita olvidada"
+    },
+    {
+      "start": 66,
+      "title": "Reuniones y feedback",
+      "headline": "El socio valora cada reunión"
+    },
+    {
+      "start": 76,
+      "title": "Resultados del equipo",
+      "headline": "Cifras por campaña para todo el equipo"
+    },
+    {
+      "start": 86,
+      "title": "Presupuesto y comisión",
+      "headline": "Objetivos y ganancias en tiempo real"
+    },
+    {
+      "start": 96,
+      "title": "App de partners",
+      "headline": "Los clientes siguen sus reuniones"
+    },
+    {
+      "start": 106,
+      "title": "Prueba gratis 7 días"
+    }
+  ],
+  "pt": [
+    {
+      "start": 0,
+      "title": "Todo o sistema em 10 passos"
+    },
+    {
+      "start": 6,
+      "title": "Verificação do sistema",
+      "headline": "Pronto para ligar num relance"
+    },
+    {
+      "start": 16,
+      "title": "Importar leads",
+      "headline": "Do Excel à campanha em minutos"
+    },
+    {
+      "start": 26,
+      "title": "Visão geral",
+      "headline": "O dia do vendedor num só lugar"
+    },
+    {
+      "start": 36,
+      "title": "Power dialer",
+      "headline": "O próximo lead está sempre pronto"
+    },
+    {
+      "start": 46,
+      "title": "Ligações no navegador",
+      "headline": "Ligue com headset, sem instalar nada"
+    },
+    {
+      "start": 56,
+      "title": "Retornos",
+      "headline": "Nenhum compromisso esquecido"
+    },
+    {
+      "start": 66,
+      "title": "Reuniões e feedback",
+      "headline": "O parceiro avalia cada reunião"
+    },
+    {
+      "start": 76,
+      "title": "Resultados da equipe",
+      "headline": "Números por campanha para toda a equipa"
+    },
+    {
+      "start": 86,
+      "title": "Orçamento e comissão",
+      "headline": "Metas e ganhos atualizados ao vivo"
+    },
+    {
+      "start": 96,
+      "title": "App de parceiros",
+      "headline": "Os clientes acompanham as suas reuniões"
+    },
+    {
+      "start": 106,
+      "title": "Experimente grátis por 7 dias"
+    }
+  ],
+  "duration": 114
+}

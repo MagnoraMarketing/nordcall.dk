@@ -29,3 +29,6 @@ npm-debug.log*
 *.tsbuildinfo
 next-env.d.ts
 i18n/
+
+# Temporary pages written by scripts/video-guide while rendering
+scripts/video-guide/.*.html

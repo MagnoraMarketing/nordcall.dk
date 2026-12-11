@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: "Manrope"; src: url("__ROOT__/node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2") format("woff2"); font-weight: 200 800; }
+  @font-face { font-family: "Manrope"; src: url("__ROOT__/node_modules/@fontsource-variable/manrope/files/manrope-latin-ext-wght-normal.woff2") format("woff2"); font-weight: 200 800; unicode-range: U+0100-024F; }
+  @font-face { font-family: "DM Sans"; src: url("__ROOT__/node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2") format("woff2"); font-weight: 100 1000; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #0B1328; font-family: "DM Sans", sans-serif; color: #fff; }
+  .bg { position: absolute; inset: 0; background: radial-gradient(ellipse 55% 60% at 50% 32%, rgba(64, 88, 221, .38), rgba(11, 19, 40, 0) 70%), #0B1328; }
+  .rings { position: absolute; left: 50%; top: 42%; width: 1300px; height: 1300px; transform: translate(-50%, -50%); border-radius: 50%; border: 1px solid rgba(143, 156, 255, .07); }
+  .rings::after { content: ""; position: absolute; inset: 22%; border-radius: 50%; border: 1px solid rgba(143, 156, 255, .09); }
+  .scene { position: absolute; inset: 0; opacity: 0; }
+  .center { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; height: 100%; padding-bottom: 90px; }
+  .eyebrow { font-family: "Manrope"; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: #8F9CFF; font-size: 26px; }
+  .logo { display: flex; align-items: center; gap: 30px; margin-top: 44px; }
+  .logo svg { width: 116px; height: 116px; filter: drop-shadow(0 12px 40px rgba(64, 88, 221, .55)); }
+  .word { font-family: "Manrope"; font-weight: 800; font-size: 104px; letter-spacing: -.035em; line-height: 1; }
+  .word b { font-weight: 800; color: #8F9CFF; }
+  .title { font-family: "Manrope"; font-weight: 800; font-size: 76px; letter-spacing: -.03em; margin-top: 34px; }
+  .chips { display: flex; gap: 24px; margin-top: 46px; }
+  .chip { font-size: 36px; padding: 16px 32px; border-radius: 999px; background: rgba(36, 51, 87, .55); border: 1px solid rgba(143, 156, 255, .22); }
+  .chip i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #8F9CFF; margin-right: 14px; vertical-align: middle; }
+  .chip:last-child i { background: #4ADE80; }
+  .frame { position: absolute; left: 270px; top: 46px; width: 1380px; border-radius: 22px; overflow: hidden; background: #fff; box-shadow: 0 40px 120px rgba(0, 0, 0, .55), 0 0 0 1px rgba(143, 156, 255, .25); }
+  .bar { height: 48px; display: flex; align-items: center; gap: 16px; padding: 0 22px; background: linear-gradient(#fff, #F4F6FB); border-bottom: 1px solid #E6E9F2; }
+  .dots { display: flex; gap: 9px; } .dots i { width: 14px; height: 14px; border-radius: 50%; display: block; }
+  .url { margin: 0 auto; width: 420px; height: 30px; border-radius: 8px; background: #fff; border: 1px solid #E6E9F2; color: #8A93A8; font-size: 16px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .count { width: 120px; text-align: right; color: #4058DD; font-family: "Manrope"; font-weight: 800; font-size: 18px; }
+  .shot { position: relative; height: 800px; overflow: hidden; background: #F4F6FB; }
+  .shot img { position: absolute; inset: 0; width: 100%; height: auto; transform-origin: 50% 0; }
+  .progress { position: absolute; left: 0; bottom: 0; height: 5px; background: #4058DD; }
+  .tag { position: absolute; left: 170px; top: 640px; padding: 26px 34px 30px; border-radius: 20px; background: rgba(18, 29, 56, .96); box-shadow: 0 30px 80px rgba(0, 0, 0, .5), 0 0 0 1px rgba(143, 156, 255, .25); max-width: 900px; }
+  .tag .top { display: flex; align-items: center; gap: 16px; font-family: "Manrope"; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: #C9D0FA; font-size: 22px; }
+  .tag .num { background: #4058DD; color: #fff; border-radius: 9px; padding: 5px 12px; letter-spacing: .04em; font-size: 22px; }
+  .tag .head { font-family: "Manrope"; font-weight: 800; font-size: 50px; letter-spacing: -.025em; margin-top: 14px; line-height: 1.1; }
+  .cta { margin-top: 50px; display: flex; gap: 36px; align-items: center; }
+  .btn { font-family: "Manrope"; font-weight: 800; font-size: 40px; padding: 24px 44px; border-radius: 18px; background: linear-gradient(135deg, #596CE7, #3249CE); box-shadow: 0 20px 60px rgba(64, 88, 221, .5); }
+  .link { font-family: "Manrope"; font-weight: 700; font-size: 42px; color: #8F9CFF; }
+  .prices { font-size: 36px; color: #C9D0FA; margin-top: 22px; }
+  .caption { position: absolute; left: 0; right: 0; margin: 0 auto; width: fit-content; bottom: 34px; max-width: 1500px; text-align: center; font-size: 40px; font-weight: 500; line-height: 1.32; padding: 12px 30px; border-radius: 14px; background: rgba(8, 13, 28, .78); opacity: 0; white-space: pre-line; }
+</style>
+</head>
+<body>
+  <div class="bg"></div><div class="rings"></div>
+  <div id="root"></div>
+  <div class="caption" id="caption"></div>
+  <script>
+    const LOGO = '<svg viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#596CE7"/><stop offset="1" stop-color="#3249CE"/></linearGradient></defs><rect width="64" height="64" rx="18" fill="url(#g)"/><rect x="18.5" y="23.5" width="7" height="17" rx="3.5" fill="#fff" opacity=".75"/><rect x="28.5" y="17" width="7" height="30" rx="3.5" fill="#fff"/><rect x="38.5" y="20.5" width="7" height="23" rx="3.5" fill="#fff" opacity=".85"/></svg>';
+    let logos = 0; // Each logo needs its own gradient id, or it disappears when the first one is hidden.
+    const logo = () => '<div class="logo">' + LOGO.replaceAll('"g"', '"g' + ++logos + '"').replace("url(#g)", "url(#g" + logos + ")") + '<div class="word">magnora<b>outbound</b></div></div>';
+    const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+    const clamp = (v) => Math.max(0, Math.min(1, v));
+    const ease = (v) => { v = clamp(v); return 1 - Math.pow(1 - v, 3); };
+
+    // DATA is injected by render.mjs: { L, chapters: [{shot, title, text, headline}], timeline, cues }
+    window.build = (DATA) => {
+      window.DATA = DATA;
+      const { L, chapters, timeline } = DATA;
+      const root = document.getElementById("root");
+      let html = '<div class="scene" id="intro"><div class="center"><div class="eyebrow" data-in="0.2">' + esc(L.eyebrow) + '</div>'
+        + '<div data-in="0.5">' + logo() + '</div><div class="title" data-in="1.1">' + esc(L.title) + '</div><div class="chips">'
+        + L.chips.map((c, i) => '<div class="chip" data-in="' + (1.7 + i * .25) + '"><i></i>' + esc(c) + '</div>').join("") + '</div></div></div>';
+      chapters.forEach((c, i) => {
+        html += '<div class="scene chapter" id="ch' + i + '"><div class="frame"><div class="bar"><span class="dots"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></span>'
+          + '<span class="url">&#128274; app.magnoramarketing.dk</span><span class="count">' + String(i + 1).padStart(2, "0") + ' / ' + chapters.length + '</span></div>'
+          + '<div class="shot"><img src="' + c.src + '"><div class="progress"></div></div></div>'
+          + '<div class="tag"><div class="top"><span class="num">' + String(i + 1).padStart(2, "0") + '</span>' + esc(c.title) + '</div><div class="head">' + esc(c.headline) + '</div></div></div>';
+      });
+      html += '<div class="scene" id="outro"><div class="center"><div data-in="0.2">' + logo() + '</div><div class="title" data-in="0.7">' + esc(L.outroTitle) + '</div>'
+        + '<div class="prices" data-in="1.1">' + esc(L.outroPrices) + '</div><div class="cta" data-in="1.5"><div class="btn">' + esc(L.cta) + ' &rarr;</div><div class="link">outbound.magnoramarketing.dk</div></div></div></div>';
+      root.innerHTML = html;
+      return Promise.all([...document.images].map((im) => im.decode())).then(() => document.fonts.ready);
+    };
+
+    const FADE = 0.6;
+    // The incoming scene fades in on top of the outgoing one, which stays fully visible until it is covered.
+    function sceneOpacity(t, start, end, first, last) {
+      if (t < start || (!last && t > end + FADE)) return 0;
+      return first ? 1 : clamp((t - start) / FADE);
+    }
+    function staged(el, local) {
+      el.querySelectorAll("[data-in]").forEach((n) => {
+        const p = ease((local - parseFloat(n.dataset.in)) / 0.7);
+        n.style.opacity = p; n.style.transform = "translateY(" + (1 - p) * 26 + "px)";
+      });
+    }
+
+    window.setTime = (t) => {
+      const { timeline, cues } = window.DATA;
+      timeline.forEach((s, i) => {
+        const el = document.getElementById(s.id);
+        const op = sceneOpacity(t, s.start, s.end, i === 0, i === timeline.length - 1);
+        el.style.opacity = op;
+        el.style.display = op > 0 ? "block" : "none";
+        if (op <= 0) return;
+        const local = t - s.start, dur = s.end - s.start;
+        if (s.id === "intro" || s.id === "outro") { staged(el, local); return; }
+        const k = clamp(local / dur);
+        const frame = el.querySelector(".frame");
+        const fin = ease(local / 0.9);
+        frame.style.transform = "translateY(" + (1 - fin) * 30 + "px) scale(" + (0.985 + 0.015 * fin) + ")";
+        el.querySelector(".shot img").style.transform = "scale(" + (1 + 0.07 * k) + ") translateY(" + (-1.6 * k) + "%)";
+        el.querySelector(".progress").style.width = (k * 100) + "%";
+        const tag = el.querySelector(".tag");
+        const tp = ease((local - 0.5) / 0.7);
+        tag.style.opacity = tp; tag.style.transform = "translateX(" + (1 - tp) * -40 + "px)";
+      });
+      const cap = document.getElementById("caption");
+      const cue = cues.find((c) => t >= c.start && t <= c.end);
+      if (cue) {
+        if (cap.dataset.text !== cue.text) { cap.textContent = cue.text; cap.dataset.text = cue.text; }
+        cap.style.opacity = Math.min(clamp((t - cue.start) / 0.25), clamp((cue.end - t) / 0.25));
+      } else cap.style.opacity = 0;
+    };
+  </script>
+</body>
+</html>
