@@ -3,8 +3,8 @@ import { Reveal } from "@/components/reveal";
 
 export const outreachSteps = [
   { n: 1, icon: "Search", title: "Find potentielle kunder", text: "Importér lister fra CSV eller Excel og opdel dem i kampagner og leadlister.", status: "live" as const, note: "Import i dag · søgning i kanaler kommer" },
-  { n: 2, icon: "Send", title: "Kontakt via LinkedIn og andre kanaler", text: "Send en personlig besked eller forbindelsesanmodning, før du ringer.", status: "soon" as const, note: "LinkedIn Outreach · tilkøbsmodul" },
-  { n: 3, icon: "Inbox", title: "Registrér kontakt og respons", text: "Saml svar fra alle kanaler på virksomheden, så hele teamet ser dem.", status: "soon" as const, note: "Tilkøbsmodul · noter findes i dag" },
+  { n: 2, icon: "Send", title: "Kontakt via LinkedIn og andre kanaler", text: "Send en personlig besked eller forbindelsesanmodning, før du ringer.", status: "live" as const, note: "LinkedIn Outreach · tilkøb" },
+  { n: 3, icon: "Inbox", title: "Registrér kontakt og respons", text: "Saml svar fra alle kanaler på virksomheden, så hele teamet ser dem.", status: "live" as const, note: "LinkedIn-svar i dag · flere kanaler kommer" },
   { n: 4, icon: "PhoneCall", title: "Følg op med telefonopkald", text: "Ring direkte fra browseren via power dialeren med alle oplysninger klar.", status: "live" as const, note: "Tilgængelig i dag" },
   { n: 5, icon: "ListChecks", title: "Registrér samtalen", text: "Vælg resultat og skriv noter. Historikken gemmes på virksomheden.", status: "live" as const, note: "Tilgængelig i dag" },
   { n: 6, icon: "CalendarClock", title: "Planlæg opfølgning", text: "Callback, møde eller opfølgningsmail – direkte fra samtalen.", status: "live" as const, note: "Tilgængelig i dag" },

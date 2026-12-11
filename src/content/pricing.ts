@@ -43,6 +43,9 @@ export const bureauFeatures = [
 
 export const aiVoice = { name: "AI Voice", price: 300, unit: "pr. bruger pr. måned", text: "Tilkøbsmodul, der aktiveres individuelt for hver bruger. Kan tilkøbes på både freelance- og bureaupakkerne." } as const;
 
+/** LinkedIn Outreach: an agent that writes with the target audience on LinkedIn. Add-on to every plan. */
+export const linkedinAgent = { name: "LinkedIn Outreach", price: 499, unit: "pr. agent pr. måned", text: "Tilkøb til alle pakker: en agent, der skriver med jeres målgruppe på LinkedIn og lægger leads og møder i en kampagne." } as const;
+
 export const enterprise = {
   name: "Enterprise", price: 1000, unit: "pr. måned for hele bureauets konto",
   text: "Opgradering til bureaupakken med helt ubegrænset AI Voice-forbrug for hele kontoen.",

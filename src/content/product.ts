@@ -109,14 +109,14 @@ export const tour: { shot: ShotKey; title: string; text: string }[] = [
   { shot: "partnerPortal", title: "Partner-app", text: "Jeres kunder ser deres møder i en kalender og giver feedback." },
 ];
 
-export const integrations: { name: string; text: string; icon: string; status: "live" | "soon" | "addon"; category: string }[] = [
+export const integrations: { name: string; text: string; icon: string; status: "live" | "soon" | "addon" | "addon-live"; category: string }[] = [
   { name: "Indbygget telefoni", text: "Opkald direkte i browseren (WebRTC), udgående numre pr. kampagne og opkaldsstatus i realtid.", icon: "PhoneCall", status: "live", category: "Telefoni" },
   { name: "Kalenderfeed (ICS)", text: "Abonnér på en kampagnes møder i Google Kalender, Outlook eller Apple Kalender.", icon: "CalendarDays", status: "live", category: "Kalender" },
   { name: "Bookinglink pr. kampagne", text: "Tilknyt jeres eget bookinglink, så sælgeren kan åbne kalenderen, mens kunden er i røret.", icon: "CalendarClock", status: "live", category: "Kalender" },
   { name: "Opfølgningsmail", text: "Opfølgningsmails efter samtalen fra kampagnens skabelon og jeres eget domæne.", icon: "Mail", status: "live", category: "E-mail" },
   { name: "CSV og Excel", text: "Import af CSV, TSV, TXT og .xlsx med kolonnematch. Eksport af leads og opkald til CSV.", icon: "FileSpreadsheet", status: "live", category: "Data" },
   { name: "Mobilapp (PWA)", text: "Føj Magnora Outbound til hjemmeskærmen på mobilen – scan QR-koden på loginsiden.", icon: "Smartphone", status: "live", category: "Apps" },
-  { name: "LinkedIn Outreach-modul", text: "Automatisk outreach på LinkedIn. Svar og bookinger oprettes som en kampagne i Magnora Outbound, klar til opkald.", icon: "Send", status: "addon", category: "Tilkøbsmodul" },
+  { name: "LinkedIn Outreach", text: "En agent skriver med jeres målgruppe på LinkedIn – for nye kunder, samarbejdspartnere eller mødebooking – og lægger leads og møder i en kampagne. 499 kr. pr. agent pr. måned.", icon: "Send", status: "addon-live", category: "Tilkøb" },
   { name: "Fakturering via API", text: "Send fakturaer direkte via jeres eksisterende fakturasystem gennem en API-integration – baseret på timer, møder og salg.", icon: "Timer", status: "addon", category: "Tilkøbsmodul" },
   { name: "CRM-synkronisering", text: "Synkronisering af leads og resultater med eksterne CRM-systemer.", icon: "Repeat", status: "soon", category: "CRM" },
 ];
@@ -128,7 +128,7 @@ export const faqs = [
   { q: "Skal vi installere noget for at ringe?", a: "Nej. Sælgerne ringer direkte fra browseren med et headset. Telefonien er indbygget i Magnora Outbound, og hver kampagne kan have sit eget udgående nummer." },
   { q: "Kan vi importere vores eksisterende leads?", a: "Ja. Upload en CSV-, TSV-, TXT- eller Excel-fil, match kolonnerne, og vælg kampagne. Dubletter i filen springes over, og ugyldige numre holdes ude af opkaldskøen." },
   { q: "Kan vores kunder se de møder, vi booker for dem?", a: "Ja. Samarbejdspartnere får deres eget login til partner-appen, hvor de ser alle møder i en kalender, kan abonnere på et kalenderfeed og giver feedback på hvert møde." },
-  { q: "Understøtter Magnora Outbound LinkedIn?", a: "LinkedIn Outreach er et tilkøbsmodul, der lanceres snart. Det kontakter jeres målgruppe på LinkedIn og opretter svar og bookinger som en kampagne, I kan ringe op. Skriv dig på ventelisten for at høre mere." },
+  { q: "Understøtter Magnora Outbound LinkedIn?", a: "Ja, som tilkøb. LinkedIn Outreach giver jer en agent, der skriver med jeres målgruppe på LinkedIn – for nye kunder, samarbejdspartnere eller mødebooking. Interesserede lander som leads i den kampagne, I har tildelt, og møder bookes direkte i sælgerens kalender. Det koster 499 kr. pr. agent pr. måned." },
   { q: "Er Magnora Outbound til bureauer eller freelancere?", a: "Begge. Bureauer får kampagnetildeling, lead management på tværs af kunder og godkendelse af møder og salg. Freelancere kommer i gang på få minutter alene. Freelancere betaler et fast månedligt abonnement, bureauer betaler pr. bruger." },
   { q: "Hvordan er vores data beskyttet?", a: "Hvert teams data er adskilt i databasen. Sælgere og partnere ser kun det, der er relevant for dem, og følsomme handlinger er forbeholdt administratorer og logges." },
   { q: "Hvad koster Magnora Outbound?", a: "Alle starter med 7 dages gratis prøve med fuld adgang til platformen. Freelancere starter fra 500 kr./md. Bureauer betaler fra 500 kr. pr. bruger pr. måned, og prisen falder med antallet af brugere. Telefonnumre koster 99 kr. pr. nummer pr. måned, og AI Voice og Enterprise kan tilkøbes." },

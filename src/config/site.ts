@@ -54,6 +54,7 @@ export const routes = {
   linkedin: "/linkedin-outreach",
   partnerApp: "/partner-app",
   waitlist: "/kontakt?emne=linkedin",
+  linkedinOrder: "/kontakt?emne=linkedin",
 } as const;
 
 /** The two ways to use Magnora Outbound. Chosen from the header and the footer. */
@@ -66,7 +67,7 @@ export const productNav = [
   { href: routes.powerDialer, title: "Power Dialer", text: "Opkaldskø og browseropkald i ét flow", icon: "PhoneCall" },
   { href: routes.leadManagement, title: "Lead Management", text: "Kampagner, lister, status og import", icon: "Building2" },
   { href: routes.outboundCalling, title: "Outbound Calling", text: "Ring fra browseren med eget nummer", icon: "Headphones" },
-  { href: routes.linkedin, title: "LinkedIn Outreach", text: "Tilkøbsmodul: leads fra LinkedIn direkte i en kampagne", icon: "Send" },
+  { href: routes.linkedin, title: "LinkedIn Outreach", text: "Tilkøb: en agent skriver med jeres målgruppe og booker møder", icon: "Send" },
   { href: routes.partnerApp, title: "Partner-app", text: "Partneren giver status og feedback efter mødet", icon: "Handshake" },
   { href: routes.features, title: "Alle funktioner", text: "Det komplette overblik", icon: "LayoutGrid" },
 ] as const;

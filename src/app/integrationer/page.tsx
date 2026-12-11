@@ -15,8 +15,8 @@ export const metadata = pageMetadata({
 });
 
 export default function IntegrationsPage() {
-  const live = integrations.filter((i) => i.status === "live");
-  const soon = integrations.filter((i) => i.status !== "live");
+  const live = integrations.filter((i) => i.status === "live" || i.status === "addon-live");
+  const soon = integrations.filter((i) => i.status !== "live" && i.status !== "addon-live");
   const Grid = ({ items }: { items: typeof integrations }) => (
     <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {items.map((item, i) => (
@@ -42,13 +42,13 @@ export default function IntegrationsPage() {
         text="Telefoni, kalender, e-mail og data er koblet ind i Magnora Outbound, så sælgeren kan ringe, booke og følge op uden at skifte værktøj." />
       <section className="py-20 sm:py-24">
         <div className="container">
-          <SectionHeading eyebrow="Tilgængelig i dag" title="Det virker allerede" text="Disse integrationer er en del af Magnora Outbound i dag." />
+          <SectionHeading eyebrow="Tilgængelig i dag" title="Det virker allerede" text="Disse integrationer er en del af Magnora Outbound i dag – nogle som tilkøb." />
           <Grid items={live} />
         </div>
       </section>
       <section className="bg-ink-50 py-20 sm:py-24">
         <div className="container">
-          <SectionHeading eyebrow="Tilkøbsmoduler og kommende muligheder" title="På vej" text="Disse muligheder er ikke en del af Magnora Outbound i dag. Tilkøbsmodulerne lanceres snart – skriv dig på ventelisten via kontaktformularen." />
+          <SectionHeading eyebrow="Tilkøbsmoduler og kommende muligheder" title="På vej" text="Disse muligheder er ikke en del af Magnora Outbound i dag. Skriv dig på ventelisten via kontaktformularen." />
           <Grid items={soon} />
         </div>
       </section>

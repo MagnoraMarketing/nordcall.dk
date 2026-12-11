@@ -60,7 +60,7 @@ export function Header() {
                   ))}
                 </div>
                 <Link href={routes.linkedin} className="mt-2 flex items-center justify-between rounded-2xl bg-navy-900 px-5 py-3.5 text-white transition hover:bg-navy-800">
-                  <span><span className="block text-sm font-bold">LinkedIn Outreach-modul</span><span className="text-[0.8rem] text-ink-300">Tilkøb til begge løsninger · lanceres snart</span></span>
+                  <span><span className="block text-sm font-bold">LinkedIn Outreach</span><span className="text-[0.8rem] text-ink-300">Tilkøb: agent, der skaffer leads og booker møder</span></span>
                   <span className="text-sm font-semibold text-electric-300">Læs mere →</span>
                 </Link>
               </div>

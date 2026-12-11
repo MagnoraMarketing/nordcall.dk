@@ -3,13 +3,14 @@ import Image from "next/image";
 import { ArrowRight, Check } from "lucide-react";
 import { appLinks, routes, solutions } from "@/config/site";
 import { shots } from "@/content/product";
+import { kr, linkedinAgent } from "@/content/pricing";
 import { Icon } from "@/components/icon";
 import { Reveal } from "@/components/reveal";
 import { ButtonLink, SectionHeading, StatusBadge } from "@/components/ui";
 
 const solutionPoints: Record<string, string[]> = {
   [routes.bureau]: ["Log ind som admin, og opret brugere, kampagner og partnere", "Tildel kampagner og leads til hver sælger", "Overskuelig lead management på tværs af kunder", "Partner-app: status og feedback efter hvert møde", "Godkend møder, salg og mersalg før provision"],
-  [routes.freelancer]: ["Altid admin-adgang – sælger og admin i samme login", "Opret konto, importér en liste og ring samme dag", "Sælger-/partner-app med status og feedback efter mødet", "Send fakturaen via dit eget fakturasystem (API) – tilkøb, lanceres snart"],
+  [routes.freelancer]: ["Altid admin-adgang – sælger og admin i samme login", "Opret konto, importér en liste og ring samme dag", "Sælger-/partner-app med status og feedback efter mødet", "Send fakturaen via dit eget fakturasystem (API) – tilkøb, lanceres snart", "LinkedIn-agent, der skaffer leads og booker møder – tilkøb"],
 };
 
 /** Big two-way choice: bureau or solo/freelancer. */
@@ -45,16 +46,39 @@ export function SolutionChooser({ title = "Vælg den løsning, der passer til je
   );
 }
 
-/** The planned LinkedIn Outreach add-on, step by step. Steps marked "addon" are not in the system yet. */
+/** The LinkedIn Outreach add-on, step by step. Steps marked "addon" are the agent (add-on); "live" steps are in every plan. */
 export const linkedinFlow = [
-  { icon: "Target", title: "Vælg målgruppe", text: "Definér branche, rolle og område for de beslutningstagere, I vil i kontakt med.", status: "addon" as const },
-  { icon: "Send", title: "Automatisk LinkedIn-outreach", text: "Modulet sender forbindelsesanmodninger og personlige beskeder i jeres navn.", status: "addon" as const },
-  { icon: "Inbox", title: "Svar og bookinger samles", text: "Positive svar og bookede samtaler registreres automatisk som leads.", status: "addon" as const },
-  { icon: "LayoutGrid", title: "Kampagne oprettes", text: "Leadsene lægges i en ny kampagne i Magnora Outbound – klar til opkald.", status: "addon" as const },
+  { icon: "Target", title: "Vælg mål og målgruppe", text: "Nye kunder, samarbejdspartnere eller mødebooking – og titel, branche og område på dem, I vil i kontakt med.", status: "addon" as const },
+  { icon: "Send", title: "Agenten skriver med folk", text: "Agenten sender invitationer, personlige beskeder og opfølgninger ud fra jeres skabeloner.", status: "addon" as const },
+  { icon: "Inbox", title: "Svar bliver til leads", text: "Interesserede svar oprettes automatisk som leads med navn, titel og samtale.", status: "addon" as const },
+  { icon: "CalendarClock", title: "Leads og møder i kampagnen", text: "Leads lander i den kampagne, I har tildelt – og ved mødebooking ligger mødet i sælgerens kalender.", status: "addon" as const },
   { icon: "PhoneCall", title: "Ring op eller book", text: "Power dialeren ringer leadsene op, og møder bookes i kalenderen.", status: "live" as const },
   { icon: "Handshake", title: "Partner giver feedback", text: "Efter mødet giver partneren status i partner-appen.", status: "live" as const },
   { icon: "TrendingUp", title: "Salg registreres", text: "Møder, salg og mersalg registreres og godkendes i Magnora Outbound.", status: "live" as const },
 ];
+
+/** The three goals a LinkedIn agent can work towards. */
+export const linkedinGoals = [
+  { icon: "Target", title: "Nye kunder", text: "Agenten finder beslutningstagere i jeres målgruppe og skaber samtaler. Interesserede lander som leads, klar til opkald." },
+  { icon: "Handshake", title: "Samarbejdspartnere", text: "Agenten finder virksomheder, der kan henvise kunder eller sælge sammen med jer, og lægger dem i en partnerkampagne." },
+  { icon: "CalendarClock", title: "Mødebooking", text: "Agenten skriver med folk, til de siger ja, og booker mødet direkte i den tildelte sælgers kalender." },
+];
+
+export function LinkedInGoals({ dark = false }: { dark?: boolean }) {
+  return (
+    <div className="mt-12 grid gap-4 md:grid-cols-3">
+      {linkedinGoals.map((g, i) => (
+        <Reveal key={g.title} delay={i * 70} className="h-full">
+          <div className={`h-full rounded-2xl p-6 ring-1 ${dark ? "bg-white/[0.06] ring-white/10" : "bg-white shadow-card ring-ink-100"}`}>
+            <span className={`grid h-11 w-11 place-items-center rounded-xl ${dark ? "bg-electric-500/20 text-electric-300" : "bg-electric-50 text-electric-600 ring-1 ring-electric-100"}`}><Icon name={g.icon} className="h-5 w-5" /></span>
+            <h3 className={`mt-4 font-display text-lg font-bold ${dark ? "!text-white" : ""}`}>{g.title}</h3>
+            <p className={`mt-2 leading-relaxed ${dark ? "text-ink-300" : "text-ink-500"}`}>{g.text}</p>
+          </div>
+        </Reveal>
+      ))}
+    </div>
+  );
+}
 
 export function LinkedInFlow({ dark = false }: { dark?: boolean }) {
   return (
@@ -66,7 +90,7 @@ export function LinkedInFlow({ dark = false }: { dark?: boolean }) {
             <span className={`mt-4 font-display text-xs font-extrabold ${dark ? "text-electric-300" : "text-electric-500"}`}>TRIN {i + 1}</span>
             <h3 className={`mt-1 font-display text-[0.98rem] font-bold leading-snug ${dark ? "!text-white" : ""}`}>{step.title}</h3>
             <p className={`mt-2 flex-1 text-sm leading-relaxed [overflow-wrap:anywhere] hyphens-auto ${dark ? "text-ink-300" : "text-ink-500"}`}>{step.text}</p>
-            <span className={`mt-3 text-[0.68rem] font-bold uppercase tracking-wider ${step.status === "live" ? "text-emerald-500" : dark ? "text-electric-300" : "text-electric-600"}`}>{step.status === "live" ? "● I Magnora Outbound i dag" : "◌ Tilkøbsmodul"}</span>
+            <span className={`mt-3 text-[0.68rem] font-bold uppercase tracking-wider ${step.status === "live" ? "text-emerald-500" : dark ? "text-electric-300" : "text-electric-600"}`}>{step.status === "live" ? "● I alle pakker" : "◌ Tilkøb · LinkedIn-agent"}</span>
           </div>
         </Reveal>
       ))}
@@ -74,7 +98,7 @@ export function LinkedInFlow({ dark = false }: { dark?: boolean }) {
   );
 }
 
-/** Dark band that sells the LinkedIn Outreach add-on honestly (launching soon). */
+/** Dark band that sells the LinkedIn Outreach add-on (agent per month). */
 export function LinkedInModuleBand() {
   return (
     <section className="relative overflow-hidden bg-navy-900 py-20 text-white sm:py-28">
@@ -82,15 +106,16 @@ export function LinkedInModuleBand() {
       <div className="pointer-events-none absolute -right-40 top-0 h-[480px] w-[480px] rounded-full bg-electric-500/30 blur-3xl" aria-hidden />
       <div className="container relative">
         <div className="mx-auto max-w-3xl text-center">
-          <StatusBadge status="addon" />
-          <h2 className="mt-5 font-display text-3xl font-extrabold leading-tight !text-white sm:text-5xl">LinkedIn Outreach: fra forbindelse til opkald – automatisk</h2>
-          <p className="mt-5 text-lg text-ink-300">Tilkøbsmodulet finder og kontakter jeres målgruppe på LinkedIn, samler svar og bookinger og opretter dem som en kampagne i Magnora Outbound. Så ringer I dem op med power dialeren – eller booker mødet direkte i kalenderen.</p>
+          <StatusBadge status="addon-live" />
+          <h2 className="mt-5 font-display text-3xl font-extrabold leading-tight !text-white sm:text-5xl">LinkedIn Outreach: en agent, der skaffer leads og booker møder</h2>
+          <p className="mt-5 text-lg text-ink-300">Sæt en agent op med et mål, en målgruppe og jeres beskeder. Agenten skriver med folk på LinkedIn, og hver interesseret bliver et lead i den kampagne, I har tildelt – eller et møde direkte i kalenderen.</p>
         </div>
+        <LinkedInGoals dark />
         <div className="mt-14"><LinkedInFlow dark /></div>
-        <p className="mx-auto mt-8 max-w-2xl text-center text-sm text-ink-400">Trin med stiplet ramme hører til tilkøbsmodulet, som er under udvikling og lanceres snart. Trin 5–7 findes i Magnora Outbound i dag.</p>
+        <p className="mx-auto mt-8 max-w-2xl text-center text-sm text-ink-400">Trin med stiplet ramme er LinkedIn-agenten, som tilkøbes for {kr(linkedinAgent.price)} pr. agent pr. måned. Trin 5–7 er med i alle pakker.</p>
         <div className="mt-10 flex flex-wrap justify-center gap-3">
-          <ButtonLink href={routes.waitlist} variant="light" size="lg" arrow>Skriv dig på ventelisten</ButtonLink>
-          <ButtonLink href={routes.linkedin} variant="outline-light" size="lg">Læs om modulet</ButtonLink>
+          <ButtonLink href={routes.linkedin} variant="light" size="lg" arrow>Læs om LinkedIn Outreach</ButtonLink>
+          <ButtonLink href={routes.bookDemo} variant="outline-light" size="lg">Book en demo</ButtonLink>
         </div>
       </div>
     </section>
@@ -133,8 +158,8 @@ export function PartnerAppSection() {
 /** Add-on modules overview used on pricing and solution pages. */
 export function AddonModules() {
   const modules = [
-    { icon: "Send", title: "LinkedIn Outreach", text: "Automatisk outreach på LinkedIn. Svar og bookinger bliver til en kampagne i Magnora Outbound, klar til opkald.", href: routes.linkedin, cta: "Læs om modulet" },
-    { icon: "Timer", title: "Timer og fakturering via API", text: "Registrér timer, møder og salg pr. kunde, og send fakturaen direkte via jeres eksisterende fakturasystem gennem en API-integration.", href: "/kontakt?emne=timer", cta: "Skriv dig på ventelisten" },
+    { icon: "Send", title: "LinkedIn Outreach", text: `En agent skriver med jeres målgruppe på LinkedIn og lægger leads og møder i en kampagne. ${kr(linkedinAgent.price)} pr. agent pr. måned.`, href: routes.linkedin, cta: "Læs om LinkedIn Outreach", live: true },
+    { icon: "Timer", title: "Timer og fakturering via API", text: "Registrér timer, møder og salg pr. kunde, og send fakturaen direkte via jeres eksisterende fakturasystem gennem en API-integration.", href: "/kontakt?emne=timer", cta: "Skriv dig på ventelisten", live: false },
   ];
   return (
     <div className="grid gap-6 md:grid-cols-2">
@@ -143,11 +168,11 @@ export function AddonModules() {
           <div className="card flex h-full flex-col border-dashed p-7">
             <div className="flex items-start justify-between gap-4">
               <span className="grid h-12 w-12 place-items-center rounded-2xl bg-electric-50 text-electric-600 ring-1 ring-electric-100"><Icon name={m.icon} className="h-[22px] w-[22px]" /></span>
-              <StatusBadge status="addon" />
+              <StatusBadge status={m.live ? "addon-live" : "addon"} />
             </div>
             <h3 className="mt-6 text-xl font-bold">{m.title}</h3>
             <p className="mt-2 flex-1 leading-relaxed text-ink-500">{m.text}</p>
-            <p className="mt-4 text-sm text-ink-400">Pris oplyses ved lancering.</p>
+            <p className="mt-4 text-sm text-ink-400">{m.live ? `${kr(linkedinAgent.price)} ${linkedinAgent.unit}` : "Pris oplyses ved lancering."}</p>
             <Link href={m.href} className="mt-5 inline-flex items-center gap-2 font-bold text-electric-600 hover:gap-3">{m.cta} <ArrowRight className="h-4 w-4" aria-hidden /></Link>
           </div>
         </Reveal>

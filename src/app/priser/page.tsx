@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Check, Minus, Sparkles } from "lucide-react";
 import { appLinks, routes } from "@/config/site";
-import { aiVoice, bureauFeatures, bureauTiers, enterprise, freelancePlans, fromPrice, kr, modulesLive, phoneNumber, trial } from "@/content/pricing";
+import { aiVoice, bureauFeatures, bureauTiers, enterprise, freelancePlans, fromPrice, kr, linkedinAgent, modulesLive, phoneNumber, trial } from "@/content/pricing";
 import { CtaBand, Faq, JsonLd, PageHero } from "@/components/sections";
 import { PriceCalculator } from "@/components/price-calculator";
 import { AddonModules } from "@/components/solutions";
@@ -37,12 +37,13 @@ const overview = [
   { href: "#enterprise", type: "3 · Enterprise", title: "Til bureauer med AI Voice", who: "Opgradering til bureaupakken", price: `Fra ${kr(fromPrice.enterprise)}/md.`,
     points: ["Gælder hele kontoen", "Ubegrænset AI Voice-forbrug", modulesLive.enterprise ? "Kan tilkøbes nu" : "Lanceres snart"] },
   { href: "#tilvalg", type: "4 · Tilvalg", title: "Byg din egen pakke", who: "Kan lægges på alle pakker", price: `Numre ${kr(phoneNumber.price)}/md.`,
-    points: ["Telefonnumre pr. kampagne", "AI Voice pr. bruger", "Egen SIP-trunk eller telefoni-API"] },
+    points: ["Telefonnumre pr. kampagne", "LinkedIn-agent, der skaffer leads", "AI Voice pr. bruger", "Egen SIP-trunk eller telefoni-API"] },
 ];
 
 const options: { icon: string; title: string; price: string; points: string[] }[] = [
   { icon: "PhoneCall", title: "Telefonnumre", price: `${kr(phoneNumber.price)} ${phoneNumber.unit}`, points: ["Eget udgående nummer pr. kampagne", "Køb kun de numre, I bruger", "Taletid er inkluderet i freelancepakkerne", `Prøven har ${trial.minutes} testminutter`] },
   { icon: "Headphones", title: "AI Voice", price: `${kr(aiVoice.price)} ${aiVoice.unit}`, points: ["Aktiveres for den enkelte bruger", modulesLive.aiVoice ? "Kan tilkøbes på alle pakker" : "Tilkøbsmodul – lanceres snart"] },
+  { icon: "Send", title: linkedinAgent.name, price: `${kr(linkedinAgent.price)} ${linkedinAgent.unit}`, points: ["Agent til nye kunder, samarbejdspartnere eller mødebooking", "Leads og møder direkte i den tildelte kampagne", "Kan tilkøbes på alle pakker"] },
   { icon: "Plug", title: "Egen telefoni", price: "Efter aftale", points: ["Kobl jeres SIP-trunk eller telefoni-API på", "Vi hjælper med opsætningen"] },
   { icon: "Sparkles", title: "Flere moduler på vej", price: "Pris ved lancering", points: ["Fx fakturering via API", "Se listen længere nede"] },
 ];

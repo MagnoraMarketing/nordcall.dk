@@ -9,7 +9,7 @@ type Kind = "demo" | "kontakt";
 const topics = [
   { value: "demo", label: "Book en demo" },
   { value: "tilbud", label: "Få et tilbud" },
-  { value: "linkedin", label: "LinkedIn Outreach-modul (venteliste)" },
+  { value: "linkedin", label: "LinkedIn Outreach (tilkøb)" },
   { value: "timer", label: "Fakturering via API (venteliste)" },
   { value: "spoergsmaal", label: "Spørgsmål til Magnora Outbound" },
   { value: "support", label: "Hjælp til eksisterende konto" },
