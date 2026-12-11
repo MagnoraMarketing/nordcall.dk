@@ -36,3 +36,10 @@ New pages must be in `src/app/sitemap.ts`, or the check will not see them.
 
 `npm install`, `cp .env.example .env.local`, `npm run dev`. Before pushing: `npm run lint && npm run typecheck && npm run build`.
 Environment variables are documented in `.env.example`. The README is a non-technical presentation for visitors; keep technical notes here.
+
+## Videos
+
+Product videos live in `public/videos/<file>-<lang>.{mp4,jpg,vtt}` in all five languages and are listed in
+`src/components/presentation-video.tsx`. The product demo guide (10 chapters) is rendered from code:
+`node scripts/video-guide/render.mjs` (texts in `scripts/video-guide/content.json`; chapter times must match
+`guideChapters`). YouTube channel texts and graphics are in `docs/youtube/`.

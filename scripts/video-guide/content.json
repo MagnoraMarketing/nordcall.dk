@@ -1,0 +1,73 @@
+{
+  "shots": ["adminHome", "import", "dashboard", "dialer", "call", "callbacks", "meetings", "statistics", "budget", "partnerPortal"],
+  "titles": ["Systemtjek", "Importér leads", "Overblik", "Power dialer", "Opkald i browseren", "Callbacks", "Møder og feedback", "Teamets resultater", "Budget og provision", "Partner-app"],
+  "texts": [
+    "Se med det samme, om kampagner, leads, numre og sælgere er klar til at ringe.",
+    "Upload en CSV- eller Excel-fil, match kolonnerne og læg leads direkte i en kampagne.",
+    "Sælgerens dag: opkald, samtaler, møder, budget og aktivitet.",
+    "Næste lead står klar med alle oplysninger og tidligere kontakt.",
+    "Forbundet på sekunder. Vælg resultat, skriv noter, planlæg callback.",
+    "Opfølgninger på det rigtige tidspunkt – ingen glemte aftaler.",
+    "Bookede møder med partnerens vurdering, når mødet er holdt.",
+    "Opkald, forbundne samtaler og møder fordelt på kampagner.",
+    "Mål og indtjening opdateres live, hver gang et møde bookes.",
+    "Jeres kunder ser deres møder i en kalender og giver feedback."
+  ],
+  "lang": {
+    "da": {
+      "eyebrow": "Produktdemo · Guide",
+      "title": "Hele systemet i 10 trin",
+      "chips": ["Power dialer", "Leads og kampagner", "Partner-app"],
+      "introCaption": "Her er Magnora Outbound i 10 trin – vist med fiktive data.",
+      "headlines": ["Klar til at ringe på ét blik", "Fra Excel til kampagne på minutter", "Sælgerens dag samlet ét sted", "Næste lead står altid klar", "Ring med headset – intet at installere", "Ingen glemte aftaler", "Partneren vurderer hvert møde", "Tal pr. kampagne for hele teamet", "Mål og indtjening opdateres live", "Kunderne følger med i deres møder"],
+      "outroTitle": "Ring mere. Skriv mindre.",
+      "outroPrices": "Freelance fra 500 kr./md. · Bureau fra 500 kr. pr. bruger",
+      "cta": "Prøv gratis i 7 dage",
+      "outroCaption": ["Prøv Magnora Outbound gratis i 7 dage på", "outbound.magnoramarketing.dk"]
+    },
+    "en": {
+      "eyebrow": "Product demo · Guide",
+      "title": "The whole system in 10 steps",
+      "chips": ["Power dialer", "Leads and campaigns", "Partner app"],
+      "introCaption": "Here is Magnora Outbound in 10 steps – shown with fictitious data.",
+      "headlines": ["Ready to call at a glance", "From Excel to campaign in minutes", "The seller's day in one place", "The next lead is always ready", "Call with a headset – nothing to install", "No forgotten appointments", "The partner rates every meeting", "Numbers per campaign for the whole team", "Targets and earnings update live", "Customers follow their meetings"],
+      "outroTitle": "Call more. Type less.",
+      "outroPrices": "Freelance from €67/mo · Agency from €67 per user",
+      "cta": "Try free for 7 days",
+      "outroCaption": ["Try Magnora Outbound free for 7 days at", "outbound.magnoramarketing.dk"]
+    },
+    "de": {
+      "eyebrow": "Produktdemo · Anleitung",
+      "title": "Das ganze System in 10 Schritten",
+      "chips": ["Power Dialer", "Leads und Kampagnen", "Partner-App"],
+      "introCaption": "Hier ist Magnora Outbound in 10 Schritten – mit fiktiven Daten.",
+      "headlines": ["Auf einen Blick bereit zum Anrufen", "Von Excel zur Kampagne in Minuten", "Der Tag des Verkäufers an einem Ort", "Der nächste Lead ist immer bereit", "Mit Headset telefonieren – nichts zu installieren", "Keine vergessenen Termine", "Der Partner bewertet jeden Termin", "Zahlen pro Kampagne für das ganze Team", "Ziele und Verdienst live aktualisiert", "Kunden verfolgen ihre Termine"],
+      "outroTitle": "Mehr telefonieren. Weniger tippen.",
+      "outroPrices": "Freelance ab 67 €/Monat · Agentur ab 67 € pro Nutzer",
+      "cta": "7 Tage kostenlos testen",
+      "outroCaption": ["Teste Magnora Outbound 7 Tage kostenlos auf", "outbound.magnoramarketing.dk"]
+    },
+    "es": {
+      "eyebrow": "Demo del producto · Guía",
+      "title": "Todo el sistema en 10 pasos",
+      "chips": ["Power dialer", "Leads y campañas", "App de socios"],
+      "introCaption": "Así es Magnora Outbound en 10 pasos, con datos ficticios.",
+      "headlines": ["Listo para llamar de un vistazo", "De Excel a campaña en minutos", "El día del vendedor en un solo lugar", "El siguiente lead siempre está listo", "Llama con auriculares, sin instalar nada", "Ninguna cita olvidada", "El socio valora cada reunión", "Cifras por campaña para todo el equipo", "Objetivos y ganancias en tiempo real", "Los clientes siguen sus reuniones"],
+      "outroTitle": "Llama más. Escribe menos.",
+      "outroPrices": "Freelance desde 67 €/mes · Agencia desde 67 € por usuario",
+      "cta": "Prueba gratis 7 días",
+      "outroCaption": ["Prueba Magnora Outbound gratis 7 días en", "outbound.magnoramarketing.dk"]
+    },
+    "pt": {
+      "eyebrow": "Demo do produto · Guia",
+      "title": "Todo o sistema em 10 passos",
+      "chips": ["Power dialer", "Leads e campanhas", "App de parceiros"],
+      "introCaption": "Este é o Magnora Outbound em 10 passos, com dados fictícios.",
+      "headlines": ["Pronto para ligar num relance", "Do Excel à campanha em minutos", "O dia do vendedor num só lugar", "O próximo lead está sempre pronto", "Ligue com headset, sem instalar nada", "Nenhum compromisso esquecido", "O parceiro avalia cada reunião", "Números por campanha para toda a equipa", "Metas e ganhos atualizados ao vivo", "Os clientes acompanham as suas reuniões"],
+      "outroTitle": "Ligue mais. Escreva menos.",
+      "outroPrices": "Freelance desde 67 €/mês · Agência desde 67 € por utilizador",
+      "cta": "Experimente grátis por 7 dias",
+      "outroCaption": ["Experimente o Magnora Outbound grátis por 7 dias em", "outbound.magnoramarketing.dk"]
+    }
+  }
+}

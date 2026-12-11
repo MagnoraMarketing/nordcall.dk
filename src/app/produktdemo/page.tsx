@@ -2,7 +2,9 @@ import Image from "next/image";
 import { appLinks, routes } from "@/config/site";
 import { shots, tour } from "@/content/product";
 import { CtaBand, JsonLd, PageHero } from "@/components/sections";
+import { GuideVideo } from "@/components/guide-video";
 import { InteractiveDemo } from "@/components/interactive-demo";
+import { guideChapters, videos, videoSchema } from "@/components/presentation-video";
 import { ProductTour } from "@/components/product-tour";
 import { Reveal } from "@/components/reveal";
 import { ButtonLink, SectionHeading } from "@/components/ui";
@@ -12,7 +14,7 @@ const crumbs = [{ name: "Forside", path: "/" }, { name: "Produktdemo", path: rou
 
 export const metadata = pageMetadata({
   title: "Produktdemo – se Magnora Outbound i aktion",
-  description: "Prøv en interaktiv demo af Magnora Outbound med fiktive data, følg en guidet rundtur i systemet, og se skærmbilleder af alle vigtige funktioner.",
+  description: "Se videoguiden til Magnora Outbound i 10 trin, prøv en interaktiv demo med fiktive data, følg en guidet rundtur, og se skærmbilleder af alle vigtige funktioner.",
   path: routes.demo,
 });
 
@@ -22,14 +24,23 @@ export default function DemoPage() {
   return (
     <>
       <JsonLd data={breadcrumbSchema(crumbs)} />
+      <JsonLd data={videoSchema("guide", { list: guideChapters, path: routes.demo })} />
       <PageHero eyebrow="Produktdemo" crumbs={crumbs} actions={false}
         title={<>Se systemet <span className="text-gradient">i aktion</span></>}
-        text="Klik rundt i en interaktiv version af Magnora Outbound, følg den guidede rundtur, eller bladr i skærmbillederne. Alt er fiktive data – ingen rigtige kunder og ingen rigtige opkald.">
+        text="Se videoguiden, klik rundt i en interaktiv version af Magnora Outbound, følg den guidede rundtur, eller bladr i skærmbillederne. Alt er fiktive data – ingen rigtige kunder og ingen rigtige opkald.">
         <div className="mt-9 flex flex-wrap gap-3">
-          <ButtonLink href="#interaktiv" size="lg" arrow>Start den interaktive demo</ButtonLink>
+          <ButtonLink href="#video" size="lg" arrow>Se videoguiden</ButtonLink>
+          <ButtonLink href="#interaktiv" size="lg" variant="secondary">Start den interaktive demo</ButtonLink>
           <ButtonLink href={routes.bookDemo} size="lg" variant="secondary">Book en personlig demo</ButtonLink>
         </div>
       </PageHero>
+
+      <section id="video" className="scroll-mt-24 bg-ink-50 py-20 sm:py-24">
+        <div className="container">
+          <SectionHeading eyebrow="Videoguide" title="Hele systemet i 10 trin på under 2 minutter" text="Fra systemtjek og import af leads til opkald, møder og partner-app. Klik på et kapitel for at springe direkte til det." />
+          <div className="mt-12"><GuideVideo file={videos.guide.file} label={videos.guide.name} chapters={guideChapters} /></div>
+        </div>
+      </section>
 
       <section id="interaktiv" className="scroll-mt-24 py-20 sm:py-24">
         <div className="container">
