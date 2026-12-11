@@ -28,7 +28,7 @@ const guideCtas: Record<string, PostCta> = {
   "effektiv-moedebooking": { title: "Se partner-appen", text: "Kunden ser møderne og giver status efter hvert møde.", href: "/partner-app", label: "Læs om partner-appen" },
   "outbound-sales-guide": { title: "Se outbound calling", text: "Ring fra browseren med kampagnens eget nummer.", href: "/outbound-calling", label: "Læs om outbound calling" },
   "lead-management-guide": { title: "Se lead management", text: "Kampagner, leadlister og status på hver virksomhed.", href: "/lead-management", label: "Læs om lead management" },
-  "linkedin-outreach": { title: "LinkedIn Outreach-modulet", text: "Tilkøbsmodul, der lanceres snart. Skriv dig på ventelisten.", href: "/linkedin-outreach", label: "Læs om modulet" },
+  "linkedin-outreach": { title: "LinkedIn Outreach", text: "Tilkøb: en agent, der skaffer leads og booker møder via LinkedIn.", href: "/linkedin-outreach", label: "Læs om LinkedIn Outreach" },
   "automatiseret-salgsopfoelgning": { title: "Se outreach-flowet", text: "Syv trin fra målgruppe til registreret salg.", href: "/outreach", label: "Se outreach-flowet" },
 };
 
@@ -291,7 +291,7 @@ En kort, relevant besked på LinkedIn gør navnet kendt. Når du ringer bagefter
 > Den bedste outreach føles ikke som outreach for modtageren.
 
 ## Magnora Outbound og samlet outreach
-I dag håndterer Magnora Outbound telefondelen: opkald, noter, callbacks, møder og opfølgningsmail. **LinkedIn-outreach er ikke en del af Magnora Outbound i dag** – det er en kommende mulighed i vores vision om at samle flere kanaler i samme flow. Læs mere om [visionen for outreach](/outreach).`,
+Magnora Outbound håndterer telefondelen: opkald, noter, callbacks, møder og opfølgningsmail. Med tilkøbet **LinkedIn Outreach** får I en agent, der skriver med jeres målgruppe på LinkedIn og lægger interesserede som leads i en kampagne – eller booker mødet direkte i kalenderen. Så kan telefonen tage over, mens interessen er varm. Læs mere om [LinkedIn Outreach](/linkedin-outreach).`,
   },
   {
     slug: "automatiseret-salgsopfoelgning",

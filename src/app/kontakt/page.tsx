@@ -21,7 +21,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
     <>
       <JsonLd data={breadcrumbSchema(crumbs)} />
       <PageHero eyebrow="Kontakt" crumbs={crumbs} actions={false}
-        title={topic === "tilbud" ? <>Få et <span className="text-gradient">tilbud</span></> : topic === "linkedin" || topic === "timer" ? <>Skriv dig på <span className="text-gradient">ventelisten</span></> : <>Lad os <span className="text-gradient">tale sammen</span></>}
+        title={topic === "tilbud" ? <>Få et <span className="text-gradient">tilbud</span></> : topic === "linkedin" ? <>Kom i gang med <span className="text-gradient">LinkedIn Outreach</span></> : topic === "timer" ? <>Skriv dig på <span className="text-gradient">ventelisten</span></> : <>Lad os <span className="text-gradient">tale sammen</span></>}
         text="Skriv til os om en demo, et tilbud eller spørgsmål til Magnora Outbound. Vi vender hurtigt tilbage." />
       <section className="-mt-8 pb-24">
         <div className="container grid gap-10 lg:grid-cols-[1.4fr_1fr]">

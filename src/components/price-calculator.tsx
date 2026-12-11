@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { Building2, CheckCircle2, Loader2, Minus, Plus, Rocket, Send } from "lucide-react";
 import { routes, site } from "@/config/site";
-import { aiVoice, bureauPricePerUser, bureauTiers, enterprise, eurPrice, freelancePlans, kr, monthlyPrice, phoneNumber, trial, type FreelancePlan } from "@/content/pricing";
+import { aiVoice, bureauPricePerUser, bureauTiers, enterprise, eurPrice, freelancePlans, kr, linkedinAgent, monthlyPrice, phoneNumber, trial, type FreelancePlan } from "@/content/pricing";
 import { detectLanguage } from "@/components/i18n";
 
 type Kind = "solo" | "bureau";
@@ -30,6 +30,7 @@ export function PriceCalculator({ initialKind = "solo" }: { initialKind?: Kind }
   const [hours, setHours] = useState(initialKind === "solo" ? 40 : 240);
   const [booking, setBooking] = useState<Booking>("selv");
   const [linkedin, setLinkedin] = useState(false);
+  const [agents, setAgents] = useState(1);
   const [numbers, setNumbers] = useState(1);
   const [ownSip, setOwnSip] = useState(false);
 
@@ -68,17 +69,17 @@ export function PriceCalculator({ initialKind = "solo" }: { initialKind?: Kind }
     if (ownSip) rows.push({ label: "Egen telefoni (SIP/API)", detail: "Kobles på dialeren · opsætning efter aftale", amount: null });
     else if (numbers > 0) rows.push({ label: "Telefonnumre", detail: `${numbers} × ${conv(phoneNumber.price)} kr.`, amount: numbers * conv(phoneNumber.price) });
     if (booking === "hjaelp") rows.push({ label: "Hjælp til mødebooking", detail: "Mødebookere booker for jer", amount: null });
-    if (linkedin) rows.push({ label: "LinkedIn Outreach", detail: "Tilkøbsmodul · lanceres snart", amount: null });
+    if (linkedin) rows.push({ label: linkedinAgent.name, detail: `${agents} ${agents === 1 ? "agent" : "agenter"} × ${conv(linkedinAgent.price)} kr.`, amount: agents * conv(linkedinAgent.price) });
     const total = rows.reduce((sum, r) => sum + (r.amount ?? 0), 0);
     return { rows, total, open: rows.some((r) => r.amount === null) };
-  }, [kind, usage, planId, users, soloVoice, voiceUsers, withEnterprise, booking, linkedin, numbers, ownSip, conv]);
+  }, [kind, usage, planId, users, soloVoice, voiceUsers, withEnterprise, booking, linkedin, agents, numbers, ownSip, conv]);
 
   const configuration = [
     `Løsning: ${kind === "solo" ? "SOLO / freelancer" : `Bureau (${users} brugere)`}`,
     `Forbrug: ${usage === "pakke" ? (kind === "solo" ? freelancePlans.find((p) => p.id === planId)?.name : "Pris pr. bruger") : "Friforbrug"}`,
     `Forventet antal timer pr. måned: ${hours}`,
     `Booking: ${booking === "selv" ? "Booker selv i Magnora Outbound" : "Ønsker hjælp til mødebooking"}`,
-    `LinkedIn Outreach: ${linkedin ? "Ja, interesseret" : "Nej"}`,
+    `LinkedIn Outreach: ${linkedin ? `${agents} ${agents === 1 ? "agent" : "agenter"}` : "Nej"}`,
     `Telefoni: ${ownSip ? "Egen SIP-trunk / telefoni-API" : `${numbers} telefonnumre`}`,
     `AI Voice: ${kind === "solo" ? (soloVoice ? "Ja" : "Nej") : `${Math.min(voiceUsers, users)} brugere`}`,
     ...(kind === "bureau" ? [`Enterprise: ${withEnterprise ? "Ja" : "Nej"}`] : []),
@@ -231,7 +232,11 @@ export function PriceCalculator({ initialKind = "solo" }: { initialKind?: Kind }
         <div>
           {step(5, "Tilvalg")}
           <div className="mt-4 grid gap-3">
-            {check(linkedin, setLinkedin, "LinkedIn Outreach", "Tilkøbsmodul (lanceres snart): LinkedIn-kontakter og bookinger bliver til en kampagne, der kan ringes op.")}
+            {check(linkedin, setLinkedin, `${linkedinAgent.name} · +${money(conv(linkedinAgent.price))}/md. pr. agent`, "En agent skriver med jeres målgruppe på LinkedIn og lægger leads og møder i en kampagne.")}
+            {linkedin && <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl p-4 ring-1 ring-ink-100">
+              <div><p className="font-bold text-navy-900">LinkedIn-agenter – antal</p><p className="text-sm text-ink-500">Fx én til nye kunder og én til mødebooking</p></div>
+              {stepper(agents, setAgents, 1, 10, "LinkedIn-agenter")}
+            </div>}
             {kind === "solo"
               ? check(soloVoice, setSoloVoice, `${aiVoice.name} · +${money(conv(aiVoice.price))}/md.`, "Aktiveres for din bruger.")
               : (

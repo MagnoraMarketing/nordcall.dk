@@ -45,10 +45,10 @@ export default function OutreachPage() {
         <div className="container max-w-3xl">
           <Reveal>
             <div className="card p-8 sm:p-10">
-              <StatusBadge status="soon" />
+              <StatusBadge status="addon-live" />
               <h2 className="mt-4 text-2xl font-extrabold">Om LinkedIn og andre kanaler</h2>
-              <p className="mt-4 leading-relaxed text-ink-500">Magnora Outbound har ikke en LinkedIn-integration i dag. Kontakt via LinkedIn og andre kanaler (trin 2) og samlet registrering af respons fra dem (trin 3) er kommende muligheder i outreach-visionen. Indtil da kan sælgerne skrive noter på virksomheden om kontakt, der er sket andre steder.</p>
-              <p className="mt-4 leading-relaxed text-ink-500">Vil I høre mere om planerne, eller har I ønsker til kanaler? <Link href={routes.contact} className="font-semibold text-electric-600 hover:underline">Skriv til os</Link>.</p>
+              <p className="mt-4 leading-relaxed text-ink-500">Kontakt via LinkedIn (trin 2 og 3) klares af tilkøbet LinkedIn Outreach: en agent skriver med jeres målgruppe, og interesserede svar lander som leads i kampagnen med hele samtalen. Andre kanaler er kommende muligheder; indtil da kan sælgerne skrive noter på virksomheden om kontakt, der er sket andre steder.</p>
+              <p className="mt-4 leading-relaxed text-ink-500"><Link href={routes.linkedin} className="font-semibold text-electric-600 hover:underline">Læs om LinkedIn Outreach</Link>, eller <Link href={routes.contact} className="font-semibold text-electric-600 hover:underline">skriv til os</Link> med ønsker til andre kanaler.</p>
             </div>
           </Reveal>
         </div>
