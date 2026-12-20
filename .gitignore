@@ -32,3 +32,8 @@ i18n/
 
 # Temporary pages written by scripts/video-guide while rendering
 scripts/video-guide/.*.html
+
+# Cloudflare
+.open-next
+.wrangler
+.dev.vars
